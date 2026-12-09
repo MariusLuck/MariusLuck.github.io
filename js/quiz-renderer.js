@@ -2,8 +2,6 @@
 // LUISS Study Hub — UI & Question Rendering Engine
 // =========================================================================
 // Put this at the top of your existing question-rendering function
-
-}
 function renderSubjectMenus() {
     // 1. Top Header Quick Dropdown List
     const dropdownList = document.getElementById("subjectDropdownList");
