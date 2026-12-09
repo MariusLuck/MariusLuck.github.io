@@ -43,18 +43,18 @@ const SUBJECTS = [
         metaLabel: "175 MCQs · 5 Modules",
         questions: window.DBM_PART2_QUESTIONS || []
     },
-    {
+{
         id: "math_uni",
         code: "MATH",
-        shortTitle: "Mathematics (Coming in Step 2)",
+        shortTitle: "University Mathematics",
         fullTitle: "University Mathematics",
         subtitle: "Calculus, Linear Algebra & Step-by-Step Symbolic Practice",
-        description: "Interactive Math exam bank featuring MCQs, multi-line Long Answer problems with a Tailwind math keypad, and AI error explanations.",
+        description: "Interactive Math exam bank featuring multi-line Long Answer problems with a Tailwind math keypad, progressive hints, and AI error explanations.",
         storageKey: "luiss_study_hub_math_v1",
-        status: "coming_soon",
-        badgeLabel: "Step 2",
-        metaLabel: "MCQ + Long Answer",
-        questions: []
+        status: "available",
+        badgeLabel: `${(window.MATH_BANK || []).length} Questions`,
+        metaLabel: "Long Answer · AI Tutor",
+        questions: window.MATH_BANK || []
     }
 ];
 
