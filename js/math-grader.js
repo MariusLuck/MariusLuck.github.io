@@ -2,10 +2,33 @@ window.MathGrader = (() => {
   // Replace with your deployed Cloudflare Worker URL
   const WORKER_URL = "https://luiss-math-proxy.marius-luck.workers.dev";
 
-  async function gradeSubmission({ question, studentWork, hintsUsed = 0 }) {
-    if (!studentWork || !studentWork.trim()) {
-      throw new Error("Please write your steps or final answer before submitting.");
+async function gradeSubmission({ question, studentWork = "", studentImage = null, hintsUsed = 0 }) {
+    const hasText = Boolean(studentWork && studentWork.trim());
+    const hasImage = Boolean(studentImage && studentImage.base64);
+
+    if (!hasText && !hasImage) {
+      throw new Error("Please write your steps in the math box or upload a photo of your work first.");
     }
+
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt: question.prompt,
+        referenceSolution: question.referenceSolution,
+        rubric: question.rubric || "",
+        studentWork,
+        studentImage,
+        hintsUsed
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `Grading proxy error (${res.status})`);
+    }
+    return data;
+  }
 
     const response = await fetch(WORKER_URL, {
       method: "POST",
