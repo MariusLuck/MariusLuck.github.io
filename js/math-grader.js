@@ -1,6 +1,6 @@
 window.MathGrader = (() => {
   // Replace with your deployed Cloudflare Worker URL
-  const WORKER_URL = "https://luiss-math-proxy.<your-subdomain>.workers.dev";
+  const WORKER_URL = "https://luiss-math-proxy.marius-luck.workers.dev";
 
   async function gradeSubmission({ question, studentWork, hintsUsed = 0 }) {
     if (!studentWork || !studentWork.trim()) {
