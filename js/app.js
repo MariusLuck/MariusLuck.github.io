@@ -153,7 +153,9 @@ function selectSubject(subjectId) {
     state.examSimSubmitted = false;
     state.currentIndex = 0;
     state.deckPage = 0;
-
+if (target.id === "math_uni" && state.mode !== "practice") {
+    state.mode = "practice";
+}
     loadSavedState();
     syncSubjectHeaderUI();
     resetFilters();
@@ -294,9 +296,13 @@ function rebuildActiveList(preserveCurrentId = false) {
 
         if (state.filterStatus === "UNANSWERED") {
             pool = pool.filter(q => state.answers[q.id] === undefined);
-        } else if (state.filterStatus === "MISSED") {
-            pool = pool.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
-        }
+       } else if (state.filterStatus === "MISSED") {
+       pool = pool.filter(q => {
+           const ans = state.answers[q.id];
+           if (ans === undefined) return false;
+           return typeof ans === "object" ? ans.status === "incorrect" : ans !== q.answer;
+       });
+   }
 
         const query = state.filterSearch.trim().toLowerCase();
         if (query.length > 0) {
@@ -361,6 +367,10 @@ function resetFilters() {
 // =========================================================================
 function switchMode(newMode) {
     state.mode = newMode;
+    if (state.activeSubjectId === "math_uni" && newMode !== "practice") {
+    showToast("Exam Sim & Full Deck are for MCQ subjects only");
+    return;
+}
 
     ["practice", "exam24", "fulldeck"].forEach(m => {
         const btn = document.getElementById(`modeBtn-${m}`);
@@ -552,7 +562,11 @@ function toggleShuffleOptions() {
 
 function startRetryMissed() {
     const allQuestions = getActiveQuestions();
-    const missed = allQuestions.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+    const missed = allQuestions.filter(q => {
+    const ans = state.answers[q.id];
+        if (ans === undefined) return false;
+        return typeof ans === "object" ? ans.status === "incorrect" : ans !== q.answer;
+});
     if (missed.length === 0) {
         showToast("No missed questions to retry yet!");
         return;
