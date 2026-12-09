@@ -375,7 +375,7 @@ allQuestions.forEach(q => {
     if (isExam) {
         document.getElementById("examSimAnsweredPill").textContent = `${navAnswered} / 24`;
     }
-
+    const navGrid = document.getElementById("navigatorGrid");
    navGrid.innerHTML = state.activeList.map((q, idx) => {
      const chosen = isExam ? state.examSimAnswers[q.id] : state.answers[q.id];
      const isMathObj = chosen !== null && typeof chosen === "object";
