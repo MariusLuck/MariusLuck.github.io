@@ -47,3 +47,48 @@ body {
 .animate-card {
     animation: slideUpFade 0.22s ease-out forwards;
 }
+/* =========================================================================
+   MathLive WYSIWYG Editor Styling
+   ========================================================================= */
+
+math-field.luiss-math-editor {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 0.875rem 1rem;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    --caret-color: #4f46e5;
+    --selection-background-color: rgba(79, 70, 229, 0.18);
+    --contains-highlight-background-color: rgba(79, 70, 229, 0.08);
+    --placeholder-color: #94a3b8;
+    --placeholder-background-color: rgba(79, 70, 229, 0.12);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+math-field.luiss-math-editor:focus-within {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+
+.dark math-field.luiss-math-editor {
+    border-color: #334155;
+    background-color: #1e293b;
+    color: #f1f5f9;
+    --caret-color: #818cf8;
+    --selection-background-color: rgba(129, 140, 248, 0.25);
+    --contains-highlight-background-color: rgba(129, 140, 248, 0.12);
+    --placeholder-color: #64748b;
+    --placeholder-background-color: rgba(129, 140, 248, 0.18);
+}
+
+/* Hide MathLive's built-in floating toggles so they don't clash with the custom keypad */
+math-field.luiss-math-editor::part(virtual-keyboard-toggle),
+math-field.luiss-math-editor::part(menu-toggle) {
+    display: none;
+}
