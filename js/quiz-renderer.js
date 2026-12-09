@@ -2,20 +2,7 @@
 // LUISS Study Hub — UI & Question Rendering Engine
 // =========================================================================
 // Put this at the top of your existing question-rendering function
-if (state.subject === "math") { // <-- replace with your actual subject variable
-  window.renderMathQuestion(
-    questionContainer,                       // 1. DOM element where the question card renders
-    currentQuestion,                         // 2. Current question object from window.MATH_BANK
-    state.progress[currentQuestion.id] || {}, // 3. Saved draft & hint count (or {} if none)
-    (questionId, updatedData) => {           // 4. Callback that runs as you type or reveal hints
-      state.progress[questionId] = {
-        ...state.progress[questionId],
-        ...updatedData
-      };
-      localStorage.setItem("luiss_study_progress", JSON.stringify(state.progress)); // <-- use your existing storage key
-    }
-  );
-  return; // Prevents the DBM multiple-choice HTML from overwriting the math UI
+
 }
 function renderSubjectMenus() {
     // 1. Top Header Quick Dropdown List
@@ -251,14 +238,15 @@ function renderAll() {
     let correctBank = 0;
     let missedBank = 0;
 
-    allQuestions.forEach(q => {
-        const ans = state.answers[q.id];
-        if (ans !== undefined) {
-            answeredBank++;
-            if (ans === q.answer) correctBank++;
-            else missedBank++;
-        }
-    });
+allQuestions.forEach(q => {
+     const ans = state.answers[q.id];
+     if (ans !== undefined) {
+         answeredBank++;
+         const isRight = typeof ans === "object" ? ans.status === "correct" : ans === q.answer;
+         if (isRight) correctBank++;
+         else if (typeof ans !== "object" || ans.status === "incorrect") missedBank++;
+     }
+ });
 
     document.getElementById("statAnswered").textContent = `${answeredBank} / ${totalBank}`;
     document.getElementById("statAccuracy").textContent = answeredBank > 0
@@ -341,9 +329,26 @@ function renderAll() {
             fullDeckPagination.classList.add("hidden");
             singleBottomNav.classList.remove("hidden");
 
-            if (state.currentIndex >= listLen) state.currentIndex = 0;
-            const currentQ = state.activeList[state.currentIndex];
-            renderArea.innerHTML = renderQuestionCard(currentQ, state.currentIndex + 1, listLen);
+        if (state.currentIndex >= listLen) state.currentIndex = 0;
+         const currentQ = state.activeList[state.currentIndex];
+
+         if (state.activeSubjectId === "math_uni") {
+             renderArea.innerHTML = `<article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs animate-card"></article>`;
+             window.renderMathQuestion(
+                 renderArea.firstElementChild,
+                 currentQ,
+                 state.answers[currentQ.id] || {},
+                 (questionId, updatedData) => {
+                     state.answers[questionId] = {
+                         ...(state.answers[questionId] || {}),
+                         ...updatedData
+                     };
+                     saveState();
+                 }
+             );
+         } else {
+             renderArea.innerHTML = renderQuestionCard(currentQ, state.currentIndex + 1, listLen);
+         }
 
             document.getElementById("btnPrev").disabled = state.currentIndex === 0;
             document.getElementById("stepCounterLabel").textContent = `Question ${state.currentIndex + 1} of ${listLen}`;
@@ -411,7 +416,10 @@ function renderAll() {
     topicBarsEl.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">Curriculum Coverage</div>` +
         topics.map(topic => {
             const topicQs = allQuestions.filter(q => q.topic === topic);
-            const topicCorrect = topicQs.filter(q => state.answers[q.id] === q.answer).length;
+           const topicCorrect = topicQs.filter(q => {
+             const ans = state.answers[q.id];
+             return typeof ans === "object" ? ans.status === "correct" : ans === q.answer;
+         }).length;
             const pct = Math.round((topicCorrect / topicQs.length) * 100);
             return `
                 <div>
