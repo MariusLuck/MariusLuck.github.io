@@ -413,7 +413,7 @@ window.MATH_BANK = [
     subtopic: "Supremum & Infimum Characterization",
     difficulty: "Hard",
     examType: "theory",
-    prompt: "State the **$\varepsilon$-characterization of the supremum** of a bounded non-empty set $S \\subset \\mathbb{R}$, and apply it to prove rigorously that $\\sup\\left\\{ 1 - \\frac{1}{n} : n \\in \\mathbb{N},\\; n \\ge 1 \\right\\} = 1$.",
+    prompt: "State the **$\\varepsilon$-characterization of the supremum** of a bounded non-empty set $S \\subset \\mathbb{R}$, and apply it to prove rigorously that $\\sup\\left\\{ 1 - \\frac{1}{n} : n \\in \\mathbb{N},\\; n \\ge 1 \\right\\} = 1$.",
     hints: [
       "$M = \\sup(S) \\iff$ (i) $\\forall x \\in S,\\; x \\le M$, and (ii) $\\forall \\varepsilon > 0,\\; \\exists x \\in S : x > M - \\varepsilon$.",
       "Condition (i): for all $n \\ge 1$, $1 - \\frac{1}{n} < 1$.",
