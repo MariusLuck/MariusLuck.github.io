@@ -109,12 +109,14 @@ function getSubjectProgressStats(subj) {
     }
     let answered = 0;
     let correct = 0;
-    subj.questions.forEach(q => {
-        if (ansMap[q.id] !== undefined) {
-            answered++;
-            if (ansMap[q.id] === q.answer) correct++;
-        }
-    });
+   subj.questions.forEach(q => {
+     const ans = ansMap[q.id];
+     if (ans !== undefined) {
+         answered++;
+         const isRight = typeof ans === "object" ? ans.status === "correct" : ans === q.answer;
+         if (isRight) correct++;
+     }
+ });
     const total = subj.questions.length;
     const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
     return { answered, correct, total, pct };
@@ -299,12 +301,12 @@ function rebuildActiveList(preserveCurrentId = false) {
         const query = state.filterSearch.trim().toLowerCase();
         if (query.length > 0) {
             pool = pool.filter(q => {
-                const inQ = q.question.toLowerCase().includes(query);
-                const inTopic = q.topic.toLowerCase().includes(query);
-                const inExp = q.explanation.toLowerCase().includes(query);
-                const inOpts = q.options.some(opt => opt.toLowerCase().includes(query));
-                return inQ || inTopic || inExp || inOpts;
-            });
+             const inQ = (q.question || q.prompt || "").toLowerCase().includes(query);
+             const inTopic = (q.topic || "").toLowerCase().includes(query);
+             const inExp = (q.explanation || q.referenceSolution || "").toLowerCase().includes(query);
+             const inOpts = Array.isArray(q.options) && q.options.some(opt => opt.toLowerCase().includes(query));
+             return inQ || inTopic || inExp || inOpts;
+         });
         }
 
         if (state.shuffleQuestions) {
