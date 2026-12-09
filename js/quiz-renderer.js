@@ -1,7 +1,22 @@
 // =========================================================================
 // LUISS Study Hub — UI & Question Rendering Engine
 // =========================================================================
-
+// Put this at the top of your existing question-rendering function
+if (state.subject === "math") { // <-- replace with your actual subject variable
+  window.renderMathQuestion(
+    questionContainer,                       // 1. DOM element where the question card renders
+    currentQuestion,                         // 2. Current question object from window.MATH_BANK
+    state.progress[currentQuestion.id] || {}, // 3. Saved draft & hint count (or {} if none)
+    (questionId, updatedData) => {           // 4. Callback that runs as you type or reveal hints
+      state.progress[questionId] = {
+        ...state.progress[questionId],
+        ...updatedData
+      };
+      localStorage.setItem("luiss_study_progress", JSON.stringify(state.progress)); // <-- use your existing storage key
+    }
+  );
+  return; // Prevents the DBM multiple-choice HTML from overwriting the math UI
+}
 function renderSubjectMenus() {
     // 1. Top Header Quick Dropdown List
     const dropdownList = document.getElementById("subjectDropdownList");
@@ -411,3 +426,169 @@ function renderAll() {
             `;
         }).join("");
 }
+window.renderMathQuestion = function (container, question, savedState = {}, onSaveProgress = () => {}) {
+  let revealedHints = savedState.hintsUsed || 0;
+
+  container.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span class="font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+          ${question.topic} • ${question.subtopic}
+        </span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700">${question.difficulty}</span>
+      </div>
+
+      <div id="math-prompt" class="text-base leading-relaxed text-slate-900 dark:text-slate-100">
+        ${question.prompt}
+      </div>
+
+      <!-- Progressive Hints -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-2">
+          <button id="btn-reveal-hint" type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-amber-400/60 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-300 dark:hover:bg-amber-900/50 transition">
+            Reveal Hint (${revealedHints}/${question.hints.length})
+          </button>
+          <button id="btn-toggle-keypad" type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 transition">
+            Toggle Math Keypad
+          </button>
+        </div>
+        <div id="hints-list" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Collapsible Math Keypad -->
+      <div id="math-keypad-slot" class="hidden"></div>
+
+      <!-- Long-Answer LaTeX Input + Live Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div>
+          <label for="math-work-input" class="block text-xs font-medium mb-1 text-slate-600 dark:text-slate-400">
+            Your Work (use $...$ for inline math or $$...$$ for display equations)
+          </label>
+          <textarea id="math-work-input" rows="6"
+            placeholder="Example: $\\det(A - \\lambda I) = (4-\\lambda)(3-\\lambda) - 2 = 0$"
+            class="w-full p-3 font-mono text-sm rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">${savedState.studentWork || ""}</textarea>
+        </div>
+
+        <div>
+          <span class="block text-xs font-medium mb-1 text-slate-600 dark:text-slate-400">
+            Live KaTeX Preview
+          </span>
+          <div id="math-live-preview"
+            class="w-full min-h-[154px] p-3 text-sm rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-800 overflow-x-auto dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200">
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="btn-grade-math" type="button"
+          class="px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-50 transition">
+          Check Work with AI Tutor
+        </button>
+        <button id="btn-show-solution" type="button"
+          class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+          Show Reference Solution
+        </button>
+      </div>
+
+      <div id="math-feedback-slot"></div>
+      <div id="math-solution-slot" class="hidden p-4 rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 text-sm">
+        <p class="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-1">Reference Solution</p>
+        <div>${question.referenceSolution}</div>
+      </div>
+    </div>
+  `;
+
+  const renderMath = (el) => {
+    if (typeof renderMathInElement === "function" && el) {
+      renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  };
+
+  renderMath(document.getElementById("math-prompt"));
+  MathKeyboard.render("math-keypad-slot", "math-work-input");
+
+  const inputEl = document.getElementById("math-work-input");
+  const previewEl = document.getElementById("math-live-preview");
+
+  const updatePreview = () => {
+    previewEl.textContent = inputEl.value || "Preview appears here as you type...";
+    renderMath(previewEl);
+    onSaveProgress(question.id, { studentWork: inputEl.value, hintsUsed: revealedHints });
+  };
+
+  inputEl.addEventListener("input", updatePreview);
+  updatePreview();
+
+  const renderHints = () => {
+    const hintsList = document.getElementById("hints-list");
+    hintsList.innerHTML = question.hints
+      .slice(0, revealedHints)
+      .map(
+        (h, i) => `
+        <div class="p-2.5 text-xs rounded-lg bg-amber-50/70 border border-amber-200 text-slate-800 dark:bg-amber-950/30 dark:border-amber-800/60 dark:text-slate-200">
+          <strong>Hint ${i + 1}:</strong> ${h}
+        </div>`
+      )
+      .join("");
+    renderMath(hintsList);
+
+    const btn = document.getElementById("btn-reveal-hint");
+    btn.textContent = `Reveal Hint (${revealedHints}/${question.hints.length})`;
+    btn.disabled = revealedHints >= question.hints.length;
+  };
+
+  renderHints();
+
+  document.getElementById("btn-reveal-hint").addEventListener("click", () => {
+    if (revealedHints < question.hints.length) {
+      revealedHints++;
+      renderHints();
+      onSaveProgress(question.id, { studentWork: inputEl.value, hintsUsed: revealedHints });
+    }
+  });
+
+  document.getElementById("btn-toggle-keypad").addEventListener("click", () => {
+    document.getElementById("math-keypad-slot").classList.toggle("hidden");
+  });
+
+  document.getElementById("btn-show-solution").addEventListener("click", () => {
+    const solSlot = document.getElementById("math-solution-slot");
+    solSlot.classList.toggle("hidden");
+    renderMath(solSlot);
+  });
+
+  document.getElementById("btn-grade-math").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = "Analyzing steps...";
+    try {
+      const result = await MathGrader.gradeSubmission({
+        question,
+        studentWork: inputEl.value,
+        hintsUsed: revealedHints
+      });
+      MathGrader.renderFeedback("math-feedback-slot", result);
+      onSaveProgress(question.id, {
+        studentWork: inputEl.value,
+        hintsUsed: revealedHints,
+        status: result.status
+      });
+    } catch (err) {
+      document.getElementById("math-feedback-slot").innerHTML = `
+        <p class="mt-3 text-xs text-rose-600 dark:text-rose-400">${err.message}</p>
+      `;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Check Work with AI Tutor";
+    }
+  });
+};
