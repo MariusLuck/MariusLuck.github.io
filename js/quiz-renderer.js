@@ -1,0 +1,413 @@
+// =========================================================================
+// LUISS Study Hub — UI & Question Rendering Engine
+// =========================================================================
+
+function renderSubjectMenus() {
+    // 1. Top Header Quick Dropdown List
+    const dropdownList = document.getElementById("subjectDropdownList");
+    dropdownList.innerHTML = SUBJECTS.map(subj => {
+        const isActive = subj.id === state.activeSubjectId;
+        const isAvailable = subj.status === "available";
+        const stats = getSubjectProgressStats(subj);
+
+        if (!isAvailable) {
+            return `
+                <button type="button" onclick="selectSubject('${subj.id}')"
+                    class="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 opacity-60 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">${escapeHtml(subj.shortTitle)}</div>
+                        <div class="text-[11px] text-slate-400 dark:text-slate-500 truncate">${escapeHtml(subj.subtitle)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">
+                        Coming Soon
+                    </span>
+                </button>
+            `;
+        }
+
+        return `
+            <button type="button" onclick="selectSubject('${subj.id}')"
+                class="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${isActive ? "bg-indigo-50/80 dark:bg-indigo-950/60" : "hover:bg-slate-50 dark:hover:bg-slate-800"} transition-colors cursor-pointer">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-extrabold ${isActive ? "text-indigo-700 dark:text-indigo-300" : "text-slate-900 dark:text-white"} truncate">
+                            ${escapeHtml(subj.shortTitle)}
+                        </span>
+                        ${isActive ? `<span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0"></span>` : ""}
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        ${stats.answered}/${stats.total} answered · ${subj.questions.length} Qs
+                    </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70 shrink-0">
+                    Active
+                </span>
+            </button>
+        `;
+    }).join("");
+
+    // 2. Full Subject Hub Modal Cards
+    const catalogGrid = document.getElementById("subjectCatalogGrid");
+    catalogGrid.innerHTML = SUBJECTS.map(subj => {
+        const isActive = subj.id === state.activeSubjectId;
+        const isAvailable = subj.status === "available";
+        const stats = getSubjectProgressStats(subj);
+
+        if (!isAvailable) {
+            return `
+                <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 p-5 flex flex-col justify-between opacity-75">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                ${escapeHtml(subj.code)}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                Coming Soon
+                            </span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-slate-800 dark:text-slate-200">${escapeHtml(subj.fullTitle)}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHtml(subj.description)}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">${escapeHtml(subj.metaLabel || "Question bank in preparation")}</span>
+                        <button type="button" onclick="selectSubject('${subj.id}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-pointer">
+                            Locked
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="rounded-2xl border-2 ${isActive ? "border-indigo-600 dark:border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/25" : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50"} p-5 flex flex-col justify-between shadow-xs transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 dark:bg-indigo-600 text-white">
+                            ${escapeHtml(subj.code)}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70">
+                            ${isActive ? "Currently Studying" : "Available"}
+                        </span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(subj.fullTitle)}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escapeHtml(subj.description)}</p>
+
+                    <!-- Progress Bar inside Card -->
+                    <div class="mt-3.5">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                            <span>Progress: ${stats.answered} / ${stats.total}</span>
+                            <span class="text-indigo-600 dark:text-indigo-400">${stats.pct}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-200/80 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: ${stats.pct}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${escapeHtml(subj.metaLabel || `${stats.total} Questions`)}</span>
+                    <button type="button" onclick="selectSubject('${subj.id}')"
+                        class="px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition-colors cursor-pointer">
+                        ${isActive ? "Continue Studying →" : "Select Subject →"}
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderQuestionCard(q, positionNum, totalCount) {
+    const isExam = state.mode === "exam24";
+    const chosenOriginalIdx = isExam ? state.examSimAnswers[q.id] : state.answers[q.id];
+    const hasAnswered = chosenOriginalIdx !== undefined;
+    const showFeedback = isExam ? state.examSimSubmitted : hasAnswered;
+    const isCorrect = chosenOriginalIdx === q.answer;
+
+    const optionOrder = getOptionOrder(q.id);
+    const displayLetters = ["A", "B", "C", "D"];
+
+    const diffBadge = q.difficulty === "Hard"
+        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/70">Hard</span>`
+        : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/70">Medium</span>`;
+
+    let statusPill = "";
+    if (showFeedback) {
+        if (!hasAnswered) {
+            statusPill = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">Skipped</span>`;
+        } else if (isCorrect) {
+            statusPill = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">✓ Correct</span>`;
+        } else {
+            statusPill = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">✕ Incorrect</span>`;
+        }
+    } else if (hasAnswered) {
+        const chosenDisplayPos = optionOrder.indexOf(chosenOriginalIdx);
+        statusPill = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70">Selected ${displayLetters[chosenDisplayPos]}</span>`;
+    }
+
+    const optionsHtml = optionOrder.map((origIdx, displayIdx) => {
+        const letter = displayLetters[displayIdx];
+        const optionText = q.options[origIdx];
+        const isSelected = chosenOriginalIdx === origIdx;
+        const isRight = q.answer === origIdx;
+
+        let btnClass = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 flex items-start gap-3 ";
+        let badgeClass = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 transition-colors ";
+        let iconHtml = "";
+
+        if (showFeedback) {
+            btnClass += "cursor-default ";
+            if (isRight) {
+                btnClass += "bg-emerald-50/90 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100 shadow-2xs";
+                badgeClass += "bg-emerald-600 text-white";
+                iconHtml = `<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-extrabold text-sm shrink-0 mt-1">✓</span>`;
+            } else if (isSelected && !isRight) {
+                btnClass += "bg-rose-50/90 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100";
+                badgeClass += "bg-rose-600 text-white";
+                iconHtml = `<span class="ml-auto text-rose-600 dark:text-rose-400 font-extrabold text-sm shrink-0 mt-1">✕</span>`;
+            } else {
+                btnClass += "bg-white dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-75";
+                badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
+            }
+        } else {
+            btnClass += "cursor-pointer ";
+            if (isSelected) {
+                btnClass += "bg-indigo-50/80 dark:bg-indigo-950/60 border-indigo-600 dark:border-indigo-500 text-indigo-950 dark:text-indigo-100 shadow-2xs";
+                badgeClass += "bg-indigo-600 text-white";
+            } else {
+                btnClass += "bg-white dark:bg-slate-800/40 border-slate-200 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-500/70 hover:bg-slate-50/80 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200";
+                badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/70 group-hover:text-indigo-700 dark:group-hover:text-indigo-300";
+            }
+        }
+
+        return `
+            <button type="button" onclick="handleOptionClick(${q.id}, ${origIdx})" class="group ${btnClass}" ${showFeedback ? "disabled" : ""}>
+                <span class="${badgeClass}">${letter}</span>
+                <span class="text-xs sm:text-sm font-medium leading-relaxed">${escapeHtml(optionText)}</span>
+                ${iconHtml}
+            </button>
+        `;
+    }).join("");
+
+    const correctDisplayLetter = displayLetters[optionOrder.indexOf(q.answer)];
+    const explanationBlock = showFeedback ? `
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed animate-card">
+            <span class="font-extrabold text-slate-900 dark:text-white">Explanation (Correct: ${correctDisplayLetter}): </span>
+            <span>${escapeHtml(q.explanation)}</span>
+        </div>
+    ` : "";
+
+    return `
+        <article id="card-q-${q.id}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs animate-card transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 dark:bg-indigo-600 text-white">
+                        ${positionNum} / ${totalCount}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">
+                        ${escapeHtml(q.topic)}
+                    </span>
+                    ${diffBadge}
+                    <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">#${q.id}</span>
+                </div>
+                ${statusPill}
+            </div>
+
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mb-4">
+                ${escapeHtml(q.question)}
+            </h2>
+
+            <div class="space-y-2.5">
+                ${optionsHtml}
+            </div>
+
+            ${explanationBlock}
+        </article>
+    `;
+}
+
+function renderAll() {
+    const allQuestions = getActiveQuestions();
+    const topics = getActiveTopics();
+
+    // 1. Global Header Metrics
+    const totalBank = allQuestions.length;
+    let answeredBank = 0;
+    let correctBank = 0;
+    let missedBank = 0;
+
+    allQuestions.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+            answeredBank++;
+            if (ans === q.answer) correctBank++;
+            else missedBank++;
+        }
+    });
+
+    document.getElementById("statAnswered").textContent = `${answeredBank} / ${totalBank}`;
+    document.getElementById("statAccuracy").textContent = answeredBank > 0
+        ? `${Math.round((correctBank / answeredBank) * 100)}%`
+        : "—";
+    document.getElementById("statStreak").textContent = `${state.streak}`;
+    document.getElementById("statMissed").textContent = `${missedBank}`;
+    document.getElementById("topMissedCount").textContent = `${missedBank}`;
+
+    // Shuffle Button States
+    const btnSQ = document.getElementById("btnShuffleQ");
+    const lblSQ = document.getElementById("shuffleQLabel");
+    if (state.shuffleQuestions) {
+        btnSQ.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer";
+        lblSQ.textContent = "On";
+        lblSQ.className = "font-bold text-indigo-700 dark:text-indigo-300";
+    } else {
+        btnSQ.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer";
+        lblSQ.textContent = "Off";
+        lblSQ.className = "font-bold text-slate-500 dark:text-slate-400";
+    }
+
+    const btnSO = document.getElementById("btnShuffleOpt");
+    const lblSO = document.getElementById("shuffleOptLabel");
+    if (state.shuffleOptions) {
+        btnSO.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer";
+        lblSO.textContent = "On";
+        lblSO.className = "font-bold text-indigo-700 dark:text-indigo-300";
+    } else {
+        btnSO.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer";
+        lblSO.textContent = "Off";
+        lblSO.className = "font-bold text-slate-500 dark:text-slate-400";
+    }
+
+    // Subset Banner Visibility
+    const subsetBanner = document.getElementById("subsetBanner");
+    if (state.mode !== "exam24" && Array.isArray(state.subsetIds) && state.subsetIds.length > 0) {
+        subsetBanner.classList.remove("hidden");
+        document.getElementById("subsetBannerTitle").textContent = "Retry Missed Session Active:";
+        document.getElementById("subsetBannerDesc").textContent = `Showing ${state.activeList.length} missed question(s).`;
+    } else {
+        subsetBanner.classList.add("hidden");
+    }
+
+    // 2. Render Active Questions
+    const renderArea = document.getElementById("questionRenderArea");
+    const emptyState = document.getElementById("emptyFilterState");
+    const singleBottomNav = document.getElementById("singleBottomNav");
+    const fullDeckPagination = document.getElementById("fullDeckPagination");
+
+    const listLen = state.activeList.length;
+
+    if (listLen === 0) {
+        emptyState.classList.remove("hidden");
+        renderArea.innerHTML = "";
+        singleBottomNav.classList.add("hidden");
+        fullDeckPagination.classList.add("hidden");
+    } else {
+        emptyState.classList.add("hidden");
+
+        if (state.mode === "fulldeck") {
+            singleBottomNav.classList.add("hidden");
+            fullDeckPagination.classList.remove("hidden");
+
+            const pageSize = 25;
+            const totalPages = Math.ceil(listLen / pageSize);
+            if (state.deckPage >= totalPages) state.deckPage = 0;
+
+            const start = state.deckPage * pageSize;
+            const slice = state.activeList.slice(start, start + pageSize);
+
+            renderArea.innerHTML = slice
+                .map((q, i) => renderQuestionCard(q, start + i + 1, listLen))
+                .join("");
+
+            document.getElementById("deckPageLabel").textContent = `Page ${state.deckPage + 1} of ${totalPages} (${listLen} questions)`;
+            document.getElementById("btnPagePrev").disabled = state.deckPage === 0;
+            document.getElementById("btnPageNext").disabled = state.deckPage >= totalPages - 1;
+        } else {
+            fullDeckPagination.classList.add("hidden");
+            singleBottomNav.classList.remove("hidden");
+
+            if (state.currentIndex >= listLen) state.currentIndex = 0;
+            const currentQ = state.activeList[state.currentIndex];
+            renderArea.innerHTML = renderQuestionCard(currentQ, state.currentIndex + 1, listLen);
+
+            document.getElementById("btnPrev").disabled = state.currentIndex === 0;
+            document.getElementById("stepCounterLabel").textContent = `Question ${state.currentIndex + 1} of ${listLen}`;
+
+            const btnNext = document.getElementById("btnNext");
+            const btnSubmitExam = document.getElementById("btnSubmitExamSim");
+
+            if (state.mode === "exam24" && state.currentIndex === listLen - 1 && !state.examSimSubmitted) {
+                btnNext.classList.add("hidden");
+                btnSubmitExam.classList.remove("hidden");
+            } else {
+                btnNext.classList.remove("hidden");
+                btnNext.disabled = state.currentIndex >= listLen - 1;
+                btnSubmitExam.classList.add("hidden");
+            }
+        }
+    }
+
+    // 3. Render Sidebar Navigator & Topic Mastery Bars
+    const isExam = state.mode === "exam24";
+    const navAnswered = state.activeList.filter(q =>
+        isExam ? state.examSimAnswers[q.id] !== undefined : state.answers[q.id] !== undefined
+    ).length;
+
+    document.getElementById("navCountBadge").textContent = `${navAnswered} / ${listLen}`;
+    if (isExam) {
+        document.getElementById("examSimAnsweredPill").textContent = `${navAnswered} / 24`;
+    }
+
+    const navGrid = document.getElementById("navigatorGrid");
+    navGrid.innerHTML = state.activeList.map((q, idx) => {
+        const chosen = isExam ? state.examSimAnswers[q.id] : state.answers[q.id];
+        const hasAns = chosen !== undefined;
+        const reveal = isExam ? state.examSimSubmitted : hasAns;
+        const isCurrent = state.mode !== "fulldeck" && idx === state.currentIndex;
+
+        let cls = "h-8 rounded-lg text-[11px] font-bold transition-all flex items-center justify-center cursor-pointer ";
+        if (reveal) {
+            if (!hasAns) {
+                cls += "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 ";
+            } else if (chosen === q.answer) {
+                cls += "bg-emerald-500 text-white ";
+            } else {
+                cls += "bg-rose-500 text-white ";
+            }
+        } else if (hasAns) {
+            cls += "bg-indigo-600 text-white ";
+        } else {
+            cls += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 ";
+        }
+
+        if (isCurrent) {
+            cls += "ring-2 ring-offset-1 dark:ring-offset-slate-900 ring-indigo-600 dark:ring-indigo-400 ";
+        }
+
+        return `
+            <button type="button" onclick="jumpToIndex(${idx})" class="${cls}" title="Question ${idx + 1} (Bank #${q.id})">
+                ${idx + 1}
+            </button>
+        `;
+    }).join("");
+
+    // Topic Mastery Progress Bars
+    const topicBarsEl = document.getElementById("topicMasteryBars");
+    topicBarsEl.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">Curriculum Coverage</div>` +
+        topics.map(topic => {
+            const topicQs = allQuestions.filter(q => q.topic === topic);
+            const topicCorrect = topicQs.filter(q => state.answers[q.id] === q.answer).length;
+            const pct = Math.round((topicCorrect / topicQs.length) * 100);
+            return `
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                        <span class="truncate pr-2">${escapeHtml(topic)}</span>
+                        <span class="text-slate-500 dark:text-slate-400 shrink-0">${topicCorrect}/${topicQs.length}</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+}
