@@ -456,9 +456,9 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
         ${question.prompt}
       </div>
 
-      <!-- Progressive Hints -->
+      <!-- Progressive Hints & Keypad Controls -->
       <div class="space-y-2">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button id="btn-reveal-hint" type="button"
             class="px-3 py-1.5 text-xs font-medium rounded-lg border border-amber-400/60 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-300 dark:hover:bg-amber-900/50 transition">
             Reveal Hint (${revealedHints}/${question.hints.length})
@@ -467,6 +467,10 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
             class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 transition">
             Toggle Math Keypad
           </button>
+          <button id="btn-math-newline" type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 transition">
+            + New Line
+          </button>
         </div>
         <div id="hints-list" class="space-y-1.5"></div>
       </div>
@@ -474,25 +478,17 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
       <!-- Collapsible Math Keypad -->
       <div id="math-keypad-slot" class="hidden"></div>
 
-      <!-- Long-Answer LaTeX Input + Live Preview -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div>
-          <label for="math-work-input" class="block text-xs font-medium mb-1 text-slate-600 dark:text-slate-400">
-            Your Work (use $...$ for inline math or $$...$$ for display equations)
+      <!-- Single Desmos-style WYSIWYG Math Box -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <label for="math-work-input" class="text-xs font-medium text-slate-600 dark:text-slate-400">
+            Your Work (type naturally: <code class="text-indigo-600 dark:text-indigo-400">5/6</code>, <code class="text-indigo-600 dark:text-indigo-400">x^2</code>, <code class="text-indigo-600 dark:text-indigo-400">sqrt</code>, <code class="text-indigo-600 dark:text-indigo-400">lambda</code>)
           </label>
-          <textarea id="math-work-input" rows="6"
-            placeholder="Example: $\\det(A - \\lambda I) = (4-\\lambda)(3-\\lambda) - 2 = 0$"
-            class="w-full p-3 font-mono text-sm rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">${savedState.studentWork || ""}</textarea>
-        </div>
-
-        <div>
-          <span class="block text-xs font-medium mb-1 text-slate-600 dark:text-slate-400">
-            Live KaTeX Preview
+          <span class="text-[11px] text-slate-400 dark:text-slate-500">
+            Press Enter for next step
           </span>
-          <div id="math-live-preview"
-            class="w-full min-h-[154px] p-3 text-sm rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-800 overflow-x-auto dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200">
-          </div>
         </div>
+        <math-field id="math-work-input" class="luiss-math-editor"></math-field>
       </div>
 
       <!-- Actions -->
@@ -513,8 +509,7 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
         <div>${question.referenceSolution}</div>
       </div>
     </div>
-  `;
-
+`;
   const renderMath = (el) => {
     if (typeof renderMathInElement === "function" && el) {
       renderMathInElement(el, {
@@ -531,16 +526,41 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
   MathKeyboard.render("math-keypad-slot", "math-work-input");
 
   const inputEl = document.getElementById("math-work-input");
-  const previewEl = document.getElementById("math-live-preview");
 
-  const updatePreview = () => {
-    previewEl.textContent = inputEl.value || "Preview appears here as you type...";
-    renderMath(previewEl);
+  const initMathField = () => {
+    inputEl.mathVirtualKeyboardPolicy = "manual";
+    inputEl.smartMode = true;
+    inputEl.value = savedState.studentWork || "";
+  };
+
+  if (window.customElements && customElements.get("math-field")) {
+    initMathField();
+  } else if (window.customElements) {
+    customElements.whenDefined("math-field").then(initMathField);
+  }
+
+  const saveWork = () => {
     onSaveProgress(question.id, { studentWork: inputEl.value, hintsUsed: revealedHints });
   };
 
-  inputEl.addEventListener("input", updatePreview);
-  updatePreview();
+  inputEl.addEventListener("input", saveWork);
+
+  // Pressing Enter adds a new step/line cleanly
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      if (typeof inputEl.executeCommand === "function") {
+        inputEl.executeCommand("addRowAfter");
+      }
+    }
+  });
+
+  document.getElementById("btn-math-newline").addEventListener("click", () => {
+    inputEl.focus();
+    if (typeof inputEl.executeCommand === "function") {
+      inputEl.executeCommand("addRowAfter");
+    }
+  });
 
   const renderHints = () => {
     const hintsList = document.getElementById("hints-list");
@@ -566,7 +586,7 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
     if (revealedHints < question.hints.length) {
       revealedHints++;
       renderHints();
-      onSaveProgress(question.id, { studentWork: inputEl.value, hintsUsed: revealedHints });
+      saveWork();
     }
   });
 
