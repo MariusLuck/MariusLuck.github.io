@@ -5,10 +5,23 @@
 const THEME_STORAGE_KEY = "luiss_study_hub_theme";
 const ACTIVE_SUBJECT_KEY = "luiss_study_hub_active_subject";
 
+const MATH_TOPICS_ORDER = [
+    "Sets, Logic & Functions",
+    "Limits & Continuity",
+    "Differential Calculus (Single Variable)",
+    "Integration & Differential Equations",
+    "Multivariable Calculus & Optimization",
+    "Systems of Linear Equations & Matrices",
+    "Vector Spaces, Basis & Subspaces",
+    "Linear Transformations & Rank",
+    "Determinants, Eigenvalues & Diagonalization",
+    "Inner Products, Orthogonality & Quadratic Forms"
+];
+
 let state = {
     activeSubjectId: "dbm",
     mode: "practice",          // 'practice' | 'exam24' | 'fulldeck'
-    answers: {},               // { [questionId]: originalOptionIndex (0..3) }
+    answers: {},               // { [questionId]: number | { studentWork, hintsUsed, status } }
     streak: 0,
     shuffleQuestions: false,
     shuffleOptions: false,
@@ -20,11 +33,18 @@ let state = {
     currentIndex: 0,
     deckPage: 0,
     subsetIds: null,           // Array of IDs when retrying missed questions
-    examSimIds: [],            // Array of 24 IDs for Exam Simulation
-    examSimAnswers: {},        // { [questionId]: originalOptionIndex }
+    examSimIds: [],            // Array of 24 IDs for DBM Exam Simulation
+    examSimAnswers: {},        // { [questionId]: number | { studentWork, studentImage, status, summary, stepDiagnosis, nextStepNudge } }
     examSimSubmitted: false,
+    mathExamScope: "partial",  // 'partial' (Q1-Q3 + P4-P7[A/B]) | 'full' (+ Q8-Q9 + P10-P11[A/B])
+    mathExamSlots: [],         // [{ slotNum, label, hasChoice, choices: [qA, qB?], selectedChoice: 0 }]
+    isGradingExam: false,
     activeList: []             // Computed array of question objects currently in view
 };
+
+function isMathSubject() {
+    return state.activeSubjectId === "math_uni";
+}
 
 function getCurrentSubject() {
     return SUBJECTS.find(s => s.id === state.activeSubjectId) || SUBJECTS[0];
@@ -36,11 +56,43 @@ function getActiveQuestions() {
 
 function getActiveTopics() {
     const qs = getActiveQuestions();
+    const present = new Set(qs.map(q => q.topic));
+    if (isMathSubject()) {
+        const ordered = MATH_TOPICS_ORDER.filter(t => present.has(t));
+        qs.forEach(q => {
+            if (!ordered.includes(q.topic)) ordered.push(q.topic);
+        });
+        return ordered;
+    }
     const unique = [];
     qs.forEach(q => {
         if (!unique.includes(q.topic)) unique.push(q.topic);
     });
     return unique;
+}
+
+function isQuestionAttempted(q, ans) {
+    if (ans === undefined || ans === null) return false;
+    if (typeof ans === "object") {
+        return Boolean(
+            (ans.status && ans.status !== "unanswered") ||
+            (ans.studentWork && ans.studentWork.trim()) ||
+            (ans.studentImage && ans.studentImage.base64)
+        );
+    }
+    return true;
+}
+
+function isQuestionCorrect(q, ans) {
+    if (ans === undefined || ans === null) return false;
+    if (typeof ans === "object") return ans.status === "correct";
+    return ans === q.answer;
+}
+
+function isQuestionMissed(q, ans) {
+    if (ans === undefined || ans === null) return false;
+    if (typeof ans === "object") return ans.status === "incorrect" || ans.status === "partial";
+    return ans !== q.answer;
 }
 
 // =========================================================================
@@ -109,14 +161,13 @@ function getSubjectProgressStats(subj) {
     }
     let answered = 0;
     let correct = 0;
-   subj.questions.forEach(q => {
-     const ans = ansMap[q.id];
-     if (ans !== undefined) {
-         answered++;
-         const isRight = typeof ans === "object" ? ans.status === "correct" : ans === q.answer;
-         if (isRight) correct++;
-     }
- });
+    subj.questions.forEach(q => {
+        const ans = ansMap[q.id];
+        if (isQuestionAttempted(q, ans)) {
+            answered++;
+            if (isQuestionCorrect(q, ans)) correct++;
+        }
+    });
     const total = subj.questions.length;
     const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
     return { answered, correct, total, pct };
@@ -149,15 +200,15 @@ function selectSubject(subjectId) {
     state.optionOrders = {};
     state.subsetIds = null;
     state.examSimIds = [];
+    state.mathExamSlots = [];
     state.examSimAnswers = {};
     state.examSimSubmitted = false;
     state.currentIndex = 0;
     state.deckPage = 0;
-if (target.id === "math_uni" && state.mode !== "practice") {
-    state.mode = "practice";
-}
+
     loadSavedState();
     syncSubjectHeaderUI();
+    switchMode("practice");
     resetFilters();
     showToast(`Switched to ${target.shortTitle}`);
 }
@@ -165,15 +216,24 @@ if (target.id === "math_uni" && state.mode !== "practice") {
 function syncSubjectHeaderUI() {
     const subj = getCurrentSubject();
     const total = subj.questions.length;
+    const isMath = isMathSubject();
+
     document.getElementById("headerSubjectTitle").textContent = subj.shortTitle;
     document.getElementById("headerSubjectSubtitle").textContent = subj.subtitle;
-    document.getElementById("headerSubjectBadge").textContent = `${total} Questions`;
+    document.getElementById("headerSubjectBadge").textContent = isMath ? `${total} Problems` : `${total} Questions`;
     document.getElementById("resetModalSubjectName").textContent = subj.shortTitle;
-    document.title = `LUISS Study Hub — ${subj.fullTitle} (${total} Questions)`;
+    document.title = `LUISS Study Hub — ${subj.fullTitle} (${total} ${isMath ? "Problems" : "Questions"})`;
+
+    // Update Exam Sim tab label & Shuffle Opts visibility
+    document.getElementById("modeBtn-exam24").textContent = isMath ? "Math Exam Sim" : "24-Question Exam Sim";
+    const btnShuffleOpt = document.getElementById("btnShuffleOpt");
+    if (btnShuffleOpt) {
+        btnShuffleOpt.classList.toggle("hidden", isMath);
+    }
 
     const topics = getActiveTopics();
     const topicSelect = document.getElementById("filterTopic");
-    topicSelect.innerHTML = `<option value="ALL">All Topics (${total} Questions)</option>` +
+    topicSelect.innerHTML = `<option value="ALL">All Topics (${total} ${isMath ? "Problems" : "Questions"})</option>` +
         topics.map((t, idx) => {
             const count = subj.questions.filter(q => q.topic === t).length;
             return `<option value="${escapeHtml(t)}">${idx + 1}. ${escapeHtml(t)} (${count})</option>`;
@@ -231,7 +291,7 @@ function showToast(message) {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
         el.classList.add("translate-y-20", "opacity-0");
-    }, 2400);
+    }, 2600);
 }
 
 function shuffleArray(arr) {
@@ -273,11 +333,18 @@ function rebuildActiveList(preserveCurrentId = false) {
         : null;
 
     if (state.mode === "exam24") {
-        if (state.examSimIds.length !== 24) {
-            drawRandom24Exam();
+        if (isMathSubject()) {
+            if (!state.mathExamSlots.length) {
+                drawMathExam();
+            }
+            state.activeList = state.mathExamSlots.map(slot => slot.choices[slot.selectedChoice || 0]);
+        } else {
+            if (state.examSimIds.length !== 24) {
+                drawRandom24Exam();
+            }
+            const mapById = new Map(allQuestions.map(q => [q.id, q]));
+            state.activeList = state.examSimIds.map(id => mapById.get(id)).filter(Boolean);
         }
-        const mapById = new Map(allQuestions.map(q => [q.id, q]));
-        state.activeList = state.examSimIds.map(id => mapById.get(id)).filter(Boolean);
     } else {
         let pool = [...allQuestions];
 
@@ -295,24 +362,21 @@ function rebuildActiveList(preserveCurrentId = false) {
         }
 
         if (state.filterStatus === "UNANSWERED") {
-            pool = pool.filter(q => state.answers[q.id] === undefined);
-       } else if (state.filterStatus === "MISSED") {
-       pool = pool.filter(q => {
-           const ans = state.answers[q.id];
-           if (ans === undefined) return false;
-           return typeof ans === "object" ? ans.status === "incorrect" : ans !== q.answer;
-       });
-   }
+            pool = pool.filter(q => !isQuestionAttempted(q, state.answers[q.id]));
+        } else if (state.filterStatus === "MISSED") {
+            pool = pool.filter(q => isQuestionMissed(q, state.answers[q.id]));
+        }
 
         const query = state.filterSearch.trim().toLowerCase();
         if (query.length > 0) {
             pool = pool.filter(q => {
-             const inQ = (q.question || q.prompt || "").toLowerCase().includes(query);
-             const inTopic = (q.topic || "").toLowerCase().includes(query);
-             const inExp = (q.explanation || q.referenceSolution || "").toLowerCase().includes(query);
-             const inOpts = Array.isArray(q.options) && q.options.some(opt => opt.toLowerCase().includes(query));
-             return inQ || inTopic || inExp || inOpts;
-         });
+                const inQ = (q.question || q.prompt || "").toLowerCase().includes(query);
+                const inTopic = (q.topic || "").toLowerCase().includes(query);
+                const inSubtopic = (q.subtopic || "").toLowerCase().includes(query);
+                const inExp = (q.explanation || q.referenceSolution || "").toLowerCase().includes(query);
+                const inOpts = Array.isArray(q.options) && q.options.some(opt => opt.toLowerCase().includes(query));
+                return inQ || inTopic || inSubtopic || inExp || inOpts;
+            });
         }
 
         if (state.shuffleQuestions) {
@@ -325,7 +389,7 @@ function rebuildActiveList(preserveCurrentId = false) {
     if (prevId !== null) {
         const foundIdx = state.activeList.findIndex(q => q.id === prevId);
         state.currentIndex = foundIdx >= 0 ? foundIdx : 0;
-    } else {
+    } else if (!preserveCurrentId) {
         state.currentIndex = 0;
     }
     state.deckPage = 0;
@@ -363,14 +427,26 @@ function resetFilters() {
 }
 
 // =========================================================================
-// MODE SWITCHING & EXAM SIMULATION
+// MODE SWITCHING & EXAM SIMULATION (DBM 24-Q + MATH PARTIAL / FULL EXAM)
 // =========================================================================
-function switchMode(newMode) {
-        if (state.activeSubjectId === "math_uni" && newMode !== "practice") {
-    showToast("Exam Sim & Full Deck are for MCQ subjects only");
-    return;
+function setMathExamScope(scope) {
+    if (!isMathSubject()) return;
+    state.mathExamScope = scope === "full" ? "full" : "partial";
+    startNewExamSim(false);
 }
+
+function selectMathExamChoice(slotIdx, choiceIdx) {
+    if (!isMathSubject() || !state.mathExamSlots[slotIdx]) return;
+    if (choiceIdx < 0 || choiceIdx >= state.mathExamSlots[slotIdx].choices.length) return;
+    state.mathExamSlots[slotIdx].selectedChoice = choiceIdx;
+    rebuildActiveList(true);
+    state.currentIndex = slotIdx;
+    renderAll();
+}
+
+function switchMode(newMode) {
     state.mode = newMode;
+    const isMath = isMathSubject();
 
     ["practice", "exam24", "fulldeck"].forEach(m => {
         const btn = document.getElementById(`modeBtn-${m}`);
@@ -383,29 +459,50 @@ function switchMode(newMode) {
 
     const filterBar = document.getElementById("filterBarSection");
     const modeStripText = document.getElementById("modeStripText");
+    const mathScopeBar = document.getElementById("mathExamScopeBar");
+    const shortcutsHint = document.getElementById("modeShortcutsHint");
     const examSimSidebarBox = document.getElementById("examSimSidebarBox");
 
     document.getElementById("examResultsScreen").classList.add("hidden");
     document.getElementById("quizWorkspace").classList.remove("hidden");
 
+    if (mathScopeBar) {
+        mathScopeBar.classList.toggle("hidden", !(isMath && newMode === "exam24"));
+    }
+    if (shortcutsHint) {
+        shortcutsHint.classList.toggle("hidden", isMath);
+    }
+
     if (newMode === "practice") {
         filterBar.classList.remove("hidden");
         examSimSidebarBox.classList.add("hidden");
-        modeStripText.innerHTML = "<strong>Practice Mode:</strong> Immediate feedback &amp; explanation upon clicking an option. Filter by topic, difficulty, or keyword below.";
+        modeStripText.innerHTML = isMath
+            ? "<strong>Practice Mode:</strong> Solve step by step with the WYSIWYG math box or upload a photo of your paper, reveal progressive hints, and check with the AI Tutor."
+            : "<strong>Practice Mode:</strong> Immediate feedback &amp; explanation upon clicking an option. Filter by topic, difficulty, or keyword below.";
         rebuildActiveList(false);
     } else if (newMode === "exam24") {
         filterBar.classList.add("hidden");
         examSimSidebarBox.classList.remove("hidden");
-        modeStripText.innerHTML = "<strong>24-Question Exam Sim:</strong> Simulates the official 24-question LUISS exam. Answers are graded together upon submission.";
-        if (state.examSimIds.length !== 24) {
-            startNewExamSim(true);
-            return;
+        if (isMath) {
+            modeStripText.innerHTML = "<strong>LUISS Math Exam Sim:</strong> Authentic exam layout with Theory (Q) &amp; Problem (P + A/B Choice) slots. Graded together on the 30-point scale.";
+            if (!state.mathExamSlots.length) {
+                startNewExamSim(true);
+                return;
+            }
+        } else {
+            modeStripText.innerHTML = "<strong>24-Question Exam Sim:</strong> Simulates the official 24-question LUISS exam. Answers are graded together upon submission.";
+            if (state.examSimIds.length !== 24) {
+                startNewExamSim(true);
+                return;
+            }
         }
         rebuildActiveList(false);
     } else if (newMode === "fulldeck") {
         filterBar.classList.remove("hidden");
         examSimSidebarBox.classList.add("hidden");
-        modeStripText.innerHTML = "<strong>Full Deck Mode:</strong> Browse and answer questions in continuous multi-card pages (25 per page) with instant feedback.";
+        modeStripText.innerHTML = isMath
+            ? "<strong>Full Deck Mode:</strong> Browse and solve problems in continuous multi-card pages (10 per page) with live AI grading."
+            : "<strong>Full Deck Mode:</strong> Browse and answer questions in continuous multi-card pages (25 per page) with instant feedback.";
         rebuildActiveList(false);
     }
 
@@ -425,8 +522,63 @@ function drawRandom24Exam() {
     state.examSimIds = shuffleArray(selected).slice(0, 24).map(q => q.id);
 }
 
+function drawMathExam() {
+    const allQuestions = getActiveQuestions();
+    const theoryQs = shuffleArray(allQuestions.filter(q => q.examType === "theory"));
+    const problemQs = shuffleArray(allQuestions.filter(q => q.examType !== "theory"));
+
+    const usedIds = new Set();
+    const pickUnique = (primaryPool, fallbackPool) => {
+        let candidate = primaryPool.find(q => !usedIds.has(q.id));
+        if (!candidate) candidate = fallbackPool.find(q => !usedIds.has(q.id));
+        if (!candidate) candidate = primaryPool[0] || fallbackPool[0];
+        if (candidate) usedIds.add(candidate.id);
+        return candidate;
+    };
+
+    const slots = [
+        { slotNum: 1, code: "Q1", label: "Q1 · Theory", hasChoice: false, choices: [pickUnique(theoryQs, allQuestions)], selectedChoice: 0 },
+        { slotNum: 2, code: "Q2", label: "Q2 · Theory", hasChoice: false, choices: [pickUnique(theoryQs, allQuestions)], selectedChoice: 0 },
+        { slotNum: 3, code: "Q3", label: "Q3 · Theory", hasChoice: false, choices: [pickUnique(theoryQs, allQuestions)], selectedChoice: 0 },
+        { slotNum: 4, code: "P4", label: "P4 · Problem", hasChoice: false, choices: [pickUnique(problemQs, allQuestions)], selectedChoice: 0 },
+        { slotNum: 5, code: "P5", label: "P5 · Problem", hasChoice: false, choices: [pickUnique(problemQs, allQuestions)], selectedChoice: 0 },
+        { slotNum: 6, code: "P6", label: "P6 · Problem", hasChoice: false, choices: [pickUnique(problemQs, allQuestions)], selectedChoice: 0 },
+        {
+            slotNum: 7,
+            code: "P7",
+            label: "P7 · Problem (Choice A or B)",
+            hasChoice: true,
+            choices: [pickUnique(problemQs, allQuestions), pickUnique(problemQs, allQuestions)].filter(Boolean),
+            selectedChoice: 0
+        }
+    ];
+
+    if (state.mathExamScope === "full") {
+        slots.push(
+            { slotNum: 8, code: "Q8", label: "Q8 · Theory", hasChoice: false, choices: [pickUnique(theoryQs, allQuestions)], selectedChoice: 0 },
+            { slotNum: 9, code: "Q9", label: "Q9 · Theory", hasChoice: false, choices: [pickUnique(theoryQs, allQuestions)], selectedChoice: 0 },
+            { slotNum: 10, code: "P10", label: "P10 · Problem", hasChoice: false, choices: [pickUnique(problemQs, allQuestions)], selectedChoice: 0 },
+            {
+                slotNum: 11,
+                code: "P11",
+                label: "P11 · Problem (Choice A or B)",
+                hasChoice: true,
+                choices: [pickUnique(problemQs, allQuestions), pickUnique(problemQs, allQuestions)].filter(Boolean),
+                selectedChoice: 0
+            }
+        );
+    }
+
+    state.mathExamSlots = slots;
+}
+
 function startNewExamSim(silent = false) {
-    drawRandom24Exam();
+    const isMath = isMathSubject();
+    if (isMath) {
+        drawMathExam();
+    } else {
+        drawRandom24Exam();
+    }
     state.examSimAnswers = {};
     state.examSimSubmitted = false;
     state.currentIndex = 0;
@@ -437,10 +589,182 @@ function startNewExamSim(silent = false) {
     rebuildActiveList(false);
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (!silent) showToast("Drew 24 new exam questions");
+    if (!silent) {
+        if (isMath) {
+            const label = state.mathExamScope === "full" ? "Full Math Exam (Q1–P11)" : "Partial Math Exam (Q1–P7)";
+            showToast(`Generated new ${label}`);
+        } else {
+            showToast("Drew 24 new exam questions");
+        }
+    }
+}
+
+async function submitMathExamSimulation() {
+    if (state.isGradingExam) return;
+    state.isGradingExam = true;
+    renderAll();
+
+    const slots = state.mathExamSlots;
+    const totalSlots = slots.length;
+    let earnedPoints = 0;
+    const slotResults = [];
+
+    for (let i = 0; i < totalSlots; i++) {
+        const slot = slots[i];
+        const chosenChoiceIdx = slot.selectedChoice || 0;
+        const q = slot.choices[chosenChoiceIdx];
+        const ans = state.examSimAnswers[q.id] || {};
+        const hasText = Boolean(ans.studentWork && ans.studentWork.trim());
+        const hasImage = Boolean(ans.studentImage && ans.studentImage.base64);
+
+        const sidebarBtn = document.getElementById("btnSidebarSubmitSim");
+        const bottomBtn = document.getElementById("btnSubmitExamSim");
+        if (sidebarBtn) sidebarBtn.textContent = `Grading ${slot.code} (${i + 1}/${totalSlots})...`;
+        if (bottomBtn) bottomBtn.textContent = `Grading ${slot.code} (${i + 1}/${totalSlots})...`;
+
+        if (!hasText && !hasImage) {
+            const unansObj = {
+                ...ans,
+                status: "unanswered",
+                summary: "No written or uploaded solution was submitted for this exam slot."
+            };
+            state.examSimAnswers[q.id] = unansObj;
+            slotResults.push({ slot, q, ans: unansObj, points: 0 });
+            continue;
+        }
+
+        try {
+            const feedback = await MathGrader.gradeSubmission({
+                question: q,
+                studentWork: ans.studentWork || "",
+                studentImage: hasImage ? { mimeType: ans.studentImage.mimeType, base64: ans.studentImage.base64 } : null,
+                hintsUsed: 0
+            });
+            const pts = feedback.status === "correct" ? 1 : (feedback.status === "partial" ? 0.5 : 0);
+            earnedPoints += pts;
+
+            const gradedObj = {
+                ...ans,
+                status: feedback.status || "incorrect",
+                summary: feedback.summary || "",
+                stepDiagnosis: feedback.stepDiagnosis || "",
+                nextStepNudge: feedback.nextStepNudge || ""
+            };
+            state.examSimAnswers[q.id] = gradedObj;
+
+            // Sync into persistent practice mastery
+            state.answers[q.id] = {
+                studentWork: ans.studentWork || "",
+                hintsUsed: 0,
+                status: gradedObj.status
+            };
+            slotResults.push({ slot, q, ans: gradedObj, points: pts });
+        } catch (err) {
+            const errObj = {
+                ...ans,
+                status: "incorrect",
+                summary: `Grading error: ${err.message}`
+            };
+            state.examSimAnswers[q.id] = errObj;
+            slotResults.push({ slot, q, ans: errObj, points: 0 });
+        }
+    }
+
+    saveState();
+    state.isGradingExam = false;
+    state.examSimSubmitted = true;
+
+    const pct = Math.round((earnedPoints / totalSlots) * 100);
+    const raw30 = (earnedPoints / totalSlots) * 31;
+    const italianGrade = raw30 >= 30.5 ? "30L" : `${Math.round(raw30)}/30`;
+    const numericGrade = Math.round(raw30);
+
+    const scopeLabel = state.mathExamScope === "full" ? "Full Math Exam (Q1–P11)" : "Partial Math Exam (Q1–P7)";
+    document.getElementById("simResultBadge").textContent = `${scopeLabel} Results`;
+    document.getElementById("simScoreVal").textContent = `${earnedPoints}/${totalSlots}`;
+    document.getElementById("simPctVal").textContent = `${pct}%`;
+    document.getElementById("simItalianGrade").textContent = italianGrade;
+
+    const headline = document.getElementById("simResultHeadline");
+    const subline = document.getElementById("simResultSubline");
+    if (numericGrade >= 28) {
+        headline.textContent = "Distinction Performance!";
+        subline.textContent = "Outstanding mathematical rigor across theory and problem-solving.";
+    } else if (numericGrade >= 18) {
+        headline.textContent = "Exam Passed!";
+        subline.textContent = "Solid result. Inspect the AI step-by-step diagnosis below to push toward 30L.";
+    } else {
+        headline.textContent = "Below Passing Threshold (< 18/30)";
+        subline.textContent = "Review the step-by-step diagnoses and reference solutions below before retaking.";
+    }
+
+    const reviewList = document.getElementById("simMissedReviewList");
+    reviewList.innerHTML = `
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white px-1">
+            Slot-by-Slot AI Diagnostic Breakdown (${totalSlots} Exam Slots)
+        </h3>
+    ` + slotResults.map(({ slot, q, ans, points }) => {
+        const badgeMap = {
+            correct: "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70",
+            partial: "bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70",
+            incorrect: "bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70",
+            unanswered: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+        };
+        const statusCls = badgeMap[ans.status] || badgeMap.incorrect;
+        const choiceTag = slot.hasChoice ? ` · Option ${slot.selectedChoice === 1 ? "B" : "A"}` : "";
+
+        const workPreview = ans.studentWork && ans.studentWork.trim()
+            ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs overflow-x-auto">
+                   <div class="font-bold uppercase text-[10px] text-slate-500 mb-1">Your Submitted Work</div>
+                   <div>$$${ans.studentWork}$$</div>
+               </div>`
+            : (ans.studentImage ? `<div class="text-xs italic text-indigo-600 dark:text-indigo-400">Handwritten photo submitted for grading.</div>` : "");
+
+        return `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white">
+                        ${escapeHtml(slot.label)}${choiceTag} · ${escapeHtml(q.topic)}
+                    </span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${statusCls}">
+                        ${ans.status.toUpperCase()} (${points} / 1 pt)
+                    </span>
+                </div>
+                <div class="text-sm font-medium text-slate-900 dark:text-white leading-relaxed">${q.prompt}</div>
+                ${workPreview}
+                <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/70 text-xs space-y-1.5 text-slate-800 dark:text-slate-200">
+                    <div><strong class="text-indigo-950 dark:text-indigo-300">AI Tutor Assessment:</strong> ${escapeHtml(ans.summary)}</div>
+                    ${ans.stepDiagnosis ? `<div><strong>Step Diagnosis:</strong> ${ans.stepDiagnosis}</div>` : ""}
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-slate-800 dark:text-slate-200">
+                    <strong class="text-emerald-900 dark:text-emerald-300">Reference Solution:</strong> ${q.referenceSolution}
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    if (typeof renderMathInElement === "function") {
+        renderMathInElement(reviewList, {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+        });
+    }
+
+    document.getElementById("quizWorkspace").classList.add("hidden");
+    document.getElementById("examResultsScreen").classList.remove("hidden");
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function submitExamSimulation() {
+    if (isMathSubject()) {
+        submitMathExamSimulation();
+        return;
+    }
+
     state.examSimSubmitted = true;
 
     const total = state.activeList.length;
@@ -459,6 +783,7 @@ function submitExamSimulation() {
     const pct = Math.round((correctCount / total) * 100);
     const italianGrade = Math.round((correctCount / total) * 30);
 
+    document.getElementById("simResultBadge").textContent = "24-Question Exam Simulation Results";
     document.getElementById("simScoreVal").textContent = `${correctCount}/${total}`;
     document.getElementById("simPctVal").textContent = `${pct}%`;
     document.getElementById("simItalianGrade").textContent = `${italianGrade}/30`;
@@ -562,18 +887,18 @@ function toggleShuffleOptions() {
 
 function startRetryMissed() {
     const allQuestions = getActiveQuestions();
-    const missed = allQuestions.filter(q => {
-    const ans = state.answers[q.id];
-        if (ans === undefined) return false;
-        return typeof ans === "object" ? ans.status === "incorrect" : ans !== q.answer;
-});
+    const missed = allQuestions.filter(q => isQuestionMissed(q, state.answers[q.id]));
     if (missed.length === 0) {
         showToast("No missed questions to retry yet!");
         return;
     }
 
     missed.forEach(q => {
-        delete state.answers[q.id];
+        if (isMathSubject() && typeof state.answers[q.id] === "object") {
+            delete state.answers[q.id].status;
+        } else {
+            delete state.answers[q.id];
+        }
     });
     saveState();
 
@@ -585,14 +910,14 @@ function startRetryMissed() {
     rebuildActiveList(false);
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
-    showToast(`Practicing ${missed.length} previously missed question${missed.length > 1 ? "s" : ""}`);
+    showToast(`Practicing ${missed.length} previously missed item${missed.length > 1 ? "s" : ""}`);
 }
 
 function exitSubsetMode() {
     state.subsetIds = null;
     rebuildActiveList(false);
     renderAll();
-    showToast(`Returned to full ${getActiveQuestions().length}-question bank`);
+    showToast(`Returned to full ${getActiveQuestions().length}-item bank`);
 }
 
 // =========================================================================
@@ -636,7 +961,7 @@ function jumpToIndex(idx) {
     state.currentIndex = idx;
 
     if (state.mode === "fulldeck") {
-        const pageSize = 25;
+        const pageSize = isMathSubject() ? 10 : 25;
         state.deckPage = Math.floor(idx / pageSize);
         renderAll();
         const targetEl = document.getElementById(`card-q-${state.activeList[idx].id}`);
@@ -648,7 +973,7 @@ function jumpToIndex(idx) {
 }
 
 function changeDeckPage(delta) {
-    const pageSize = 25;
+    const pageSize = isMathSubject() ? 10 : 25;
     const totalPages = Math.max(1, Math.ceil(state.activeList.length / pageSize));
     const nextPage = state.deckPage + delta;
     if (nextPage >= 0 && nextPage < totalPages) {
@@ -675,6 +1000,7 @@ function confirmResetAll() {
     state.subsetIds = null;
     state.examSimAnswers = {};
     state.examSimSubmitted = false;
+    state.mathExamSlots = [];
     localStorage.removeItem(getCurrentSubject().storageKey);
     closeResetModal();
     resetFilters();
@@ -698,7 +1024,7 @@ document.addEventListener("keydown", (e) => {
         closeResetModal();
         return;
     }
-   if (["INPUT", "SELECT", "TEXTAREA", "MATH-FIELD"].includes(document.activeElement.tagName)) return;
+    if (["INPUT", "SELECT", "TEXTAREA", "MATH-FIELD"].includes(document.activeElement.tagName)) return;
     if (!document.getElementById("resetModal").classList.contains("hidden")) return;
     if (!document.getElementById("subjectModal").classList.contains("hidden")) return;
     if (!document.getElementById("examResultsScreen").classList.contains("hidden")) return;
@@ -708,7 +1034,7 @@ document.addEventListener("keydown", (e) => {
         stepQuestion(1);
     } else if (e.key === "ArrowLeft") {
         stepQuestion(-1);
-    } else if (["1", "2", "3", "4", "a", "b", "c", "d", "A", "B", "C", "D"].includes(e.key)) {
+    } else if (!isMathSubject() && ["1", "2", "3", "4", "a", "b", "c", "d", "A", "B", "C", "D"].includes(e.key)) {
         const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
         const displaySlot = keyMap[e.key.toLowerCase()];
         const currentQ = state.activeList[state.currentIndex];
