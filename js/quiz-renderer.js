@@ -526,7 +526,9 @@ window.renderMathQuestion = function (container, question, savedState = {}, onSa
   MathKeyboard.render("math-keypad-slot", "math-work-input");
 
   const inputEl = document.getElementById("math-work-input");
-
+inputEl.addEventListener("click", () => {
+    inputEl.focus();
+  });
   const initMathField = () => {
     inputEl.mathVirtualKeyboardPolicy = "manual";
     inputEl.smartMode = true;
