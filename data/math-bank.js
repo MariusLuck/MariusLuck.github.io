@@ -3409,808 +3409,801 @@ window.MATH_BANK = [
     rubric: "Closed formula for A^n and complete induction proof required."
   },
   // =========================================================================
-  // TOPIC 7: Linear Systems & Gaussian Elimination (30 Problems)
+  // TOPIC 9: Vector Spaces, Linear Independence, Bases & Coordinates (30 Problems)
   // =========================================================================
   {
-    id: "math-t07-01",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Rouché-Capelli Theorem",
+    id: "math-t09-01",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Subspace Criterion",
     difficulty: "Easy",
     examType: "theory",
-    prompt: "State the **Rouché-Capelli Theorem** for a linear system $A\\mathbf{x} = \\mathbf{b}$ of $m$ equations in $n$ unknowns, detailing all three cases (inconsistent, unique solution, infinitely many solutions) in terms of $\\operatorname{rank}(A)$, $\\operatorname{rank}([A \\mid \\mathbf{b}])$, and $n$.",
+    prompt: "State the **Subspace Criterion** for a non-empty subset $W$ of a real vector space $V$, and test whether $W = \\{(x, y, z) \\in \\mathbb{R}^3 : x + 2y - z = 0\\}$ is a subspace of $\\mathbb{R}^3$.",
     hints: [
-      "Compare $\\operatorname{rank}(A)$ with the rank of the augmented matrix $\\operatorname{rank}([A \\mid \\mathbf{b}])$.",
-      "When the system is consistent, the number of free parameters equals $n - \\operatorname{rank}(A)$."
+      "A non-empty subset $W \\subseteq V$ is a subspace iff it is closed under vector addition and scalar multiplication (equivalently, $\\mathbf{0} \\in W$ and $\\alpha\\mathbf{u} + \\beta\\mathbf{v} \\in W$ for all $\\mathbf{u}, \\mathbf{v} \\in W$ and $\\alpha, \\beta \\in \\mathbb{R}$)."
     ],
-    referenceSolution: "**Rouché-Capelli Theorem:** A linear system $A\\mathbf{x} = \\mathbf{b}$ ($A \\in \\mathbb{R}^{m \\times n}$) is **consistent** (has at least one solution) if and only if $\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}])$. Specifically: (1) If $\\operatorname{rank}(A) < \\operatorname{rank}([A \\mid \\mathbf{b}])$, the system is **inconsistent** (no solutions). (2) If $\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = n$, the system has a **unique solution**. (3) If $\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = r < n$, the system admits $\\infty^{n - r}$ solutions (depending on $n - r$ free parameters).",
-    rubric: "All three rank conditions (inconsistent, unique, infinitely many with n - r free variables) must be stated accurately."
+    referenceSolution: "**Subspace Criterion:** $W \\neq \\emptyset$ is a subspace of $V$ iff $\\forall \\mathbf{u}, \\mathbf{v} \\in W$ and $\\forall c \\in \\mathbb{R}$, both $\\mathbf{u} + \\mathbf{v} \\in W$ and $c\\mathbf{u} \\in W$. **Test:** $(0, 0, 0) \\in W$ since $0 + 0 - 0 = 0$. Let $\\mathbf{u} = (x_1, y_1, z_1), \\mathbf{v} = (x_2, y_2, z_2) \\in W$ and $c \\in \\mathbb{R}$. Then $(x_1 + x_2) + 2(y_1 + y_2) - (z_1 + z_2) = (x_1 + 2y_1 - z_1) + (x_2 + 2y_2 - z_2) = 0 + 0 = 0$, and $(cx_1) + 2(cy_1) - (cz_1) = c(x_1 + 2y_1 - z_1) = 0$. Thus $W$ is a subspace of $\\mathbb{R}^3$.",
+    rubric: "Accurate subspace criterion plus verification of closure under addition and scalar multiplication."
   },
   {
-    id: "math-t07-02",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Elementary Row Operations & RREF",
+    id: "math-t09-02",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Testing Non-Subspaces",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "Determine which of the following subsets of $\\mathbb{R}^3$ are subspaces of $\\mathbb{R}^3$, and provide explicit counterexamples for those that fail: (a) $S_1 = \\{(x, y, z) : x + y + z = 1\\}$, (b) $S_2 = \\{(x, y, z) : x \\ge 0,\\; y \\ge 0,\\; z \\ge 0\\}$, and (c) $S_3 = \\{(x, y, z) : x - 3y = 0,\\; y + 2z = 0\\}$.",
+    hints: [
+      "Check $\\mathbf{0} \\in S_1$ for (a), and test scalar multiplication by $c = -1$ for (b)."
+    ],
+    referenceSolution: "(a) $S_1$ is **not** a subspace because $(0, 0, 0) \\notin S_1$ ($0 + 0 + 0 \\neq 1$). (b) $S_2$ is **not** a subspace because $(1, 1, 1) \\in S_2$ while $(-1)(1, 1, 1) = (-1, -1, -1) \\notin S_2$ (fails closure under scalar multiplication). (c) $S_3$ **is** a subspace (the solution space of a homogeneous linear system, closed under linear combinations).",
+    rubric: "Correct classification of all three sets with explicit counterexamples for S_1 and S_2."
+  },
+  {
+    id: "math-t09-03",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Span & Membership Testing",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "Let $\\mathbf{v}_1 = (1, 2, -1)$, $\\mathbf{v}_2 = (2, 1, 1)$, and $\\mathbf{v}_3 = (0, 3, -3)$ in $\\mathbb{R}^3$. Determine whether $\\mathbf{w} = (3, 3, 1)$ belongs to $\\operatorname{span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\}$.",
+    hints: [
+      "Notice $\\mathbf{v}_3 = 2\\mathbf{v}_1 - \\mathbf{v}_2$, so $\\mathbf{v}_3$ is redundant.",
+      "Solve $c_1(1, 2, -1) + c_2(2, 1, 1) = (3, 3, 1)$."
+    ],
+    referenceSolution: "Solve $c_1 + 2c_2 = 3$, $2c_1 + c_2 = 3$, and $-c_1 + c_2 = 1$. From the first two equations: $c_1 = 1, c_2 = 1$. Checking the third equation: $-1 + 1 = 0 \\neq 1$ (inconsistent). Therefore, $\\mathbf{w} \\notin \\operatorname{span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\}$.",
+    rubric: "Must show inconsistency in the third component and conclude w is not in the span."
+  },
+  {
+    id: "math-t09-04",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Linear Independence vs Dependence",
     difficulty: "Easy",
     examType: "theory",
-    prompt: "List the three **elementary row operations** on an augmented matrix and explain why they do not alter the solution set of a linear system. Define **Reduced Row Echelon Form (RREF)**.",
+    prompt: "Define **linear independence** of a set of vectors $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ in a vector space $V$, and test whether $\\mathbf{u}_1 = (1, -1, 2)$, $\\mathbf{u}_2 = (2, 0, 1)$, and $\\mathbf{u}_3 = (1, 1, -1)$ are linearly independent in $\\mathbb{R}^3$.",
     hints: [
-      "The three operations are: (1) swapping two rows, (2) multiplying a row by a nonzero scalar $c \\neq 0$, (3) adding a multiple of one row to another row.",
-      "Each elementary row operation is reversible by an inverse elementary row operation."
+      "Linear independence means $c_1\\mathbf{v}_1 + \\dots + c_k\\mathbf{v}_k = \\mathbf{0} \\implies c_1 = \\dots = c_k = 0$.",
+      "Compute $\\det[\\mathbf{u}_1\\; \\mathbf{u}_2\\; \\mathbf{u}_3]$."
     ],
-    referenceSolution: "**Elementary Row Operations:** (1) Swap $R_i \\leftrightarrow R_j$; (2) Scale $R_i \\leftarrow c R_i$ ($c \\neq 0$); (3) Replace $R_i \\leftarrow R_i + k R_j$ ($i \\neq j$). Because each operation corresponds to left-multiplication by an invertible elementary matrix (or is algebraically reversible), the solution set is preserved. **RREF:** A matrix is in RREF if: (a) all zero rows are at the bottom; (b) the leading nonzero entry (pivot) of each nonzero row is $1$; (c) each pivot is strictly to the right of the pivot in the row above; and (d) each pivot is the only nonzero entry in its column.",
-    rubric: "Must list all 3 row operations (noting c != 0), justify equivalence, and state all 4 RREF conditions."
+    referenceSolution: "**Definition:** $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ is linearly independent if $\\sum_{i=1}^k c_i\\mathbf{v}_i = \\mathbf{0}$ implies $c_1 = \\dots = c_k = 0$. **Test:** $$\\det\\begin{bmatrix} 1 & 2 & 1 \\\\ -1 & 0 & 1 \\\\ 2 & 1 & -1 \\end{bmatrix} = 1(0 - 1) - 2(1 - 2) + 1(-1 - 0) = -1 + 2 - 1 = 0$$ Since the determinant is $0$, the three vectors are **linearly dependent** (indeed, $\\mathbf{u}_3 = 2\\mathbf{u}_2 - 3\\mathbf{u}_1$).",
+    rubric: "Accurate definition, determinant = 0, and conclusion of linear dependence."
   },
   {
-    id: "math-t07-03",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Gaussian Elimination (3x3 Unique Solution)",
+    id: "math-t09-05",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Linear Independence with a Parameter",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Find all real values of $k \\in \\mathbb{R}$ for which the three vectors $\\mathbf{v}_1 = (1, k, 1)$, $\\mathbf{v}_2 = (k, 1, 1)$, and $\\mathbf{v}_3 = (1, 1, k)$ form a **basis** of $\\mathbb{R}^3$.",
+    hints: [
+      "Three vectors in $\\mathbb{R}^3$ form a basis iff they are linearly independent, i.e., $\\det[\\mathbf{v}_1\\; \\mathbf{v}_2\\; \\mathbf{v}_3] \\neq 0$."
+    ],
+    referenceSolution: "Compute the determinant: $$\\det\\begin{bmatrix} 1 & k & 1 \\\\ k & 1 & 1 \\\\ 1 & 1 & k \\end{bmatrix} = 1(k - 1) - k(k^2 - 1) + 1(k - 1) = (k - 1)\\big[1 - k(k + 1) + 1\\big] = (k - 1)(2 - k - k^2) = -(k - 1)^2(k + 2)$$ They form a basis of $\\mathbb{R}^3$ if and only if $\\det \\neq 0$, i.e., for all $k \\in \\mathbb{R} \\setminus \\{-2, 1\\}$.",
+    rubric: "Factored determinant -(k - 1)^2(k + 2) and condition k != -2, 1."
+  },
+  {
+    id: "math-t09-06",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Basis & Dimension of a Subspace",
     difficulty: "Easy",
     examType: "problem",
-    prompt: "Use Gaussian elimination to solve the linear system: $$\\begin{cases} x + 2y - z = 3 \\\\ 2x + 5y + z = 11 \\\\ -x + y + 4z = 6 \\end{cases}$$",
+    prompt: "Let $W = \\{(x_1, x_2, x_3, x_4) \\in \\mathbb{R}^4 : x_1 + x_2 - x_3 = 0 \\text{ and } 2x_2 + x_3 - x_4 = 0\\}$. Find a **basis** of $W$ and state $\\dim(W)$.",
     hints: [
-      "Eliminate $x$ from Rows 2 and 3 using $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 + R_1$.",
-      "Use the new Row 2 to eliminate $y$ from Row 3, then back-substitute."
+      "Choose $x_2 = s$ and $x_3 = t$ as free parameters, express $x_1$ and $x_4$ in terms of $s$ and $t$, and split into two basis vectors."
     ],
-    referenceSolution: "Augmented matrix reduction: $\\begin{bmatrix} 1 & 2 & -1 & 3 \\\\ 2 & 5 & 1 & 11 \\\\ -1 & 1 & 4 & 6 \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 + R_1}} \\begin{bmatrix} 1 & 2 & -1 & 3 \\\\ 0 & 1 & 3 & 5 \\\\ 0 & 3 & 3 & 9 \\end{bmatrix} \\xrightarrow{R_3 - 3R_2} \\begin{bmatrix} 1 & 2 & -1 & 3 \\\\ 0 & 1 & 3 & 5 \\\\ 0 & 0 & -6 & -6 \\end{bmatrix}$. Back-substituting gives $z = 1$, $y = 5 - 3(1) = 2$, and $x = 3 - 2(2) + 1 = 0$. Unique solution: $(x, y, z) = (0, 2, 1)$.",
-    rubric: "Unique solution (0, 2, 1) obtained via row reduction."
+    referenceSolution: "From the equations: $x_1 = x_3 - x_2$ and $x_4 = 2x_2 + x_3$. Setting $x_2 = s$ and $x_3 = t$: $$(x_1, x_2, x_3, x_4) = s(-1, 1, 0, 2) + t(1, 0, 1, 1)$$ Since $(-1, 1, 0, 2)$ and $(1, 0, 1, 1)$ are linearly independent and span $W$, a basis is $\\{(-1, 1, 0, 2)^T,\\; (1, 0, 1, 1)^T\\}$ and $\\dim(W) = 2$.",
+    rubric: "Two linearly independent basis vectors and dim(W) = 2."
   },
   {
-    id: "math-t07-04",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Infinitely Many Solutions & Parametric Form",
+    id: "math-t09-07",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Vector Space of Polynomials P_2(R)",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Find the Reduced Row Echelon Form (RREF) of the augmented matrix and write the general solution in parametric vector form: $$\\begin{cases} x_1 + 2x_2 - x_3 + 3x_4 = 4 \\\\ 2x_1 + 4x_2 - x_3 + 5x_4 = 7 \\\\ -x_1 - 2x_2 + 2x_3 - 4x_4 = -5 \\end{cases}$$",
+    prompt: "Show that $\\mathcal{B} = \\{p_1(x), p_2(x), p_3(x)\\}$ is a basis of $\\mathbb{P}_2(\\mathbb{R})$ (polynomials of degree $\\le 2$), where $p_1(x) = 1 + x$, $p_2(x) = 1 - x$, and $p_3(x) = 1 + x + x^2$. Then find the **coordinate vector** $[q]_{\\mathcal{B}}$ of $q(x) = 4 + 3x + 2x^2$.",
     hints: [
-      "Notice $x_2$ and $x_4$ will be non-pivot (free) variables after row reduction.",
-      "Express the pivot variables $x_1$ and $x_3$ in terms of parameters $s = x_2$ and $t = x_4$."
+      "Express $q(x) = c_1(1 + x) + c_2(1 - x) + c_3(1 + x + x^2)$ and match coefficients of $1, x, x^2$."
     ],
-    referenceSolution: "Row reducing: $\\begin{bmatrix} 1 & 2 & -1 & 3 & 4 \\\\ 2 & 4 & -1 & 5 & 7 \\\\ -1 & -2 & 2 & -4 & -5 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 2 & -1 & 3 & 4 \\\\ 0 & 0 & 1 & -1 & -1 \\\\ 0 & 0 & 1 & -1 & -1 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\begin{bmatrix} 1 & 2 & 0 & 2 & 3 \\\\ 0 & 0 & 1 & -1 & -1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{bmatrix}$. Setting $x_2 = s, x_4 = t \\in \\mathbb{R}$, we get $x_1 = 3 - 2s - 2t$ and $x_3 = -1 + t$, so: $$\\mathbf{x} = \\begin{bmatrix} 3 \\\\ 0 \\\\ -1 \\\\ 0 \\end{bmatrix} + s\\begin{bmatrix} -2 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} -2 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\quad s, t \\in \\mathbb{R}$$",
-    rubric: "Accurate RREF and parametric vector solution with two free parameters."
+    referenceSolution: "Matching coefficients of $x^2$, $x$, and $1$ in $c_1(1 + x) + c_2(1 - x) + c_3(1 + x + x^2) = 4 + 3x + 2x^2$: (1) $c_3 = 2$; (2) $c_1 - c_2 + c_3 = 3 \\implies c_1 - c_2 = 1$; (3) $c_1 + c_2 + c_3 = 4 \\implies c_1 + c_2 = 2$. Solving gives $c_2 = \\frac{1}{2}$, $c_1 = \\frac{3}{2}$, and $c_3 = 2$. Since the system has a unique solution for every $q \\in \\mathbb{P}_2(\\mathbb{R})$, $\\mathcal{B}$ is a basis and $[q]_{\\mathcal{B}} = \\left(\\frac{3}{2}, \\frac{1}{2}, 2\\right)^T$.",
+    rubric: "Basis justification and exact coordinate vector (3/2, 1/2, 2)^T."
   },
   {
-    id: "math-t07-05",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Inconsistent Linear Systems",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "Determine whether the following system is consistent or inconsistent using Gaussian elimination and the Rouché-Capelli Theorem: $$\\begin{cases} x - y + 2z = 4 \\\\ 2x + y - z = 1 \\\\ 4x - y + 3z = 10 \\end{cases}$$",
-    hints: [
-      "Notice that $2R_1 + R_2$ has the exact same left-hand side as $R_3$."
-    ],
-    referenceSolution: "Applying $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - 4R_1$, then $R_3 \\leftarrow R_3 - R_2$: $$\\begin{bmatrix} 1 & -1 & 2 & 4 \\\\ 0 & 3 & -5 & -7 \\\\ 0 & 3 & -5 & -6 \\end{bmatrix} \\to \\begin{bmatrix} 1 & -1 & 2 & 4 \\\\ 0 & 3 & -5 & -7 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}$$ Since $\\operatorname{rank}(A) = 2 < 3 = \\operatorname{rank}([A \\mid \\mathbf{b}])$, the system is **inconsistent** (no solutions).",
-    rubric: "Must exhibit the inconsistent row [0 0 0 | 1] and cite rank(A) = 2 < rank([A|b]) = 3."
-  },
-  {
-    id: "math-t07-06",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Linear System with One Parameter",
+    id: "math-t09-08",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Change-of-Basis Matrix",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Discuss the existence and number of solutions of the linear system as a function of the real parameter $k \\in \\mathbb{R}$, and find the solutions whenever the system is consistent: $$\\begin{cases} x + y + kz = 1 \\\\ x + ky + z = 1 \\\\ kx + y + z = 1 \\end{cases}$$",
+    prompt: "In $\\mathbb{R}^2$, let $\\mathcal{E} = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ be the standard basis and let $\\mathcal{B} = \\{\\mathbf{b}_1, \\mathbf{b}_2\\}$ where $\\mathbf{b}_1 = (2, 1)^T$ and $\\mathbf{b}_2 = (3, 2)^T$. Find the change-of-basis matrix $P_{\\mathcal{E} \\leftarrow \\mathcal{B}}$ (such that $[\mathbf{x}]_{\\mathcal{E}} = P_{\\mathcal{E} \\leftarrow \\mathcal{B}} [\mathbf{x}]_{\\mathcal{B}}$) and its inverse $P_{\\mathcal{B} \\leftarrow \\mathcal{E}}$, then compute $[\mathbf{v}]_{\\mathcal{B}}$ for $\\mathbf{v} = (7, 4)^T$.",
     hints: [
-      "Compute $\\det(A) = (k + 2)(k - 1)^2$ (or row reduce by subtracting $R_1$ from $R_2$ and $R_3$).",
-      "Analyze separately the critical values $k = 1$ and $k = -2$, and the generic case $k \\notin \\{1, -2\\}$."
+      "The columns of $P_{\\mathcal{E} \\leftarrow \\mathcal{B}}$ are simply $\\mathbf{b}_1$ and $\\mathbf{b}_2$."
     ],
-    referenceSolution: "We have $\\det(A) = 1(k^2 - 1) - 1(1 - k) + k(1 - k^2) = (k - 1)^2(k + 2)$. **Case 1 ($k \\neq 1, k \\neq -2$):** $\\operatorname{rank}(A) = 3$, unique solution by symmetry: $x = y = z = \\frac{1}{k + 2}$. **Case 2 ($k = 1$):** All three equations reduce to $x + y + z = 1$, so $\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = 1$, giving $\\infty^2$ solutions $(1 - s - t, s, t)$ for $s, t \\in \\mathbb{R}$. **Case 3 ($k = -2$):** Summing all three equations gives $0 = 3$, so $\\operatorname{rank}(A) = 2 < 3 = \\operatorname{rank}([A \\mid \\mathbf{b}])$ (**inconsistent**).",
-    rubric: "All three cases (k != 1,-2; k = 1; k = -2) and explicit formulas for consistent cases required."
+    referenceSolution: "$$P_{\\mathcal{E} \\leftarrow \\mathcal{B}} = \\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix}, \\qquad P_{\\mathcal{B} \\leftarrow \\mathcal{E}} = P_{\\mathcal{E} \\leftarrow \\mathcal{B}}^{-1} = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}$$ For $\\mathbf{v} = (7, 4)^T$: $$[\\mathbf{v}]_{\\mathcal{B}} = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\begin{bmatrix} 7 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$$ (indeed $2\\mathbf{b}_1 + 1\\mathbf{b}_2 = (4 + 3, 2 + 2)^T = (7, 4)^T$).",
+    rubric: "Both transition matrices and coordinate vector (2, 1)^T."
   },
   {
-    id: "math-t07-07",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Linear System with Two Parameters",
-    difficulty: "Hard",
-    examType: "problem",
-    prompt: "Determine for which values of $a, b \\in \\mathbb{R}$ the following linear system has (i) no solution, (ii) a unique solution, and (iii) infinitely many solutions: $$\\begin{cases} x + 2y - z = 2 \\\\ 2x + 5y + z = 5 \\\\ x + 3y + az = b \\end{cases}$$",
-    hints: [
-      "Perform $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - R_1$, then $R_3 \\leftarrow R_3 - R_2$."
-    ],
-    referenceSolution: "Row reduction: $\\begin{bmatrix} 1 & 2 & -1 & 2 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 1 & a + 1 & b - 2 \\end{bmatrix} \\xrightarrow{R_3 - R_2} \\begin{bmatrix} 1 & 2 & -1 & 2 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & a - 2 & b - 3 \\end{bmatrix}$. (i) **No solution:** $a = 2$ and $b \\neq 3$ ($\\operatorname{rank}(A) = 2 < 3 = \\operatorname{rank}([A \\mid \\mathbf{b}])$). (ii) **Unique solution:** $a \\neq 2$ and any $b \\in \\mathbb{R}$ ($\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = 3$). (iii) **Infinitely many solutions:** $a = 2$ and $b = 3$ ($\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = 2 < 3$, giving $\\infty^1$ solutions).",
-    rubric: "All three regimes in terms of a = 2 vs a != 2 and b = 3 vs b != 3 required."
-  },
-  {
-    id: "math-t07-08",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Homogeneous Linear Systems & Null Space",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "Solve the homogeneous linear system $A\\mathbf{x} = \\mathbf{0}$ and find a basis for its solution space: $$\\begin{cases} x_1 - 2x_2 + 3x_3 - x_4 = 0 \\\\ 2x_1 - 4x_2 + 7x_3 + x_4 = 0 \\\\ 3x_1 - 6x_2 + 10x_3 = 0 \\end{cases}$$",
-    hints: [
-      "Notice $R_3 = R_1 + R_2$, so the third equation is redundant.",
-      "Reduce to RREF to identify the two free variables $x_2$ and $x_4$."
-    ],
-    referenceSolution: "Row reducing: $\\begin{bmatrix} 1 & -2 & 3 & -1 \\\\ 2 & -4 & 7 & 1 \\\\ 3 & -6 & 10 & 0 \\end{bmatrix} \\to \\begin{bmatrix} 1 & -2 & 3 & -1 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\begin{bmatrix} 1 & -2 & 0 & -10 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$. Setting $x_2 = s, x_4 = t$: $\\mathbf{x} = s(2, 1, 0, 0)^T + t(10, 0, -3, 1)^T$. A basis of $\\ker(A)$ is $\\{(2, 1, 0, 0)^T,\\; (10, 0, -3, 1)^T\\}$.",
-    rubric: "Parametric solution and two linearly independent basis vectors required."
-  },
-  {
-    id: "math-t07-09",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Structure of General Solution of Ax = b",
-    difficulty: "Medium",
-    examType: "theory",
-    prompt: "Prove that if $\\mathbf{x}_p$ is a particular solution of the consistent non-homogeneous linear system $A\\mathbf{x} = \\mathbf{b}$, then every solution $\\mathbf{x}$ of $A\\mathbf{x} = \\mathbf{b}$ can be written as $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_h$, where $\\mathbf{x}_h \\in \\ker(A)$ satisfies $A\\mathbf{x}_h = \\mathbf{0}$.",
-    hints: [
-      "Verify both directions: (1) if $A\\mathbf{x}_h = \\mathbf{0}$, compute $A(\\mathbf{x}_p + \\mathbf{x}_h)$; (2) if $A\\mathbf{x} = \\mathbf{b}$, set $\\mathbf{x}_h = \\mathbf{x} - \\mathbf{x}_p$ and compute $A\\mathbf{x}_h$."
-    ],
-    referenceSolution: "(1) If $\\mathbf{x}_h \\in \\ker(A)$, then by linearity of matrix multiplication, $A(\\mathbf{x}_p + \\mathbf{x}_h) = A\\mathbf{x}_p + A\\mathbf{x}_h = \\mathbf{b} + \\mathbf{0} = \\mathbf{b}$, so $\\mathbf{x}_p + \\mathbf{x}_h$ solves $A\\mathbf{x} = \\mathbf{b}$. (2) Conversely, if $A\\mathbf{x} = \\mathbf{b}$, define $\\mathbf{x}_h := \\mathbf{x} - \\mathbf{x}_p$. Then $A\\mathbf{x}_h = A\\mathbf{x} - A\\mathbf{x}_p = \\mathbf{b} - \\mathbf{b} = \\mathbf{0}$, so $\\mathbf{x}_h \\in \\ker(A)$ and $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_h$.",
-    rubric: "Both inclusions must be proven using linearity of matrix-vector multiplication."
-  },
-  {
-    id: "math-t07-10",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Cramer's Rule",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "Use **Cramer's Rule** to solve the $3 \\times 3$ linear system: $$\\begin{cases} 2x + y - z = 1 \\\\ x - y + 2z = 3 \\\\ 3x + 2y + z = 4 \\end{cases}$$",
-    hints: [
-      "Compute $\\det(A)$ first to confirm $\\det(A) \\neq 0$.",
-      "Replace the 1st, 2nd, and 3rd columns of $A$ by $\\mathbf{b} = (1, 3, 4)^T$ to compute $\\det(A_x), \\det(A_y), \\det(A_z)$."
-    ],
-    referenceSolution: "$\\det(A) = \\det\\begin{bmatrix} 2 & 1 & -1 \\\\ 1 & -1 & 2 \\\\ 3 & 2 & 1 \\end{bmatrix} = 2(-1 - 4) - 1(1 - 6) - 1(2 + 3) = -10 + 5 - 5 = -10 \\neq 0$. Next, $\\det(A_x) = \\det\\begin{bmatrix} 1 & 1 & -1 \\\\ 3 & -1 & 2 \\\\ 4 & 2 & 1 \\end{bmatrix} = -5$, $\\det(A_y) = \\det\\begin{bmatrix} 2 & 1 & -1 \\\\ 1 & 3 & 2 \\\\ 3 & 4 & 1 \\end{bmatrix} = -10$, and $\\det(A_z) = \\det\\begin{bmatrix} 2 & 1 & 1 \\\\ 1 & -1 & 3 \\\\ 3 & 2 & 4 \\end{bmatrix} = -10$. Thus $x = \\frac{-5}{-10} = \\frac{1}{2}$, $y = \\frac{-10}{-10} = 1$, $z = \\frac{-10}{-10} = 1$.",
-    rubric: "Determinants det(A) = -10, det(A_x) = -5, det(A_y) = -10, det(A_z) = -10 and solution (1/2, 1, 1)."
-  },
-  {
-    id: "math-t07-11",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Gauss-Jordan Matrix Inversion",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Use **Gauss-Jordan elimination** on $[A \\mid I_3]$ to find the inverse $A^{-1}$ of: $$A = \\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & 5 & 3 \\\\ 1 & 0 & 1 \\end{bmatrix}$$",
-    hints: [
-      "Augment $A$ with $I_3$ on the right and apply elementary row operations until the left $3 \\times 3$ block becomes $I_3$."
-    ],
-    referenceSolution: "$\\left[\\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\\\ 2 & 5 & 3 & 0 & 1 & 0 \\\\ 1 & 0 & 1 & 0 & 0 & 1 \\end{array}\\right] \\to \\left[\\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & -2 & 1 & 0 \\\\ 0 & -2 & 0 & -1 & 0 & 1 \\end{array}\\right] \\to \\left[\\begin{array}{ccc|ccc} 1 & 0 & 0 & 5/2 & -1 & 1/2 \\\\ 0 & 1 & 0 & 1/2 & 0 & -1/2 \\\\ 0 & 0 & 1 & -5/2 & 1 & 1/2 \\end{array}\\right]$. Thus $A^{-1} = \\frac{1}{2}\\begin{bmatrix} 5 & -2 & 1 \\\\ 1 & 0 & -1 \\\\ -5 & 2 & 1 \\end{bmatrix}$.",
-    rubric: "Exact inverse matrix verified by AA^(-1) = I_3."
-  },
-  {
-    id: "math-t07-12",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Overdetermined Systems (4 Equations, 3 Unknowns)",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the value of $k \\in \\mathbb{R}$ for which the overdetermined system is consistent, and find its unique solution: $$\\begin{cases} x + y - z = 2 \\\\ 2x - y + z = 1 \\\\ x + 2y + z = 7 \\\\ 3x + y + 2z = k \\end{cases}$$",
-    hints: [
-      "Solve the first three equations for $(x, y, z)$, then substitute into the fourth equation $3x + y + 2z = k$."
-    ],
-    referenceSolution: "Adding Equations 1 and 2 gives $3x = 3 \\implies x = 1$. Substituting $x = 1$ into Equations 1 and 3 gives $y - z = 1$ and $2y + z = 6 \\implies 3y = 7 \\implies y = \\frac{7}{3}$ and $z = \\frac{4}{3}$. Plugging $(1, \\frac{7}{3}, \\frac{4}{3})$ into the 4th equation yields $k = 3(1) + \\frac{7}{3} + 2\\left(\\frac{4}{3}\\right) = 3 + 5 = 8$.",
-    rubric: "Unique solution (1, 7/3, 4/3) and k = 8."
-  },
-  {
-    id: "math-t07-13",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Rank of Parametric Matrices",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Determine $\\operatorname{rank}(M_t)$ for all real values of the parameter $t \\in \\mathbb{R}$: $$M_t = \\begin{bmatrix} 1 & t & 1 & 2 \\\\ 2 & 2t & 3 & 5 \\\\ 1 & t & 2 & t + 1 \\end{bmatrix}$$",
-    hints: [
-      "Apply $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - R_1$, then $R_3 \\leftarrow R_3 - R_2$."
-    ],
-    referenceSolution: "$M_t \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 - R_1}} \\begin{bmatrix} 1 & t & 1 & 2 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 1 & t - 1 \\end{bmatrix} \\xrightarrow{R_3 - R_2} \\begin{bmatrix} 1 & t & 1 & 2 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & t - 2 \\end{bmatrix}$. If $t = 2$, the third row is zero and $\\operatorname{rank}(M_2) = 2$; if $t \\neq 2$, there are three nonzero pivots and $\\operatorname{rank}(M_t) = 3$.",
-    rubric: "Must distinguish t = 2 (rank 2) and t != 2 (rank 3)."
-  },
-  {
-    id: "math-t07-14",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Homogeneous Systems with More Unknowns than Equations",
-    difficulty: "Easy",
-    examType: "theory",
-    prompt: "Prove that every homogeneous linear system $A\\mathbf{x} = \\mathbf{0}$ with $m$ equations and $n$ unknowns where $m < n$ must admit infinitely many non-trivial solutions.",
-    hints: [
-      "Use the bound $\\operatorname{rank}(A) \\le \\min(m, n) = m < n$ together with the Rouché-Capelli Theorem."
-    ],
-    referenceSolution: "Since $A$ has $m$ rows, $\\operatorname{rank}(A) \\le m$. Given $m < n$, we have $r = \\operatorname{rank}(A) < n$. Because a homogeneous system is always consistent ($\\mathbf{x} = \\mathbf{0}$ is a solution), the Rouché-Capelli Theorem implies the solution space has dimension $n - r \\ge n - m \\ge 1$, hence contains infinitely many non-zero vectors.",
-    rubric: "Must cite rank(A) <= m < n and deduce n - rank(A) >= 1 free parameters."
-  },
-  {
-    id: "math-t07-15",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Polynomial Interpolation via Linear Systems",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the unique quadratic polynomial $p(x) = a x^2 + b x + c$ whose graph passes through the points $(-1, 6)$, $(1, 2)$, and $(2, 9)$ by setting up and solving a $3 \\times 3$ linear system.",
-    hints: [
-      "Substitute $x = -1, 1, 2$ into $p(x) = ax^2 + bx + c$ to form three linear equations in $(a, b, c)$."
-    ],
-    referenceSolution: "System: $\\begin{cases} a - b + c = 6 \\\\ a + b + c = 2 \\\\ 4a + 2b + c = 9 \\end{cases}$. Subtracting Eq. 1 from Eq. 2 gives $2b = -4 \\implies b = -2$. Then $a + c = 4$, and Eq. 3 becomes $4a - 4 + c = 9 \\implies 4a + c = 13$. Subtracting gives $3a = 9 \\implies a = 3$ and $c = 1$. Thus $p(x) = 3x^2 - 2x + 1$.",
-    rubric: "Explicit polynomial p(x) = 3x^2 - 2x + 1."
-  },
-  {
-    id: "math-t07-16",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Parametric Homogeneous System",
-    difficulty: "Hard",
-    examType: "problem",
-    prompt: "Find all values of $k \\in \\mathbb{R}$ for which the homogeneous system below has non-trivial solutions, and compute a basis of the solution space for each such $k$: $$\\begin{cases} (k - 1)x + 2y + z = 0 \\\\ x + (k - 2)y + z = 0 \\\\ x + 2y + (k - 1)z = 0 \\end{cases}$$",
-    hints: [
-      "Compute the determinant of the coefficient matrix (notice subtracting $R_3$ from $R_1$ immediately factors out $k - 2$).",
-      "The critical values are $k = 2$ and $k = 0$."
-    ],
-    referenceSolution: "Row/determinant expansion: $R_1 - R_3$ gives $(k - 2)(x - z) = 0$. Computing $\\det(A) = k(k - 2)^2 = 0 \\iff k \\in \\{0, 2\\}$. **For $k = 0$:** System reduces to $x = z$ and $y = 0$, giving 1D solution space $\\operatorname{span}\\{(1, 0, 1)^T\\}$. **For $k = 2$:** All three equations become $x + 2y + z = 0$, giving 2D solution space $\\operatorname{span}\\{(-2, 1, 0)^T,\\; (-1, 0, 1)^T\\}$.",
-    rubric: "Must identify both k = 0 (1D basis) and k = 2 (2D basis)."
-  },
-  {
-    id: "math-t07-17",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "LU Factorization",
-    difficulty: "Hard",
-    examType: "problem",
-    prompt: "Find an $LU$ factorization ($L$ unit lower triangular, $U$ upper triangular) of $A = \\begin{bmatrix} 2 & 1 & -1 \\\\ 4 & 4 & 1 \\\\ -2 & 3 & 9 \\end{bmatrix}$ and use it to solve $A\\mathbf{x} = \\begin{bmatrix} 1 \\\\ 7 \\\\ 13 \\end{bmatrix}$ via forward and backward substitution.",
-    hints: [
-      "Record the row multipliers $m_{21} = 2$, $m_{31} = -1$, and $m_{32} = 2$ in the subdiagonal entries of $L$.",
-      "First solve $L\\mathbf{y} = \\mathbf{b}$, then solve $U\\mathbf{x} = \\mathbf{y}$."
-    ],
-    referenceSolution: "Elimination steps: $R_2 \\leftarrow R_2 - 2R_1$, $R_3 \\leftarrow R_3 - (-1)R_1$, then $R_3 \\leftarrow R_3 - 2R_2$, yielding $$L = \\begin{bmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ -1 & 2 & 1 \\end{bmatrix}, \\qquad U = \\begin{bmatrix} 2 & 1 & -1 \\\\ 0 & 2 & 3 \\\\ 0 & 0 & 2 \\end{bmatrix}$$ Forward substitution $L\\mathbf{y} = (1, 7, 13)^T$ gives $y_1 = 1$, $y_2 = 5$, $y_3 = 4$. Backward substitution $U\\mathbf{x} = (1, 5, 4)^T$ gives $z = 2$, $y = -\\frac{1}{2}$, $x = \\frac{7}{4}$.",
-    rubric: "Correct L, U matrices, intermediate vector y = (1, 5, 4)^T, and final solution (7/4, -1/2, 2)^T."
-  },
-  {
-    id: "math-t07-18",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Consistency Conditions on Right-Hand Side",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the explicit linear condition(s) on $(b_1, b_2, b_3) \\in \\mathbb{R}^3$ for the following system to be consistent: $$\\begin{cases} x_1 + 2x_2 - x_3 + x_4 = b_1 \\\\ 2x_1 + 4x_2 - x_3 + 3x_4 = b_2 \\\\ 3x_1 + 6x_2 - 2x_3 + 4x_4 = b_3 \\end{cases}$$",
-    hints: [
-      "Observe that $R_1 + R_2$ equals $R_3$ on the left-hand side."
-    ],
-    referenceSolution: "Row reducing $[A \\mid \\mathbf{b}]$ via $R_2 \\leftarrow R_2 - 2R_1$, $R_3 \\leftarrow R_3 - 3R_1$, and $R_3 \\leftarrow R_3 - R_2$ gives last row $[0\\; 0\\; 0\\; 0 \\mid b_3 - b_1 - b_2]$. By the Rouché-Capelli Theorem, the system is consistent if and only if $b_3 - b_1 - b_2 = 0$, i.e., $b_1 + b_2 = b_3$.",
-    rubric: "Condition b_1 + b_2 = b_3 required."
-  },
-  {
-    id: "math-t07-19",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Intersection of Three Planes in R^3",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the parametric equations of the line of intersection of the three planes in $\\mathbb{R}^3$: $$\\Pi_1: x + y + z = 4, \\qquad \\Pi_2: 2x - y + 3z = 5, \\qquad \\Pi_3: 4x + y + 5z = 13$$",
-    hints: [
-      "Set up the $3 \\times 3$ system and reduce to RREF; let $z = t \\in \\mathbb{R}$ be the free parameter."
-    ],
-    referenceSolution: "Row reducing: $\\begin{bmatrix} 1 & 1 & 1 & 4 \\\\ 2 & -1 & 3 & 5 \\\\ 4 & 1 & 5 & 13 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 1 & 1 & 4 \\\\ 0 & -3 & 1 & -3 \\\\ 0 & -3 & 1 & -3 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\begin{bmatrix} 1 & 0 & 4/3 & 3 \\\\ 0 & 1 & -1/3 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$. Setting $z = 3t$ ($t \\in \\mathbb{R}$) avoids fractions: $(x, y, z) = (3, 1, 0) + t(-4, 1, 3)$.",
-    rubric: "Valid parametric equation of the line (equivalent parameterizations accepted)."
-  },
-  {
-    id: "math-t07-20",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Rank & Invertibility Equivalence",
-    difficulty: "Easy",
-    examType: "theory",
-    prompt: "Let $A \\in \\mathbb{R}^{n \\times n}$ be a square matrix. State four equivalent conditions for $A$ to be invertible in terms of $\\operatorname{rank}(A)$, $\\det(A)$, the homogeneous system $A\\mathbf{x} = \\mathbf{0}$, and the RREF of $A$.",
-    hints: [
-      "Connect $\\operatorname{rank}(A) = n$, $\\det(A) \\neq 0$, trivial null space, and $\\operatorname{RREF}(A) = I_n$."
-    ],
-    referenceSolution: "For $A \\in \\mathbb{R}^{n \\times n}$, $A$ is invertible if and only if: (1) $\\operatorname{rank}(A) = n$; (2) $\\det(A) \\neq 0$; (3) the homogeneous system $A\\mathbf{x} = \\mathbf{0}$ has only the trivial solution $\\mathbf{x} = \\mathbf{0}$; and (4) $\\operatorname{RREF}(A) = I_n$.",
-    rubric: "All four equivalences accurately stated."
-  },
-  {
-    id: "math-t07-21",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Network Flow Linear System",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "A directed traffic network has four intersections $A, B, C, D$. Flows enter at $A$ ($100\\text{ cars/h}$) and exit at $C$ ($60\\text{ cars/h}$) and $D$ ($40\\text{ cars/h}$). Internal directed roads carry flows $x_1$ ($A \\to B$), $x_2$ ($A \\to D$), $x_3$ ($B \\to C$), and $x_4$ ($D \\to C$) with $x_i \\ge 0$. Set up the flow-conservation system (inflow = outflow at each node) and find all valid traffic flows.",
-    hints: [
-      "Node $A$: $x_1 + x_2 = 100$. Node $B$: $x_1 = x_3$. Node $D$: $x_2 = x_4$. Node $C$: $x_3 + x_4 = 60$? Check total inflow = total outflow ($100 = 60 + 40$)!"
-    ],
-    referenceSolution: "Conservation at each node: $A: x_1 + x_2 = 100$; $B: x_1 - x_3 = 0$; $D: x_2 - x_4 = 0$; $C: x_3 + x_4 = 60 + 40 = 100$. The 4th equation is the sum of the first three. Letting $x_4 = t$, we obtain $(x_1, x_2, x_3, x_4) = (100 - t,\\; t,\\; 100 - t,\\; t)$ with $0 \\le t \\le 100$ (from $x_i \\ge 0$).",
-    rubric: "General flow solution (100 - t, t, 100 - t, t) with non-negativity bounds 0 <= t <= 100."
-  },
-  {
-    id: "math-t07-22",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Complex-Valued Linear System",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Solve the $2 \\times 2$ complex linear system for $(z_1, z_2) \\in \\mathbb{C}^2$: $$\\begin{cases} (1 + i)z_1 + 2z_2 = 3 + i \\\\ i z_1 + (1 - i)z_2 = 2 \\end{cases}$$",
-    hints: [
-      "Multiply the first equation by $(1 - i)$ (note $(1 + i)(1 - i) = 2$) or use Cramer's Rule over $\\mathbb{C}$."
-    ],
-    referenceSolution: "$\\det(A) = (1 + i)(1 - i) - 2i = 2 - 2i$. Using Cramer's Rule: $\\det(A_1) = (3 + i)(1 - i) - 4 = (4 - 2i) - 4 = -2i$, so $z_1 = \\frac{-2i}{2 - 2i} = \\frac{-i(1 + i)}{2} = \\frac{1 - i}{2}$. Next, $\\det(A_2) = (1 + i)(2) - i(3 + i) = 2 + 2i - 3i + 1 = 3 - i$, so $z_2 = \\frac{3 - i}{2 - 2i} = \\frac{(3 - i)(1 + i)}{4} = \\frac{4 + 2i}{4} = 1 + \\frac{1}{2}i$.",
-    rubric: "Both z_1 = (1 - i)/2 and z_2 = 1 + i/2 required."
-  },
-  {
-    id: "math-t07-23",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Elementary Matrices",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Let $A = \\begin{bmatrix} 1 & -2 & 3 \\\\ 4 & 0 & 5 \\\\ -1 & 2 & 1 \\end{bmatrix}$. Write down the $3 \\times 3$ elementary matrices $E_1$ and $E_2$ corresponding to $R_2 \\leftarrow R_2 - 4R_1$ and $R_3 \\leftarrow R_3 + R_1$, compute $E_2 E_1 A$, and state $(E_2 E_1)^{-1}$.",
-    hints: [
-      "Apply each row operation to $I_3$ to construct $E_1$ and $E_2$.",
-      "Remember $(E_2 E_1)^{-1} = E_1^{-1} E_2^{-1}$."
-    ],
-    referenceSolution: "$$E_1 = \\begin{bmatrix} 1 & 0 & 0 \\\\ -4 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}, \\quad E_2 = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}, \\quad E_2 E_1 A = \\begin{bmatrix} 1 & -2 & 3 \\\\ 0 & 8 & -7 \\\\ 0 & 0 & 4 \\end{bmatrix}$$ And $(E_2 E_1)^{-1} = E_1^{-1} E_2^{-1} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 4 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}$.",
-    rubric: "Accurate E_1, E_2, upper triangular product E_2 E_1 A, and inverse."
-  },
-  {
-    id: "math-t07-24",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Uniqueness of RREF",
+    id: "math-t09-09",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Sum & Intersection of Subspaces (Grassmann's Formula)",
     difficulty: "Hard",
     examType: "theory",
-    prompt: "Explain why if two matrices $A, B \\in \\mathbb{R}^{m \\times n}$ are **row-equivalent** ($B = PA$ for some invertible matrix $P \\in \\mathbb{R}^{m \\times m}$), then $\\ker(A) = \\ker(B)$ and $\\operatorname{rank}(A) = \\operatorname{rank}(B)$.",
+    prompt: "State **Grassmann's Dimension Formula** for two subspaces $U, W$ of a finite-dimensional vector space $V$, and verify it explicitly in $\\mathbb{R}^3$ for $U = \\{(x, y, z) : x + y + z = 0\\}$ and $W = \\{(x, y, z) : x - y = 0\\}$.",
     hints: [
-      "Show $A\\mathbf{x} = \\mathbf{0} \\iff PA\\mathbf{x} = \\mathbf{0}$ using invertibility of $P$, then apply the Rank-Nullity Theorem."
+      "Grassmann's Formula: $\\dim(U + W) = \\dim(U) + \\dim(W) - \\dim(U \\cap W)$.",
+      "Find $\\dim(U) = 2$, $\\dim(W) = 2$, and find $U \\cap W$ by solving $x + y + z = 0$ and $x - y = 0$."
     ],
-    referenceSolution: "If $A\\mathbf{x} = \\mathbf{0}$, then $B\\mathbf{x} = PA\\mathbf{x} = P\\mathbf{0} = \\mathbf{0}$. Conversely, if $B\\mathbf{x} = \\mathbf{0}$, multiplying on the left by $P^{-1}$ gives $A\\mathbf{x} = P^{-1}B\\mathbf{x} = \\mathbf{0}$. Thus $\\ker(A) = \\ker(B)$, so $\\dim\\ker(A) = \\dim\\ker(B)$. By the Rank-Nullity Theorem, $\\operatorname{rank}(A) = n - \\dim\\ker(A) = n - \\dim\\ker(B) = \\operatorname{rank}(B)$.",
-    rubric: "Must prove double inclusion ker(A) = ker(B) via P and P^(-1) and deduce equal ranks."
+    referenceSolution: "**Grassmann's Formula:** $\\dim(U + W) = \\dim(U) + \\dim(W) - \\dim(U \\cap W)$. **Verification:** $\\dim(U) = 2$ (basis $\\{(-1, 1, 0)^T, (-1, 0, 1)^T\\}$) and $\\dim(W) = 2$ (basis $\\{(1, 1, 0)^T, (0, 0, 1)^T\\}$). For $U \\cap W$: $x = y$ and $z = -2x$, giving 1D space $\\operatorname{span}\\{(1, 1, -2)^T\\}$, so $\\dim(U \\cap W) = 1$. Since $U + W \\subseteq \\mathbb{R}^3$ has $\\dim(U + W) \\le 3$ and $\\dim(U + W) \\ge \\dim(U) = 2$ with $(1, 1, 0)^T \\notin U$, $\\dim(U + W) = 3$. Checking: $3 = 2 + 2 - 1$.",
+    rubric: "Accurate Grassmann formula plus dimensions dim(U)=2, dim(W)=2, dim(U cap W)=1, dim(U+W)=3."
   },
   {
-    id: "math-t07-25",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Solving Matrix Equations AX = B",
+    id: "math-t09-10",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Direct Sum of Subspaces",
+    difficulty: "Medium",
+    examType: "theory",
+    prompt: "Define the **direct sum** $V = U \\oplus W$ of two subspaces $U, W \\subseteq V$, and prove that $U \\oplus W = V$ holds if and only if $U + W = V$ and $U \\cap W = \\{\\mathbf{0}\\}$.",
+    hints: [
+      "Direct sum means every $\\mathbf{v} \\in V$ decomposes **uniquely** as $\\mathbf{v} = \\mathbf{u} + \\mathbf{w}$ with $\\mathbf{u} \\in U$ and $\\mathbf{w} \\in W$."
+    ],
+    referenceSolution: "$V = U \\oplus W$ means every $\\mathbf{v} \\in V$ has a **unique** representation $\\mathbf{v} = \\mathbf{u} + \\mathbf{w}$ with $\\mathbf{u} \\in U, \\mathbf{w} \\in W$. **($\\implies$)** Existence of decomposition means $U + W = V$. If $\\mathbf{x} \\in U \\cap W$, then $\\mathbf{x} = \\mathbf{x} + \\mathbf{0} = \\mathbf{0} + \\mathbf{x}$ gives two representations of $\\mathbf{x}$, so by uniqueness $\\mathbf{x} = \\mathbf{0}$. **($\\Longleftarrow$)** Suppose $U + W = V$ and $U \\cap W = \\{\\mathbf{0}\\}$. If $\\mathbf{u}_1 + \\mathbf{w}_1 = \\mathbf{u}_2 + \\mathbf{w}_2$ with $\\mathbf{u}_i \\in U, \\mathbf{w}_i \\in W$, then $\\mathbf{u}_1 - \\mathbf{u}_2 = \\mathbf{w}_2 - \\mathbf{w}_1 \\in U \\cap W = \\{\\mathbf{0}\\}$, forcing $\\mathbf{u}_1 = \\mathbf{u}_2$ and $\\mathbf{w}_1 = \\mathbf{w}_2$.",
+    rubric: "Definition of unique decomposition and proof of both directions using U cap W = {0}."
+  },
+  {
+    id: "math-t09-11",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Row Space, Column Space & Null Space Dimensions",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Solve the matrix equation $AX = B$ for $X \\in \\mathbb{R}^{2 \\times 2}$ using simultaneous Gauss-Jordan elimination on $[A \\mid B]$, where $A = \\begin{bmatrix} 3 & 5 \\\\ 2 & 4 \\end{bmatrix}$ and $B = \\begin{bmatrix} 1 & 7 \\\\ 2 & 6 \\end{bmatrix}$.",
+    prompt: "Let $A = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 4 & 1 & 3 \\\\ 3 & 6 & 1 & 4 \\end{bmatrix}$. Find bases and dimensions of $\\operatorname{Row}(A)$, $\\operatorname{Col}(A)$, and $\\ker(A)$.",
     hints: [
-      "Reduce $[A \\mid B]$ to $[I_2 \\mid A^{-1}B]$."
+      "Notice $R_3 = R_1 + R_2$, and reduce $A$ to RREF to read off $\\operatorname{Row}(A)$, pivot columns of $A$ for $\\operatorname{Col}(A)$, and null space vectors for $\\ker(A)$."
     ],
-    referenceSolution: "$\\left[\\begin{array}{cc|cc} 3 & 5 & 1 & 7 \\\\ 2 & 4 & 2 & 6 \\end{array}\\right] \\xrightarrow{R_1 - R_2} \\left[\\begin{array}{cc|cc} 1 & 1 & -1 & 1 \\\\ 2 & 4 & 2 & 6 \\end{array}\\right] \\xrightarrow{R_2 - 2R_1} \\left[\\begin{array}{cc|cc} 1 & 1 & -1 & 1 \\\\ 0 & 2 & 4 & 4 \\end{array}\\right] \\to \\left[\\begin{array}{cc|cc} 1 & 0 & -3 & -1 \\\\ 0 & 1 & 2 & 2 \\end{array}\\right]$. Thus $X = \\begin{bmatrix} -3 & -1 \\\\ 2 & 2 \\end{bmatrix}$.",
-    rubric: "Exact matrix X = [[-3, -1], [2, 2]]."
+    referenceSolution: "$A \\to \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$ (already in RREF). **Row space:** basis $\\{(1, 2, 0, 1), (0, 0, 1, 1)\\}$, $\\dim\\operatorname{Row}(A) = 2$. **Column space:** pivot columns $1$ and $3$ of $A$ give basis $\\{(1, 2, 3)^T, (0, 1, 1)^T\\}$, $\\dim\\operatorname{Col}(A) = 2$. **Null space:** $x_1 = -2x_2 - x_4$ and $x_3 = -x_4$, so basis is $\{(-2, 1, 0, 0)^T, (-1, 0, -1, 1)^T\}$, $\\dim\\ker(A) = 2$.",
+    rubric: "Bases and dimension 2 for all three subspaces: Row(A), Col(A), and ker(A)."
   },
   {
-    id: "math-t07-26",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Rational Parameter Linear System",
+    id: "math-t09-12",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Extending & Extracting a Basis",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Consider the set of four vectors in $\\mathbb{R}^4$: $\\mathbf{v}_1 = (1, 1, 0, 0)^T$, $\\mathbf{v}_2 = (0, 1, 1, 0)^T$, $\\mathbf{v}_3 = (1, 2, 1, 0)^T$, and $\\mathbf{v}_4 = (0, 0, 1, 1)^T$. Determine whether $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3, \\mathbf{v}_4\\}$ is a basis of $\\mathbb{R}^4$; if not, extract a basis of their span and extend it to a basis of $\\mathbb{R}^4$.",
+    hints: [
+      "Notice $\\mathbf{v}_3 = \\mathbf{v}_1 + \\mathbf{v}_2$, so $\\mathbf{v}_3$ is a linear combination of $\\mathbf{v}_1$ and $\\mathbf{v}_2$."
+    ],
+    referenceSolution: "Since $\\mathbf{v}_3 = \\mathbf{v}_1 + \\mathbf{v}_2$, the four vectors are linearly dependent and hence **not** a basis of $\\mathbb{R}^4$. Dropping $\\mathbf{v}_3$, $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_4\\}$ is linearly independent and spans the same 3D subspace. Extending to a basis of $\\mathbb{R}^4$ with $\\mathbf{e}_1 = (1, 0, 0, 0)^T$ (since its 1st coordinate is independent of $\\mathbf{v}_2, \\mathbf{v}_4$ and $e_3 - e_2$ is not spanned): $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_4, (1, 0, 0, 0)^T\\}$ is a basis of $\\mathbb{R}^4$ (verified since $\\det\\begin{bmatrix} 1 & 0 & 0 & 1 \\\\ 1 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 \\\\ 0 & 0 & 1 & 0 \\end{bmatrix}$? Wait: row 4 is $(0,0,1,0)$, so let's pick $\\mathbf{e}_4 = (0, 0, 0, 1)^T$: $\\det\\begin{bmatrix} 1 & 0 & 0 & 0 \\\\ 1 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 \\\\ 0 & 0 & 1 & 1 \\end{bmatrix} = 1 \\neq 0$!).",
+    rubric: "Must identify v_3 = v_1 + v_2 and provide a valid 4-vector basis of R^4."
+  },
+  {
+    id: "math-t09-13",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Matrices as a Vector Space M_{2x2}(R)",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "In the vector space $\\mathbb{R}^{2 \\times 2}$ (dimension $4$), determine whether the three matrices $A_1 = \\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix}$, $A_2 = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$, and $A_3 = \\begin{bmatrix} 1 & 0 \\\\ -1 & 0 \\end{bmatrix}$ are linearly independent.",
+    hints: [
+      "Compute $A_1 - A_2$ and compare with $A_3$."
+    ],
+    referenceSolution: "Notice that $$A_1 - A_2 = \\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix} - \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ -1 & 0 \\end{bmatrix} = A_3$$ Thus $A_1 - A_2 - A_3 = O$ with non-zero coefficients $(1, -1, -1)$, so the three matrices are **linearly dependent**.",
+    rubric: "Explicit linear relation A_1 - A_2 - A_3 = O and conclusion of linear dependence."
+  },
+  {
+    id: "math-t09-14",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Coordinate Vectors in R^3",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "Find the coordinate vector $[\\mathbf{x}]_{\\mathcal{B}}$ of $\\mathbf{x} = (5, 3, -2)^T$ with respect to the basis $\\mathcal{B} = \\{(1, 1, 0)^T, (0, 1, 1)^T, (1, 0, 1)^T\\}$ of $\\mathbb{R}^3$.",
+    hints: [
+      "Solve $c_1(1, 1, 0)^T + c_2(0, 1, 1)^T + c_3(1, 0, 1)^T = (5, 3, -2)^T$."
+    ],
+    referenceSolution: "System: $c_1 + c_3 = 5$, $c_1 + c_2 = 3$, $c_2 + c_3 = -2$. Adding all three equations gives $2(c_1 + c_2 + c_3) = 6 \\implies c_1 + c_2 + c_3 = 3$. Subtracting each equation from this sum: $c_2 = -2$, $c_3 = 0$, and $c_1 = 5$. Thus $[\\mathbf{x}]_{\\mathcal{B}} = (5, -2, 0)^T$.",
+    rubric: "Exact coordinate vector (5, -2, 0)^T."
+  },
+  {
+    id: "math-t09-15",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Linear Independence of Functions",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Prove that the functions $f_1(x) = 1$, $f_2(x) = e^x$, and $f_3(x) = e^{-x}$ are **linearly independent** in the vector space of real-valued functions on $\\mathbb{R}$.",
+    hints: [
+      "Assume $c_1 + c_2 e^x + c_3 e^{-x} = 0$ for all $x \\in \\mathbb{R}$, and evaluate at multiple values of $x$ (e.g., $x = 0$, $x = 1$, $x = -1$) or differentiate twice."
+    ],
+    referenceSolution: "Suppose $c_1 + c_2 e^x + c_3 e^{-x} = 0$ for all $x \\in \\mathbb{R}$. Evaluating at $x = 0$ gives $c_1 + c_2 + c_3 = 0$. Differentiating with respect to $x$ gives $c_2 e^x - c_3 e^{-x} = 0$ (at $x = 0$: $c_2 - c_3 = 0 \implies c_3 = c_2$). Differentiating a second time gives $c_2 e^x + c_3 e^{-x} = 0$ (at $x = 0$: $c_2 + c_3 = 0$). Hence $c_2 = c_3 = 0$, and substituting back gives $c_1 = 0$. Thus $\{1, e^x, e^{-x}\}$ is linearly independent.",
+    rubric: "Must prove c_1 = c_2 = c_3 = 0 rigorously (via differentiation or evaluation at distinct points)."
+  },
+  {
+    id: "math-t09-16",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Steinitz Exchange / Basis Size Theorem",
     difficulty: "Hard",
-    examType: "problem",
-    prompt: "Analyze the linear system for all $m \\in \\mathbb{R}$: $$\\begin{cases} mx + y + z = m \\\\ x + my + z = m^2 \\\\ x + y + mz = m^3 \\end{cases}$$",
+    examType: "theory",
+    prompt: "Prove that if a vector space $V$ admits a basis of $n$ vectors, then any set of $m > n$ vectors in $V$ is **linearly dependent**.",
     hints: [
-      "Compute $\\det(A) = (m - 1)^2(m + 2)$ and test $m = 1$, $m = -2$, and $m \\notin \\{1, -2\\}$."
+      "Write each of the $m$ vectors in terms of the $n$-vector basis $\\{\\mathbf{b}_1, \\dots, \\mathbf{b}_n\\}$, forming an $n \\times m$ coefficient matrix with $n < m$."
     ],
-    referenceSolution: "$\\det(A) = (m - 1)^2(m + 2)$. **Case 1 ($m = 1$):** All three equations reduce to $x + y + z = 1$, giving $\\infty^2$ solutions $(1 - s - t, s, t)$. **Case 2 ($m = -2$):** Summing the three equations gives $0 = -2 + 4 - 8 = -6 \\neq 0$, so **no solution**. **Case 3 ($m \\neq 1, -2$):** Unique solution via Cramer's rule / elimination: $x = \\frac{-m^3 - m^2 + m}{m + 2}$? Let's simplify cleanly: summing gives $(m+2)(x+y+z) = m(1 + m + m^2)$, while subtracting $x + y + z = \\frac{m(m^2+m+1)}{m+2}$ from each equation $(m-1)x = m - (x+y+z)$ gives: $$x = \\frac{m(1 - m)}{m + 2}, \\quad y = \\frac{m(m^2 + m - 1)}{m + 2}, \\quad z = \\frac{m(m^3 + m^2 - m - 1)}{m + 2} = \\frac{m(m - 1)(m + 1)^2}{m + 2}$$",
-    rubric: "Must analyze m = 1 (infinitely many), m = -2 (inconsistent), and m != 1, -2 (unique solution)."
+    referenceSolution: "Let $\\mathcal{B} = \\{\\mathbf{b}_1, \\dots, \\mathbf{b}_n\\}$ be a basis of $V$, and let $\\mathbf{w}_1, \\dots, \\mathbf{w}_m \\in V$ with $m > n$. Express each $\\mathbf{w}_j = \\sum_{i=1}^n a_{ij}\\mathbf{b}_i$. A linear combination $\\sum_{j=1}^m c_j\\mathbf{w}_j = \\mathbf{0}$ holds iff $\\sum_{j=1}^m c_j a_{ij} = 0$ for all $i = 1, \\dots, n$. This is a homogeneous linear system of $n$ equations in $m$ unknowns with $n < m$, so it admits a non-trivial solution $(c_1, \\dots, c_m) \\neq \\mathbf{0}$. Hence $\\{\\mathbf{w}_1, \\dots, \\mathbf{w}_m\\}$ is linearly dependent.",
+    rubric: "Must translate vector dependence into a homogeneous system with n < m and invoke non-trivial solutions."
   },
   {
-    id: "math-t07-27",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Pivot Columns & Column Space Basis",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Given $A = \\begin{bmatrix} 1 & 2 & 3 & 1 & 4 \\\\ 2 & 4 & 7 & 3 & 9 \\\\ -1 & -2 & -2 & 0 & -3 \\end{bmatrix}$, reduce $A$ to echelon form to find $\\operatorname{rank}(A)$ and select a subset of columns of $A$ forming a basis of $\\operatorname{Col}(A)$.",
-    hints: [
-      "Always pick the pivot columns from the **original** matrix $A$, not from its RREF."
-    ],
-    referenceSolution: "$A \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 + R_1}} \\begin{bmatrix} 1 & 2 & 3 & 1 & 4 \\\\ 0 & 0 & 1 & 1 & 1 \\\\ 0 & 0 & 1 & 1 & 1 \\end{bmatrix} \\xrightarrow{R_3 - R_2} \\begin{bmatrix} 1 & 2 & 3 & 1 & 4 \\\\ 0 & 0 & 1 & 1 & 1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{bmatrix}$. The pivots are in columns $1$ and $3$, so $\\operatorname{rank}(A) = 2$ and a basis of $\\operatorname{Col}(A)$ is $\\left\\{ \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix},\\; \\begin{bmatrix} 3 \\\\ 7 \\\\ -2 \\end{bmatrix} \\right\\}$.",
-    rubric: "Rank = 2 and original columns 1 and 3 chosen as basis."
-  },
-  {
-    id: "math-t07-28",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Consistent System with Two Particular Solutions",
+    id: "math-t09-17",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Subspace Generated by a Set & Idempotence of Span",
     difficulty: "Easy",
     examType: "theory",
-    prompt: "Suppose $\\mathbf{u}$ and $\\mathbf{v}$ are two distinct solutions of the linear system $A\\mathbf{x} = \\mathbf{b}$. Prove that for every scalar $\\lambda \\in \\mathbb{R}$, the affine combination $\\mathbf{w} = (1 - \\lambda)\\mathbf{u} + \\lambda\\mathbf{v}$ is also a solution of $A\\mathbf{x} = \\mathbf{b}$.",
+    prompt: "Prove that for any subset $S \\subseteq V$ of a vector space $V$, $\\operatorname{span}(S)$ is the **smallest subspace** of $V$ containing $S$ (i.e., $\\operatorname{span}(S)$ is a subspace containing $S$, and if $W$ is any subspace with $S \\subseteq W$, then $\\operatorname{span}(S) \\subseteq W$).",
     hints: [
-      "Compute $A\\big((1 - \\lambda)\\mathbf{u} + \\lambda\\mathbf{v}\\big)$ using linearity and $A\\mathbf{u} = A\\mathbf{v} = \\mathbf{b}$."
+      "Every subspace $W$ containing $S$ must be closed under finite linear combinations."
     ],
-    referenceSolution: "$$A\\big((1 - \\lambda)\\mathbf{u} + \\lambda\\mathbf{v}\\big) = (1 - \\lambda)A\\mathbf{u} + \\lambda A\\mathbf{v} = (1 - \\lambda)\\mathbf{b} + \\lambda\\mathbf{b} = (1 - \\lambda + \\lambda)\\mathbf{b} = \\mathbf{b}$$ Hence $\\mathbf{w}$ solves $A\\mathbf{x} = \\mathbf{b}$ for all $\\lambda \\in \\mathbb{R}$ (which also proves a consistent system over $\\mathbb{R}$ cannot have finitely many solutions $> 1$).",
-    rubric: "Clean algebraic proof using linearity of A."
+    referenceSolution: "If $S = \\emptyset$, $\\operatorname{span}(\\emptyset) = \\{\\mathbf{0}\\}$ is a subspace contained in every subspace. If $S \\neq \\emptyset$, $\\operatorname{span}(S)$ is closed under addition and scalar multiplication by definition of linear combinations, and every $\\mathbf{s} \\in S$ equals $1\\cdot\\mathbf{s} \\in \\operatorname{span}(S)$. Now let $W$ be any subspace with $S \\subseteq W$. Since $W$ is closed under addition and scalar multiplication, by induction $W$ contains every finite linear combination $\\sum_{i=1}^k c_i\\mathbf{s}_i$ ($\\mathbf{s}_i \\in S$). Thus $\\operatorname{span}(S) \\subseteq W$.",
+    rubric: "Must prove both that span(S) contains S and is contained in every subspace containing S."
   },
   {
-    id: "math-t07-29",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Underdetermined System with Constraint",
+    id: "math-t09-18",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Intersection of Subspaces",
+    difficulty: "Easy",
+    examType: "theory",
+    prompt: "Prove that the intersection $U \\cap W$ of two subspaces $U$ and $W$ of a vector space $V$ is always a subspace of $V$, whereas the union $U \\cup W$ is a subspace if and only if $U \\subseteq W$ or $W \\subseteq U$.",
+    hints: [
+      "For $U \\cap W$, check closure under $\\mathbf{u} + \\mathbf{v}$ and $c\\mathbf{u}$ using membership in both $U$ and $W$.",
+      "For $U \\cup W$, prove ($\\Longleftarrow$) trivially and ($\\implies$) by contradiction if $\\mathbf{u} \\in U \\setminus W$ and $\\mathbf{w} \\in W \\setminus U$, considering $\\mathbf{u} + \\mathbf{w}$."
+    ],
+    referenceSolution: "**Intersection:** Both $U$ and $W$ contain $\\mathbf{0}$, so $\\mathbf{0} \\in U \\cap W$. If $\\mathbf{x}, \\mathbf{y} \\in U \\cap W$ and $c \\in \\mathbb{R}$, then $\\mathbf{x} + \\mathbf{y}$ and $c\\mathbf{x}$ lie in $U$ (since $U$ is a subspace) and in $W$ (since $W$ is a subspace), so they lie in $U \\cap W$. **Union:** Clearly $U \\subseteq W$ or $W \\subseteq U$ makes $U \\cup W$ equal to $W$ or $U$, which is a subspace. Conversely, suppose $U \\cup W$ is a subspace and neither $U \\subseteq W$ nor $W \\subseteq U$; pick $\\mathbf{u} \\in U \\setminus W$ and $\\mathbf{w} \\in W \\setminus U$. Since $\\mathbf{u} + \\mathbf{w} \\in U \\cup W$, either $\\mathbf{u} + \\mathbf{w} \\in U \\implies \\mathbf{w} = (\\mathbf{u} + \\mathbf{w}) - \\mathbf{u} \\in U$ (contradiction) or $\\mathbf{u} + \\mathbf{w} \\in W \\implies \\mathbf{u} = (\\mathbf{u} + \\mathbf{w}) - \\mathbf{w} \\in W$ (contradiction).",
+    rubric: "Proof of subspace property for intersection plus both directions for union."
+  },
+  {
+    id: "math-t09-19",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Symmetric Matrices Subspace",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Find all solutions $(x, y, z) \\in \\mathbb{R}^3$ of $\\begin{cases} x + y + z = 6 \\\\ 2x - y + 3z = 9 \\end{cases}$ that also satisfy $x^2 + y^2 + z^2 = 14$.",
+    prompt: "Let $\\operatorname{Sym}_2(\\mathbb{R}) = \\{A \\in \\mathbb{R}^{2 \\times 2} : A^T = A\\}$. Prove $\\operatorname{Sym}_2(\\mathbb{R})$ is a subspace of $\\mathbb{R}^{2 \\times 2}$, write down an explicit basis, and state its dimension.",
     hints: [
-      "First solve the linear system parametrically in terms of $z = t$: $x = 5 - \\frac{4}{3}t$, $y = 1 + \\frac{1}{3}t$.",
-      "Substitute into $x^2 + y^2 + z^2 = 14$ to obtain a quadratic in $t$."
+      "Use $(A + B)^T = A^T + B^T$ and $(cA)^T = cA^T$."
     ],
-    referenceSolution: "Linear reduction gives $x = 5 - \\frac{4}{3}t$ and $y = 1 + \\frac{1}{3}t$ ($z = t$). Substituting into $x^2 + y^2 + z^2 = 14$: $$\\left(5 - \\frac{4}{3}t\\right)^2 + \\left(1 + \\frac{1}{3}t\\right)^2 + t^2 = 14 \\implies \\frac{26}{9}t^2 - \\frac{38}{3}t + 12 = 0 \\implies 13t^2 - 57t + 54 = 0$$ Factoring $(t - 3)(13t - 18) = 0$ gives $t = 3 \\implies (1, 2, 3)$ and $t = \\frac{18}{13} \\implies \\left(\\frac{41}{13}, \\frac{19}{13}, \\frac{18}{13}\\right)$.",
-    rubric: "Both solutions (1, 2, 3) and (41/13, 19/13, 18/13) required."
+    referenceSolution: "Since $(A + B)^T = A^T + B^T = A + B$ and $(cA)^T = cA^T = cA$ for $A, B \\in \\operatorname{Sym}_2(\\mathbb{R})$ and $c \\in \\mathbb{R}$, $\\operatorname{Sym}_2(\\mathbb{R})$ is a subspace. Every symmetric $2 \\times 2$ matrix has the form $\\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix} = a\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix} + b\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} + c\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}$. These three matrices are linearly independent and span $\\operatorname{Sym}_2(\\mathbb{R})$, so $\\dim\\operatorname{Sym}_2(\\mathbb{R}) = 3$.",
+    rubric: "Subspace proof, three basis matrices, and dimension 3."
   },
   {
-    id: "math-t07-30",
-    topic: "Linear Systems & Gaussian Elimination",
-    subtopic: "Rank Inequalities",
+    id: "math-t09-20",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Trace-Zero Matrices Subspace",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Let $W = \\{A \\in \\mathbb{R}^{2 \\times 2} : \\operatorname{tr}(A) = 0\\}$. Find a basis of $W$ and determine $\\dim(W)$.",
+    hints: [
+      "A matrix $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ has trace zero iff $d = -a$."
+    ],
+    referenceSolution: "$\\operatorname{tr}\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = a + d = 0 \\iff d = -a$. Thus any $A \\in W$ writes uniquely as: $$\\begin{bmatrix} a & b \\\\ c & -a \\end{bmatrix} = a\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} + b\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} + c\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$$ A basis is $\\left\\{\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}\\right\\}$, so $\\dim(W) = 3$.",
+    rubric: "Three linearly independent basis matrices and dimension 3."
+  },
+  {
+    id: "math-t09-21",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Parametric Subspace Dimension",
+    difficulty: "Hard",
+    examType: "problem",
+    prompt: "In $\\mathbb{R}^3$, let $U_k = \\operatorname{span}\\{(1, k, 0)^T,\\; (0, 1, k)^T,\\; (1, 1 + k, k)^T\\}$ for $k \\in \\mathbb{R}$. Determine $\\dim(U_k)$ for all $k \\in \\mathbb{R}$.",
+    hints: [
+      "Notice the third vector equals $(1, k, 0)^T + (0, 1, k)^T$ for **every** $k \\in \\mathbb{R}$!"
+    ],
+    referenceSolution: "For every $k \\in \\mathbb{R}$, $\\mathbf{v}_3 = (1, 1 + k, k)^T = (1, k, 0)^T + (0, 1, k)^T = \\mathbf{v}_1 + \\mathbf{v}_2$, so $\\operatorname{span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\} = \\operatorname{span}\\{\\mathbf{v}_1, \\mathbf{v}_2\\}$. Because $\\mathbf{v}_1 = (1, k, 0)^T$ and $\\mathbf{v}_2 = (0, 1, k)^T$ have first components $1$ and $0$ respectively, they are linearly independent for **every** $k \\in \\mathbb{R}$. Thus $\\dim(U_k) = 2$ for all $k \\in \\mathbb{R}$.",
+    rubric: "Must recognize v_3 = v_1 + v_2 and linear independence of v_1, v_2 for all k, giving dim = 2."
+  },
+  {
+    id: "math-t09-22",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Transition Between Two Non-Standard Bases",
+    difficulty: "Hard",
+    examType: "problem",
+    prompt: "In $\\mathbb{R}^2$, let $\\mathcal{B}_1 = \\{(1, 1)^T, (1, -1)^T\\}$ and $\\mathcal{B}_2 = \\{(2, 1)^T, (1, 3)^T\\}$. Find the change-of-basis matrix $P_{\\mathcal{B}_2 \\leftarrow \\mathcal{B}_1}$ such that $[\\mathbf{x}]_{\\mathcal{B}_2} = P_{\\mathcal{B}_2 \\leftarrow \\mathcal{B}_1} [\\mathbf{x}]_{\\mathcal{B}_1}$.",
+    hints: [
+      "Use the factorization $P_{\\mathcal{B}_2 \\leftarrow \\mathcal{B}_1} = P_{\\mathcal{B}_2 \\leftarrow \\mathcal{E}} P_{\\mathcal{E} \\leftarrow \\mathcal{B}_1} = M_2^{-1} M_1$, where $M_1 = [\\mathbf{b}_{1,1}\\; \\mathbf{b}_{1,2}]$ and $M_2 = [\\mathbf{b}_{2,1}\\; \\mathbf{b}_{2,2}]$."
+    ],
+    referenceSolution: "Let $M_1 = \\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}$ and $M_2 = \\begin{bmatrix} 2 & 1 \\\\ 1 & 3 \\end{bmatrix}$. Since $\\det(M_2) = 6 - 1 = 5$, $M_2^{-1} = \\frac{1}{5}\\begin{bmatrix} 3 & -1 \\\\ -1 & 2 \\end{bmatrix}$. Therefore: $$P_{\\mathcal{B}_2 \\leftarrow \\mathcal{B}_1} = M_2^{-1} M_1 = \\frac{1}{5}\\begin{bmatrix} 3 & -1 \\\\ -1 & 2 \\end{bmatrix}\\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix} = \\frac{1}{5}\\begin{bmatrix} 2 & 4 \\\\ 1 & -3 \\end{bmatrix}$$",
+    rubric: "Exact matrix (1/5) [[2, 4], [1, -3]]."
+  },
+  {
+    id: "math-t09-23",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Span Equality of Two Vector Sets",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Determine whether $\\operatorname{span}\\{(1, 2, 0)^T, (0, 1, 1)^T\\}$ and $\\operatorname{span}\\{(1, 3, 1)^T, (2, 5, 1)^T\\}$ are equal subspaces of $\\mathbb{R}^3$.",
+    hints: [
+      "Check if $(2, 5, 1)^T$ is in the first span: $(2, 5, 1)^T = 2(1, 2, 0)^T + 1(0, 1, 1)^T$, and $(1, 3, 1)^T = 1(1, 2, 0)^T + 1(0, 1, 1)^T$. Since both sets have two linearly independent vectors, compare their spans."
+    ],
+    referenceSolution: "Let $U = \\operatorname{span}\\{(1, 2, 0)^T, (0, 1, 1)^T\\}$ and $W = \\operatorname{span}\\{(1, 3, 1)^T, (2, 5, 1)^T\\}$. Clearly $\\dim(U) = 2$ and $\\dim(W) = 2$ (as $(1, 3, 1)^T$ and $(2, 5, 1)^T$ are not scalar multiples). Moreover, $(1, 3, 1)^T = (1, 2, 0)^T + (0, 1, 1)^T \\in U$ and $(2, 5, 1)^T = 2(1, 2, 0)^T + (0, 1, 1)^T \\in U$. Thus $W \\subseteq U$, and since $\\dim(W) = \\dim(U) = 2$, we conclude $U = W$.",
+    rubric: "Must show both generators of W lie in U and justify equality (via dimension or expressing basis of U in W)."
+  },
+  {
+    id: "math-t09-24",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Dimension of Sum of Two Subspaces in R^4",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "In $\\mathbb{R}^4$, let $U = \\operatorname{span}\\{(1, 1, 0, 0)^T, (0, 0, 1, 1)^T\\}$ and $W = \\operatorname{span}\\{(1, 0, 1, 0)^T, (0, 1, 0, 1)^T\\}$. Find $\\dim(U)$, $\\dim(W)$, $\\dim(U + W)$, and $\\dim(U \\cap W)$.",
+    hints: [
+      "All four spanning vectors are linearly independent! Check $\\det[(1,1,0,0)^T, (0,0,1,1)^T, (1,0,1,0)^T, (0,1,0,1)^T]$."
+    ],
+    referenceSolution: "The four vectors $\\mathbf{u}_1 = (1, 1, 0, 0)^T$, $\\mathbf{u}_2 = (0, 0, 1, 1)^T$, $\\mathbf{w}_1 = (1, 0, 1, 0)^T$, and $\\mathbf{w}_2 = (0, 1, 0, 1)^T$ are linearly independent (notice $\\mathbf{u}_1 + \\mathbf{u}_2 = (1, 1, 1, 1)^T = \\mathbf{w}_1 + \\mathbf{w}_2$). Thus $\\dim(U) = 2$, $\\dim(W) = 2$, and $\\dim(U + W) = 4$ (so $U + W = \\mathbb{R}^4$). By Grassmann's formula, $\\dim(U \\cap W) = 2 + 2 - 4 = 0$, i.e., $U \\cap W = \\{\\mathbf{0}\\}$ (a direct sum $\\mathbb{R}^4 = U \\oplus W$).",
+    rubric: "Dimensions dim(U)=2, dim(W)=2, dim(U+W)=4, and dim(U cap W)=0 required."
+  },
+  {
+    id: "math-t09-25",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Linear Dependence Criteria",
+    difficulty: "Easy",
+    examType: "theory",
+    prompt: "Prove the **Linear Dependence Lemma**: a set of two or more vectors $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ ($k \\ge 2$) in a vector space $V$ is linearly dependent if and only if at least one vector $\\mathbf{v}_j$ can be written as a linear combination of the preceding vectors $\\mathbf{v}_1, \\dots, \\mathbf{v}_{j-1}$.",
+    hints: [
+      "For ($\\Longleftarrow$), if $\\mathbf{v}_j = \\sum_{i=1}^{j-1} c_i\\mathbf{v}_i$, subtract $\\mathbf{v}_j$ to get a non-trivial combination equal to $\\mathbf{0}$.",
+      "For ($\\implies$), take the largest index $j$ such that $c_j \\neq 0$ in $\\sum_{i=1}^k c_i\\mathbf{v}_i = \\mathbf{0}$ and solve for $\\mathbf{v}_j$."
+    ],
+    referenceSolution: "**($\\Longleftarrow$)** If $\\mathbf{v}_j = \\sum_{i=1}^{j-1} c_i\\mathbf{v}_i$, then $\\sum_{i=1}^{j-1} c_i\\mathbf{v}_i - 1\\cdot\\mathbf{v}_j + \\sum_{i=j+1}^k 0\\cdot\\mathbf{v}_i = \\mathbf{0}$, which has coefficient $-1 \\neq 0$ on $\\mathbf{v}_j$, so the set is linearly dependent. **($\\implies$)** Suppose $\\sum_{i=1}^k c_i\\mathbf{v}_i = \\mathbf{0}$ with not all $c_i = 0$. Let $j = \\max\\{i : c_i \\neq 0\\}$. Then $c_j\\mathbf{v}_j = -\\sum_{i=1}^{j-1} c_i\\mathbf{v}_i$, and dividing by $c_j \\neq 0$ yields $\\mathbf{v}_j = \\sum_{i=1}^{j-1} (-c_i/c_j)\\mathbf{v}_i$.",
+    rubric: "Both directions proven cleanly using largest non-zero coefficient index."
+  },
+  {
+    id: "math-t09-26",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Polynomial Basis & Interpolation Coordinates",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Show that $\\mathcal{B} = \\{1,\\; x - 1,\\; (x - 1)^2\\}$ is a basis of $\\mathbb{P}_2(\\mathbb{R})$, and express $p(x) = x^2 + 2x + 3$ in this basis.",
+    hints: [
+      "Write $x = 1 + (x - 1)$ and $x^2 = 1 + 2(x - 1) + (x - 1)^2$."
+    ],
+    referenceSolution: "Since $\\deg(1)=0$, $\\deg(x-1)=1$, and $\\deg((x-1)^2)=2$ are pairwise distinct, $\\mathcal{B}$ is linearly independent in the 3D space $\\mathbb{P}_2(\\mathbb{R})$ and hence a basis. Substituting $x = (x - 1) + 1$: $$p(x) = \\big((x - 1) + 1\\big)^2 + 2\\big((x - 1) + 1\\big) + 3 = (x - 1)^2 + 4(x - 1) + 6$$ Thus $[p]_{\\mathcal{B}} = (6, 4, 1)^T$.",
+    rubric: "Basis proof and expansion 6 + 4(x - 1) + (x - 1)^2 (coordinate vector (6, 4, 1)^T)."
+  },
+  {
+    id: "math-t09-27",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Kernel of Transpose & Left Null Space",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "For $A = \\begin{bmatrix} 1 & 2 & -1 \\\\ 2 & 4 & -2 \\\\ 1 & 1 & 1 \\end{bmatrix}$, find a basis for $\\ker(A^T)$ and verify that $\\dim\\ker(A^T) + \\operatorname{rank}(A) = 3$.",
+    hints: [
+      "Note $A^T = \\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & 4 & 1 \\\\ -1 & -2 & 1 \\end{bmatrix}$ and solve $A^T \\mathbf{y} = \\mathbf{0}$."
+    ],
+    referenceSolution: "Row reducing $A^T = \\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & 4 & 1 \\\\ -1 & -2 & 1 \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 + R_1}} \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 0 & -1 \\\\ 0 & 0 & 2 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 2 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}$. Thus $y_3 = 0$ and $y_1 = -2y_2$, giving basis $\\{(-2, 1, 0)^T\\}$ and $\\dim\\ker(A^T) = 1$. Since $\\operatorname{rank}(A) = 2$, $1 + 2 = 3$.",
+    rubric: "Basis vector (-2, 1, 0)^T, dim ker(A^T) = 1, and rank = 2."
+  },
+  {
+    id: "math-t09-28",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Dimension of Solution Space of Homogeneous System",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "A homogeneous linear system $A\\mathbf{x} = \\mathbf{0}$ has $5$ equations in $8$ unknowns, and $\\operatorname{rank}(A) = 4$. What is the dimension of its solution space $\\ker(A)$, and how many free variables are there?",
+    hints: [
+      "Use $\\dim\\ker(A) = n - \\operatorname{rank}(A)$ where $n = 8$ is the number of unknowns (columns)."
+    ],
+    referenceSolution: "There are $n = 8$ unknowns and $\\operatorname{rank}(A) = 4$. By the Rank-Nullity Theorem, $\\dim\\ker(A) = 8 - 4 = 4$, so there are **$4$ free variables**.",
+    rubric: "Dimension 4 and 4 free variables (using 8 unknowns, not 5 equations)."
+  },
+  {
+    id: "math-t09-29",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Independent Vectors Under Linear Map",
     difficulty: "Hard",
     examType: "theory",
-    prompt: "Prove that for any two matrices $A \\in \\mathbb{R}^{m \\times n}$ and $B \\in \\mathbb{R}^{n \\times p}$, $\\operatorname{rank}(AB) \\le \\min\\big(\\operatorname{rank}(A),\\; \\operatorname{rank}(B)\\big)$.",
+    prompt: "Suppose $T: V \\to W$ is an **injective** linear transformation and $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ is a linearly independent set in $V$. Prove that $\\{T(\\mathbf{v}_1), \\dots, T(\\mathbf{v}_k)\\}$ is linearly independent in $W$.",
     hints: [
-      "Show $\\operatorname{Col}(AB) \\subseteq \\operatorname{Col}(A)$ (every column of $AB$ is a linear combination of columns of $A$) to get $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$.",
-      "Apply the same argument to $(AB)^T = B^T A^T$ and use $\\operatorname{rank}(M^T) = \\operatorname{rank}(M)$."
+      "Start with $\\sum_{i=1}^k c_i T(\\mathbf{v}_i) = \\mathbf{0}_W$, use linearity to pull the sum inside $T$, and apply injectivity of $T$."
     ],
-    referenceSolution: "1) Every column of $AB$ has the form $A\\mathbf{b}_j$, which lies in the column space $\\operatorname{Col}(A)$. Hence $\\operatorname{Col}(AB) \\subseteq \\operatorname{Col}(A)$, giving $\\operatorname{rank}(AB) = \\dim\\operatorname{Col}(AB) \\le \\dim\\operatorname{Col}(A) = \\operatorname{rank}(A)$. 2) Similarly, $\\operatorname{rank}(AB) = \\operatorname{rank}((AB)^T) = \\operatorname{rank}(B^T A^T) \\le \\operatorname{rank}(B^T) = \\operatorname{rank}(B)$. Combining both bounds yields $\\operatorname{rank}(AB) \\le \\min(\\operatorname{rank}(A), \\operatorname{rank}(B))$.",
-    rubric: "Both inequalities rank(AB) <= rank(A) and rank(AB) <= rank(B) must be proved."
+    referenceSolution: "Suppose $\\sum_{i=1}^k c_i T(\\mathbf{v}_i) = \\mathbf{0}_W$. By linearity of $T$, this is equivalent to $T\\left(\\sum_{i=1}^k c_i \\mathbf{v}_i\\right) = \\mathbf{0}_W$. Since $T$ is injective, $\\ker(T) = \\{\\mathbf{0}_V\\}$, so $\\sum_{i=1}^k c_i \\mathbf{v}_i = \\mathbf{0}_V$. Because $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ is linearly independent in $V$, we obtain $c_1 = c_2 = \\dots = c_k = 0$. Hence $\\{T(\\mathbf{v}_1), \\dots, T(\\mathbf{v}_k)\\}$ is linearly independent.",
+    rubric: "Must use linearity of T and injectivity (ker(T) = {0}) before invoking linear independence of v_i."
+  },
+  {
+    id: "math-t09-30",
+    topic: "Vector Spaces, Linear Independence, Bases & Coordinates",
+    subtopic: "Subspaces of Functions",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Let $\\mathcal{F}(\\mathbb{R}, \\mathbb{R})$ be the vector space of all functions $f: \\mathbb{R} \\to \\mathbb{R}$. Prove that the set of **even functions** $\\mathcal{E} = \\{f : f(-x) = f(x) \\; \\forall x \\in \\mathbb{R}\\}$ and the set of **odd functions** $\\mathcal{O} = \\{g : g(-x) = -g(x) \\; \\forall x \\in \\mathbb{R}\\}$ are both subspaces of $\\mathcal{F}(\\mathbb{R}, \\mathbb{R})$.",
+    hints: [
+      "Check $(f + g)(-x)$ and $(cf)(-x)$ for even functions, and analogously for odd functions."
+    ],
+    referenceSolution: "**Even subspace $\\mathcal{E}$:** Zero function is even. For $f_1, f_2 \\in \\mathcal{E}$ and $c \\in \\mathbb{R}$: $(f_1 + f_2)(-x) = f_1(-x) + f_2(-x) = f_1(x) + f_2(x) = (f_1 + f_2)(x)$, and $(cf_1)(-x) = c f_1(-x) = c f_1(x) = (cf_1)(x)$. **Odd subspace $\\mathcal{O}$:** Zero function is odd. For $g_1, g_2 \\in \\mathcal{O}$ and $c \\in \\mathbb{R}$: $(g_1 + g_2)(-x) = -g_1(x) - g_2(x) = -(g_1 + g_2)(x)$, and $(cg_1)(-x) = c(-g_1(x)) = -(cg_1)(x)$. Thus both $\\mathcal{E}$ and $\\mathcal{O}$ are subspaces.",
+    rubric: "Closure under addition and scalar multiplication verified for both even and odd functions."
   },
 
   // =========================================================================
-  // TOPIC 8: Vectors, 2D/3D Geometry, Matrices & Determinants (30 Problems)
+  // TOPIC 10: Linear Transformations (30 Problems)
   // =========================================================================
   {
-    id: "math-t08-01",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Dot Product, Norm & Angle Between Vectors",
+    id: "math-t10-01",
+    topic: "Linear Transformations",
+    subtopic: "Definition of Linear Transformation",
     difficulty: "Easy",
-    examType: "problem",
-    prompt: "Let $\\mathbf{u} = (2, -1, 2)$ and $\\mathbf{v} = (1, 2, -2)$ in $\\mathbb{R}^3$. Compute $\\mathbf{u} \\cdot \\mathbf{v}$, $\\|\\mathbf{u}\\|$, $\\|\\mathbf{v}\\|$, the angle $\\theta$ between $\\mathbf{u}$ and $\\mathbf{v}$, and the orthogonal projection $\\operatorname{proj}_{\\mathbf{v}}(\\mathbf{u})$.",
+    examType: "theory",
+    prompt: "Define a **linear transformation** $T: V \\to W$ between two vector spaces over $\\mathbb{R}$, and prove that every linear transformation satisfies $T(\\mathbf{0}_V) = \\mathbf{0}_W$.",
     hints: [
-      "Recall $\\cos\\theta = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\|\\mathbf{u}\\|\\|\\mathbf{v}\\|}$ and $\\operatorname{proj}_{\\mathbf{v}}(\\mathbf{u}) = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\|\\mathbf{v}\\|^2}\\mathbf{v}$."
+      "Linearity requires $T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ and $T(c\\mathbf{v}) = cT(\\mathbf{v})$ for all $\\mathbf{u}, \\mathbf{v} \\in V$ and $c \\in \\mathbb{R}$.",
+      "Write $\\mathbf{0}_V = 0 \\cdot \\mathbf{v}$."
     ],
-    referenceSolution: "$\\mathbf{u} \\cdot \\mathbf{v} = 2(1) + (-1)(2) + 2(-2) = -4$. Norms: $\\|\\mathbf{u}\\| = \\sqrt{4 + 1 + 4} = 3$ and $\\|\\mathbf{v}\\| = \\sqrt{1 + 4 + 4} = 3$. Angle: $\\cos\\theta = \\frac{-4}{9} \\implies \\theta = \\arccos\\left(-\\frac{4}{9}\\right)$. Projection: $\\operatorname{proj}_{\\mathbf{v}}(\\mathbf{u}) = \\frac{-4}{9}(1, 2, -2) = \\left(-\\frac{4}{9}, -\\frac{8}{9}, \\frac{8}{9}\\right)$.",
-    rubric: "Dot product -4, norms 3 and 3, angle arccos(-4/9), and projection vector required."
+    referenceSolution: "**Definition:** $T: V \\to W$ is linear if for all $\\mathbf{u}, \\mathbf{v} \\in V$ and $c \\in \\mathbb{R}$, $T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ and $T(c\\mathbf{v}) = cT(\\mathbf{v})$. **Proof:** For any $\\mathbf{v} \\in V$, $\\mathbf{0}_V = 0 \\cdot \\mathbf{v}$, so $T(\\mathbf{0}_V) = T(0 \\cdot \\mathbf{v}) = 0 \\cdot T(\\mathbf{v}) = \\mathbf{0}_W$.",
+    rubric: "Both additivity and homogeneity axioms plus T(0) = 0 proof via 0 * v."
   },
   {
-    id: "math-t08-02",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Cross Product & Area of Triangle/Parallelogram",
+    id: "math-t10-02",
+    topic: "Linear Transformations",
+    subtopic: "Testing Linearity vs Non-Linearity",
     difficulty: "Easy",
     examType: "problem",
-    prompt: "Find the area of the triangle in $\\mathbb{R}^3$ with vertices $P(1, 0, 2)$, $Q(3, -1, 4)$, and $R(2, 2, 1)$, and find a unit vector perpendicular to the plane containing $P, Q, R$.",
+    prompt: "Determine which of the following maps $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ are linear transformations, and prove non-linearity for those that are not: (a) $T_1(x, y, z) = (2x - y + 3z,\\; x + 4y)$, (b) $T_2(x, y, z) = (x + 1,\\; y - z)$, and (c) $T_3(x, y, z) = (xy,\\; z)$.",
     hints: [
-      "Form $\\overrightarrow{PQ} = Q - P$ and $\\overrightarrow{PR} = R - P$, compute $\\overrightarrow{PQ} \\times \\overrightarrow{PR}$, and take $\\text{Area} = \\frac{1}{2}\\|\\overrightarrow{PQ} \\times \\overrightarrow{PR}\\|$."
+      "Check $T_2(\\mathbf{0}) \\neq \\mathbf{0}$ for (b), and test scaling $T_3(2\\mathbf{v}) \\neq 2T_3(\\mathbf{v})$ for (c)."
     ],
-    referenceSolution: "$\\overrightarrow{PQ} = (2, -1, 2)$ and $\\overrightarrow{PR} = (1, 2, -1)$. Cross product: $$\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\det\\begin{bmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2 & -1 & 2 \\\\ 1 & 2 & -1 \\end{bmatrix} = (-3, 4, 5)$$ Norm: $\\|(-3, 4, 5)\\| = \\sqrt{9 + 16 + 25} = \\sqrt{50} = 5\\sqrt{2}$. Triangle area $= \\frac{5\\sqrt{2}}{2}$, and a unit normal vector is $\\pm\\frac{1}{5\\sqrt{2}}(-3, 4, 5)$.",
-    rubric: "Cross product (-3, 4, 5), triangle area 5*sqrt(2)/2, and normalized normal vector required."
+    referenceSolution: "(a) $T_1$ **is linear** (each component is a homogeneous linear expression in $x, y, z$). (b) $T_2$ is **not linear** because $T_2(0, 0, 0) = (1, 0) \\neq (0, 0)$. (c) $T_3$ is **not linear** because for $\\mathbf{v} = (1, 1, 1)$: $T_3(2\\mathbf{v}) = T_3(2, 2, 2) = (4, 2)$, whereas $2T_3(1, 1, 1) = 2(1, 1) = (2, 2) \\neq (4, 2)$.",
+    rubric: "Correct classification of all three maps with concrete counterexamples for T_2 and T_3."
   },
   {
-    id: "math-t08-03",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Scalar Triple Product & Volume",
+    id: "math-t10-03",
+    topic: "Linear Transformations",
+    subtopic: "Kernel, Image & Rank-Nullity Theorem",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Compute the volume of the parallelepiped spanned by $\\mathbf{a} = (1, 2, -1)$, $\\mathbf{b} = (3, 0, 2)$, and $\\mathbf{c} = (-1, 4, 1)$, and determine whether the three vectors are coplanar.",
+    prompt: "Let $T: \\mathbb{R}^4 \\to \\mathbb{R}^3$ be defined by $T(x_1, x_2, x_3, x_4) = (x_1 + 2x_2 - x_3,\\; 2x_1 + 4x_2 - x_3 + x_4,\\; -x_1 - 2x_2 + 2x_3 + x_4)$. Find a basis of $\\ker(T)$, a basis of $\\operatorname{Im}(T)$, and verify the **Rank-Nullity Theorem**.",
     hints: [
-      "Volume equals $|\\det([\\mathbf{a}\\; \\mathbf{b}\\; \\mathbf{c}])| = |\\mathbf{a} \\cdot (\\mathbf{b} \\times \\mathbf{c})|$."
+      "Write the standard matrix $A$ of $T$ and row reduce to find $\\ker(T)$ and pivot columns of $A$ for $\\operatorname{Im}(T)$."
     ],
-    referenceSolution: "$$\\det\\begin{bmatrix} 1 & 2 & -1 \\\\ 3 & 0 & 2 \\\\ -1 & 4 & 1 \\end{bmatrix} = 1(0 - 8) - 2(3 + 2) - 1(12 - 0) = -8 - 10 - 12 = -30$$ The volume is $|-30| = 30 \\neq 0$, so the vectors are **not coplanar** (they are linearly independent).",
-    rubric: "Volume 30 and conclusion that vectors are non-coplanar."
+    referenceSolution: "Standard matrix $A = \\begin{bmatrix} 1 & 2 & -1 & 0 \\\\ 2 & 4 & -1 & 1 \\\\ -1 & -2 & 2 & 1 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 2 & -1 & 0 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$. **Kernel:** $x_3 = -x_4$ and $x_1 = -2x_2 - x_4$, so $\\ker(T) = \\operatorname{span}\\{(-2, 1, 0, 0)^T,\\; (-1, 0, -1, 1)^T\\}$ with $\\operatorname{nullity}(T) = 2$. **Image:** Pivot columns $1$ and $3$ of $A$ give basis $\\{(1, 2, -1)^T, (-1, -1, 2)^T\\}$ with $\\operatorname{rank}(T) = 2$. **Rank-Nullity:** $\\operatorname{rank}(T) + \\operatorname{nullity}(T) = 2 + 2 = 4 = \\dim(\\mathbb{R}^4)$.",
+    rubric: "Bases of ker(T) and Im(T), dimensions 2 and 2, and sum equal to 4."
   },
   {
-    id: "math-t08-04",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Equations of Planes in R^3",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "Find the Cartesian equation $ax + by + cz = d$ of the plane passing through $A(2, -1, 3)$ that is perpendicular to the line $r: \\begin{cases} x = 1 + 4t \\\\ y = -2t \\\\ z = 5 + 3t \\end{cases}$ ($t \\in \\mathbb{R}$).",
-    hints: [
-      "The direction vector $\\mathbf{d} = (4, -2, 3)$ of the line serves directly as the normal vector $\\mathbf{n}$ of the plane."
-    ],
-    referenceSolution: "Normal vector $\\mathbf{n} = (4, -2, 3)$. Using $\\mathbf{n} \\cdot (\\mathbf{x} - A) = 0$: $$4(x - 2) - 2(y + 1) + 3(z - 3) = 0 \\implies 4x - 2y + 3z = 19$$",
-    rubric: "Exact Cartesian plane equation 4x - 2y + 3z = 19."
-  },
-  {
-    id: "math-t08-05",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Skew, Parallel & Intersecting Lines in R^3",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Determine whether the two lines in $\\mathbb{R}^3$ are parallel, intersecting, or skew, and compute the shortest distance between them: $$L_1: \\mathbf{r}_1(t) = (1, 0, -1) + t(2, 1, -1), \\qquad L_2: \\mathbf{r}_2(s) = (0, 2, 1) + s(1, -1, 2)$$",
-    hints: [
-      "Check if direction vectors $\\mathbf{d}_1 = (2, 1, -1)$ and $\\mathbf{d}_2 = (1, -1, 2)$ are parallel.",
-      "Solve $\\mathbf{r}_1(t) = \\mathbf{r}_2(s)$ to test for intersection; if inconsistent, compute $d(L_1, L_2) = \\frac{|(\\mathbf{P}_2 - \\mathbf{P}_1) \\cdot (\\mathbf{d}_1 \\times \\mathbf{d}_2)|}{\\|\\mathbf{d}_1 \\times \\mathbf{d}_2\\|}$."
-    ],
-    referenceSolution: "1) $\\mathbf{d}_1 = (2, 1, -1)$ and $\\mathbf{d}_2 = (1, -1, 2)$ are not scalar multiples (not parallel). 2) Equating coordinates: $1 + 2t = s$, $t = 2 - s$, $-1 - t = 1 + 2s$. From the first two, $t = \\frac{1}{3}, s = \\frac{5}{3}$, which fails the third ($-\\frac{4}{3} \\neq \\frac{13}{3}$). Thus $L_1$ and $L_2$ are **skew**. 3) $\\mathbf{d}_1 \\times \\mathbf{d}_2 = (1, -5, -3)$ with norm $\\sqrt{35}$, and $\\mathbf{P}_2 - \\mathbf{P}_1 = (-1, 2, 2)$, so: $$d(L_1, L_2) = \\frac{|(-1)(1) + 2(-5) + 2(-3)|}{\\sqrt{35}} = \\frac{17}{\\sqrt{35}}$$",
-    rubric: "Must prove lines are skew and compute shortest distance 17 / sqrt(35)."
-  },
-  {
-    id: "math-t08-06",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Point-to-Plane Distance & Orthogonal Projection",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the perpendicular distance from the point $P(3, -2, 5)$ to the plane $\\Pi: 2x - y + 2z - 7 = 0$, and find the coordinates of the orthogonal projection $H$ of $P$ onto $\\Pi$.",
-    hints: [
-      "Distance formula: $d(P, \\Pi) = \\frac{|2(3) - (-2) + 2(5) - 7|}{\\sqrt{2^2 + (-1)^2 + 2^2}}$.",
-      "Write the line through $P$ parallel to $\\mathbf{n} = (2, -1, 2)$: $H = (3 + 2t, -2 - t, 5 + 2t)$ and plug into $\\Pi$."
-    ],
-    referenceSolution: "Distance: $d(P, \\Pi) = \\frac{|6 + 2 + 10 - 7|}{\\sqrt{4 + 1 + 4}} = \\frac{11}{3}$. For the projection $H = (3 + 2t, -2 - t, 5 + 2t) \\in \\Pi$: $2(3 + 2t) - (-2 - t) + 2(5 + 2t) - 7 = 0 \\implies 9t + 11 = 0 \\implies t = -\\frac{11}{9}$. Thus $H = \\left(\\frac{5}{9}, -\\frac{7}{9}, \\frac{23}{9}\\right)$.",
-    rubric: "Distance 11/3 and projection point (5/9, -7/9, 23/9) required."
-  },
-  {
-    id: "math-t08-07",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "2D Line Geometry (Distance & Angle)",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "In $\\mathbb{R}^2$, find the distance between the parallel lines $L_1: 3x - 4y + 5 = 0$ and $L_2: 6x - 8y - 15 = 0$, and find the equation of the line through $(2, 1)$ perpendicular to $L_1$.",
-    hints: [
-      "Normalize $L_2$ by dividing by $2$: $3x - 4y - \\frac{15}{2} = 0$, then apply $\\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$."
-    ],
-    referenceSolution: "Rewriting $L_2$ as $3x - 4y - \\frac{15}{2} = 0$, the distance between the parallel lines is $d = \\frac{|5 - (-15/2)|}{\\sqrt{3^2 + (-4)^2}} = \\frac{25/2}{5} = \\frac{5}{2}$. A line perpendicular to $3x - 4y + 5 = 0$ has normal $(4, 3)$, so through $(2, 1)$ it is $4(x - 2) + 3(y - 1) = 0 \\implies 4x + 3y = 11$.",
-    rubric: "Distance 5/2 and perpendicular line 4x + 3y = 11."
-  },
-  {
-    id: "math-t08-08",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Matrix Multiplication & Non-Commutativity",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "Let $A = \\begin{bmatrix} 1 & 2 \\\\ -1 & 3 \\end{bmatrix}$ and $B = \\begin{bmatrix} 2 & -1 \\\\ 0 & 4 \\end{bmatrix}$. Compute $AB$, $BA$, $(AB)^T$, and verify that $(AB)^T = B^T A^T$.",
-    hints: [
-      "Multiply row-by-column carefully and check that $AB \\neq BA$."
-    ],
-    referenceSolution: "$AB = \\begin{bmatrix} 2 & 7 \\\\ -2 & 13 \\end{bmatrix}$ and $BA = \\begin{bmatrix} 3 & 1 \\\\ -4 & 12 \\end{bmatrix}$ ($AB \\neq BA$). Transpose: $(AB)^T = \\begin{bmatrix} 2 & -2 \\\\ 7 & 13 \\end{bmatrix}$, while $B^T A^T = \\begin{bmatrix} 2 & 0 \\\\ -1 & 4 \\end{bmatrix}\\begin{bmatrix} 1 & -1 \\\\ 2 & 3 \\end{bmatrix} = \\begin{bmatrix} 2 & -2 \\\\ 7 & 13 \\end{bmatrix}$.",
-    rubric: "Accurate AB, BA, and verification of (AB)^T = B^T A^T."
-  },
-  {
-    id: "math-t08-09",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Symmetric & Skew-Symmetric Matrix Decomposition",
+    id: "math-t10-04",
+    topic: "Linear Transformations",
+    subtopic: "Injectivity & Surjectivity via Kernel/Image",
     difficulty: "Medium",
     examType: "theory",
-    prompt: "Prove that every square matrix $A \\in \\mathbb{R}^{n \\times n}$ can be written **uniquely** as the sum $A = S + K$, where $S$ is symmetric ($S^T = S$) and $K$ is skew-symmetric ($K^T = -K$). Decompose $A = \\begin{bmatrix} 2 & 5 \\\\ -1 & 4 \\end{bmatrix}$ accordingly.",
+    prompt: "Prove that a linear transformation $T: V \\to W$ is **injective** if and only if $\\ker(T) = \\{\\mathbf{0}_V\\}$.",
     hints: [
-      "Take transposes of $A = S + K$ to get $A^T = S - K$, then solve for $S$ and $K$."
+      "For ($\\implies$), use $T(\\mathbf{0}_V) = \\mathbf{0}_W$. For ($\\Longleftarrow$), start from $T(\\mathbf{u}) = T(\\mathbf{v})$, subtract to get $T(\\mathbf{u} - \\mathbf{v}) = \\mathbf{0}_W$, and use linearity."
     ],
-    referenceSolution: "**Uniqueness:** If $A = S + K$ with $S^T = S$ and $K^T = -K$, then $A^T = S^T + K^T = S - K$. Adding and subtracting yields $S = \\frac{1}{2}(A + A^T)$ and $K = \\frac{1}{2}(A - A^T)$. **Existence:** Clearly $S^T = \\frac{1}{2}(A^T + A) = S$, $K^T = \\frac{1}{2}(A^T - A) = -K$, and $S + K = A$. For $A = \\begin{bmatrix} 2 & 5 \\\\ -1 & 4 \\end{bmatrix}$: $S = \\begin{bmatrix} 2 & 2 \\\\ 2 & 4 \\end{bmatrix}$ and $K = \\begin{bmatrix} 0 & 3 \\\\ -3 & 0 \\end{bmatrix}$.",
-    rubric: "Both proof of uniqueness/existence and explicit decomposition for the 2x2 matrix required."
+    referenceSolution: "**($\\implies$)** Suppose $T$ is injective. Since $T(\\mathbf{0}_V) = \\mathbf{0}_W$, any $\\mathbf{v} \\in \\ker(T)$ satisfies $T(\\mathbf{v}) = \\mathbf{0}_W = T(\\mathbf{0}_V)$, so injectivity forces $\\mathbf{v} = \\mathbf{0}_V$. Thus $\\ker(T) = \\{\\mathbf{0}_V\\}$. **($\\Longleftarrow$)** Suppose $\\ker(T) = \\{\\mathbf{0}_V\\}$ and let $T(\\mathbf{u}) = T(\\mathbf{v})$. By linearity, $T(\\mathbf{u} - \\mathbf{v}) = T(\\mathbf{u}) - T(\\mathbf{v}) = \\mathbf{0}_W$, so $\\mathbf{u} - \\mathbf{v} \\in \\ker(T) = \\{\\mathbf{0}_V\\}$, hence $\\mathbf{u} = \\mathbf{v}$.",
+    rubric: "Both directions proven cleanly."
   },
   {
-    id: "math-t08-10",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Properties of Determinants",
-    difficulty: "Easy",
-    examType: "problem",
-    prompt: "Let $A, B \\in \\mathbb{R}^{4 \\times 4}$ be $4 \\times 4$ matrices with $\\det(A) = 3$ and $\\det(B) = -2$. Compute: (a) $\\det(2A)$, (b) $\\det(A^3 B^{-1})$, and (c) $\\det((A^T B)^2)$.",
-    hints: [
-      "Remember that for an $n \\times n$ matrix $A$, $\\det(cA) = c^n \\det(A)$ (here $n = 4$!)."
-    ],
-    referenceSolution: "(a) $\\det(2A) = 2^4 \\det(A) = 16 \\cdot 3 = 48$. (b) $\\det(A^3 B^{-1}) = (\\det A)^3 (\\det B)^{-1} = \\frac{27}{-2} = -\\frac{27}{2}$. (c) $\\det((A^T B)^2) = (\\det(A^T)\\det(B))^2 = (3 \\cdot (-2))^2 = 36$.",
-    rubric: "Answers 48, -27/2, and 36 (checking 2^4 factor in part a)."
-  },
-  {
-    id: "math-t08-11",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Laplace Expansion & Row Reduction for 4x4 Determinants",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Compute the determinant of the $4 \\times 4$ matrix using row/column operations and Laplace cofactor expansion: $$D = \\det\\begin{bmatrix} 2 & 1 & 0 & 3 \\\\ 1 & 3 & 2 & 1 \\\\ 0 & 2 & 0 & 4 \\\\ 3 & 1 & 1 & 2 \\end{bmatrix}$$",
-    hints: [
-      "Column 3 has two zeros! Eliminate the $2$ in position $(2, 3)$ using $R_2 \\leftarrow R_2 - 2R_4$, then expand along Column 3."
-    ],
-    referenceSolution: "Applying $R_2 \\leftarrow R_2 - 2R_4$: $$D = \\det\\begin{bmatrix} 2 & 1 & 0 & 3 \\\\ -5 & 1 & 0 & -3 \\\\ 0 & 2 & 0 & 4 \\\\ 3 & 1 & 1 & 2 \\end{bmatrix} = (-1)^{4+3}(1)\\det\\begin{bmatrix} 2 & 1 & 3 \\\\ -5 & 1 & -3 \\\\ 0 & 2 & 4 \\end{bmatrix}$$ Expanding the $3 \\times 3$ determinant along Row 3: $-\\left[-2(-6 + 15) + 4(2 + 5)\\right] = -(-18 + 28) = -10$.",
-    rubric: "Final determinant -10 with clear cofactor/row-reduction steps."
-  },
-  {
-    id: "math-t08-12",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Vandermonde Determinant",
+    id: "math-t10-05",
+    topic: "Linear Transformations",
+    subtopic: "Matrix Representation in Non-Standard Bases",
     difficulty: "Hard",
     examType: "problem",
-    prompt: "Prove by row/column operations that the $3 \\times 3$ **Vandermonde determinant** equals: $$\\det\\begin{bmatrix} 1 & a & a^2 \\\\ 1 & b & b^2 \\\\ 1 & c & c^2 \\end{bmatrix} = (b - a)(c - a)(c - b)$$",
+    prompt: "Let $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the linear transformation $T(x, y) = (3x + y,\\; 2x + 4y)$. Let $\\mathcal{B} = \\{\\mathbf{b}_1, \\mathbf{b}_2\\}$ where $\\mathbf{b}_1 = (1, 1)^T$ and $\\mathbf{b}_2 = (1, 2)^T$. Find the matrix representation $[T]_{\\mathcal{B}}$ of $T$ with respect to the basis $\\mathcal{B}$.",
     hints: [
-      "Subtract Row 1 from Row 2 ($R_2 \\leftarrow R_2 - R_1$) and Row 1 from Row 3 ($R_3 \\leftarrow R_3 - R_1$), then factor $(b - a)$ out of Row 2 and $(c - a)$ out of Row 3."
+      "Compute $T(\\mathbf{b}_1)$ and $T(\\mathbf{b}_2)$ in $\\mathbb{R}^2$, express each in the basis $\\mathcal{B}$, and place those coordinate vectors as the columns of $[T]_{\\mathcal{B}}$."
     ],
-    referenceSolution: "$$\\det\\begin{bmatrix} 1 & a & a^2 \\\\ 0 & b - a & b^2 - a^2 \\\\ 0 & c - a & c^2 - a^2 \\end{bmatrix} = (b - a)(c - a)\\det\\begin{bmatrix} 1 & a & a^2 \\\\ 0 & 1 & b + a \\\\ 0 & 1 & c + a \\end{bmatrix} = (b - a)(c - a)\\big[(c + a) - (b + a)\\big] = (b - a)(c - a)(c - b)$$",
-    rubric: "Clean algebraic derivation of (b - a)(c - a)(c - b)."
+    referenceSolution: "Compute $T(1, 1)^T = (4, 6)^T$ and $T(1, 2)^T = (5, 10)^T$. Expressing in $\\mathcal{B}$: $(4, 6)^T = 2(1, 1)^T + 2(1, 2)^T \\implies [T(\\mathbf{b}_1)]_{\\mathcal{B}} = (2, 2)^T$; $(5, 10)^T = 0(1, 1)^T + 5(1, 2)^T \\implies [T(\\mathbf{b}_2)]_{\\mathcal{B}} = (0, 5)^T$. Thus: $$[T]_{\\mathcal{B}} = \\begin{bmatrix} 2 & 0 \\\\ 2 & 5 \\end{bmatrix}$$",
+    rubric: "Exact matrix [[2, 0], [2, 5]] obtained by expressing T(b_1), T(b_2) in basis B."
   },
   {
-    id: "math-t08-13",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Adjugate Matrix & Inverse via Cofactors",
+    id: "math-t10-06",
+    topic: "Linear Transformations",
+    subtopic: "Similarity & Change-of-Basis Formula for Linear Maps",
+    difficulty: "Hard",
+    examType: "theory",
+    prompt: "Let $T: V \\to V$ be a linear operator on a finite-dimensional space $V$, with matrix $A = [T]_{\\mathcal{E}}$ in basis $\\mathcal{E}$ and matrix $B = [T]_{\\mathcal{B}}$ in basis $\\mathcal{B}$. Derive the similarity relation $B = P^{-1} A P$, specifying what the columns of $P$ are.",
+    hints: [
+      "Let $P = P_{\\mathcal{E} \\leftarrow \\mathcal{B}}$ so $[\mathbf{v}]_{\\mathcal{E}} = P[\\mathbf{v}]_{\\mathcal{B}}$, and apply both sides to $T(\\mathbf{v})$."
+    ],
+    referenceSolution: "Let $P = P_{\\mathcal{E} \\leftarrow \\mathcal{B}}$ be the transition matrix whose columns are the coordinate vectors $[\\mathbf{b}_j]_{\\mathcal{E}}$. For any $\\mathbf{v} \\in V$, $[\mathbf{v}]_{\\mathcal{E}} = P[\\mathbf{v}]_{\\mathcal{B}}$ and $[T(\\mathbf{v})]_{\\mathcal{E}} = P[T(\\mathbf{v})]_{\\mathcal{B}}$. Therefore: $$P B [\\mathbf{v}]_{\\mathcal{B}} = P[T(\\mathbf{v})]_{\\mathcal{B}} = [T(\\mathbf{v})]_{\\mathcal{E}} = A[\mathbf{v}]_{\\mathcal{E}} = A P [\\mathbf{v}]_{\\mathcal{B}}$$ Since this holds for all $\\mathbf{v} \\in V$ and $P$ is invertible, $P B = A P \\implies B = P^{-1} A P$.",
+    rubric: "Must define P = P_{E <- B} and derive B = P^(-1) A P from coordinate transformation."
+  },
+  {
+    id: "math-t10-07",
+    topic: "Linear Transformations",
+    subtopic: "Differentiation & Integration Operators",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Compute $\\det(A)$, the cofactor matrix $C$, the adjugate $\\operatorname{adj}(A) = C^T$, and $A^{-1}$ for: $$A = \\begin{bmatrix} 1 & 0 & 2 \\\\ 2 & -1 & 3 \\\\ 4 & 1 & 8 \\end{bmatrix}$$",
+    prompt: "Consider the differentiation operator $D: \\mathbb{P}_3(\\mathbb{R}) \\to \\mathbb{P}_2(\\mathbb{R})$ defined by $D(p) = p'$. Prove $D$ is linear, find $\\ker(D)$, find $\\operatorname{Im}(D)$, and verify the Rank-Nullity Theorem.",
     hints: [
-      "Remember the checkerboard sign pattern $(-1)^{i+j}$ when forming cofactors $C_{ij}$ and transpose $C$ to obtain $\\operatorname{adj}(A)$."
+      "Differentiation of sums and scalar multiples of polynomials is linear.",
+      "Which polynomials have zero derivative $p'(x) = 0$?"
     ],
-    referenceSolution: "$\\det(A) = 1(-8 - 3) + 2(2 + 4) = -11 + 12 = 1$. Cofactor matrix: $C = \\begin{bmatrix} -11 & -4 & 6 \\\\ 2 & 0 & -1 \\\\ 2 & 1 & -1 \\end{bmatrix}$. Transposing gives $\\operatorname{adj}(A) = C^T = \\begin{bmatrix} -11 & 2 & 2 \\\\ -4 & 0 & 1 \\\\ 6 & -1 & -1 \\end{bmatrix}$. Since $\\det(A) = 1$, $A^{-1} = \\operatorname{adj}(A)$.",
-    rubric: "det(A) = 1 and exact adjugate/inverse matrix required."
+    referenceSolution: "For $p, q \\in \\mathbb{P}_3(\\mathbb{R})$ and $c \\in \\mathbb{R}$, $(p + q)' = p' + q'$ and $(cp)' = cp'$, so $D$ is linear. $\\ker(D) = \\{p : p'(x) = 0\\} = \\mathbb{P}_0(\\mathbb{R})$ (constant polynomials), with $\\dim\\ker(D) = 1$. Every $a_0 + a_1 x + a_2 x^2 \\in \\mathbb{P}_2(\\mathbb{R})$ is the derivative of $a_0 x + \\frac{1}{2}a_1 x^2 + \\frac{1}{3}a_2 x^3 \\in \\mathbb{P}_3(\\mathbb{R})$, so $\\operatorname{Im}(D) = \\mathbb{P}_2(\\mathbb{R})$ with $\\dim\\operatorname{Im}(D) = 3$. Rank-Nullity: $3 + 1 = 4 = \\dim\\mathbb{P}_3(\\mathbb{R})$.",
+    rubric: "Linearity, ker(D) = constant polynomials (dim 1), Im(D) = P_2 (dim 3), and 3 + 1 = 4."
   },
   {
-    id: "math-t08-14",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Orthogonal Matrices",
+    id: "math-t10-08",
+    topic: "Linear Transformations",
+    subtopic: "Matrix of Differentiation Operator in Polynomial Basis",
     difficulty: "Medium",
-    examType: "theory",
-    prompt: "Define an **orthogonal matrix** $Q \\in \\mathbb{R}^{n \\times n}$, prove that $\\det(Q) = \\pm 1$, and prove that orthogonal matrices preserve the Euclidean norm ($\\|Q\\mathbf{x}\\| = \\|\\mathbf{x}\\|$ for all $\\mathbf{x} \\in \\mathbb{R}^n$).",
+    examType: "problem",
+    prompt: "Let $D: \\mathbb{P}_2(\\mathbb{R}) \\to \\mathbb{P}_2(\\mathbb{R})$ be $D(p(x)) = p'(x)$ with respect to the ordered basis $\\mathcal{B} = \\{1, x, x^2\\}$ of $\\mathbb{P}_2(\\mathbb{R})$. Find the $3 \\times 3$ matrix $[D]_{\\mathcal{B}}$ and compute $D(3 - 4x + 5x^2)$ via matrix-vector multiplication.",
     hints: [
-      "Definition: $Q^T Q = Q Q^T = I_n$ (equivalently $Q^{-1} = Q^T$).",
-      "Take determinants of $Q^T Q = I_n$, and write $\\|Q\\mathbf{x}\\|^2 = (Q\\mathbf{x})^T (Q\\mathbf{x}) = \\mathbf{x}^T Q^T Q \\mathbf{x}$."
+      "Apply $D$ to each basis vector: $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$."
     ],
-    referenceSolution: "**Definition:** $Q \\in \\mathbb{R}^{n \\times n}$ is **orthogonal** if $Q^T Q = I_n$ (i.e., $Q^{-1} = Q^T$). **Determinant:** $1 = \\det(I_n) = \\det(Q^T Q) = \\det(Q^T)\\det(Q) = (\\det Q)^2 \\implies \\det(Q) = \\pm 1$. **Norm preservation:** For any $\\mathbf{x} \\in \\mathbb{R}^n$, $\\|Q\\mathbf{x}\\|^2 = (Q\\mathbf{x})^T(Q\\mathbf{x}) = \\mathbf{x}^T Q^T Q \\mathbf{x} = \\mathbf{x}^T I_n \\mathbf{x} = \\|\\mathbf{x}\\|^2$, so $\\|Q\\mathbf{x}\\| = \\|\\mathbf{x}\\|$.",
-    rubric: "Definition, proof that (det Q)^2 = 1, and norm preservation proof required."
+    referenceSolution: "$[D(1)]_{\\mathcal{B}} = (0, 0, 0)^T$, $[D(x)]_{\\mathcal{B}} = (1, 0, 0)^T$, and $[D(x^2)]_{\\mathcal{B}} = (0, 2, 0)^T$. Placing these as columns: $$[D]_{\\mathcal{B}} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{bmatrix}$$ For $p(x) = 3 - 4x + 5x^2$, $[p]_{\\mathcal{B}} = (3, -4, 5)^T$, and $[D]_{\\mathcal{B}} \\begin{bmatrix} 3 \\\\ -4 \\\\ 5 \\end{bmatrix} = \\begin{bmatrix} -4 \\\\ 10 \\\\ 0 \\end{bmatrix}$, corresponding to $-4 + 10x$.",
+    rubric: "Exact matrix [[0, 1, 0], [0, 0, 2], [0, 0, 0]] and result -4 + 10x."
   },
   {
-    id: "math-t08-15",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "2D Rotation Matrices",
+    id: "math-t10-09",
+    topic: "Linear Transformations",
+    subtopic: "Constructing a Linear Map from Basis Images",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Find the explicit formula $T(x, y, z)$ of the unique linear transformation $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ such that $T(1, 0, 0) = (2, -1)$, $T(1, 1, 0) = (3, 1)$, and $T(1, 1, 1) = (0, 4)$.",
+    hints: [
+      "Find $T(0, 1, 0) = T(1, 1, 0) - T(1, 0, 0)$ and $T(0, 0, 1) = T(1, 1, 1) - T(1, 1, 0)$, then write $(x, y, z) = x(1,0,0) + y(0,1,0) + z(0,0,1)$."
+    ],
+    referenceSolution: "$T(0, 1, 0) = (3, 1) - (2, -1) = (1, 2)$, and $T(0, 0, 1) = (0, 4) - (3, 1) = (-3, 3)$. By linearity: $$T(x, y, z) = x(2, -1) + y(1, 2) + z(-3, 3) = (2x + y - 3z,\\; -x + 2y + 3z)$$",
+    rubric: "Explicit formula T(x, y, z) = (2x + y - 3z, -x + 2y + 3z)."
+  },
+  {
+    id: "math-t10-10",
+    topic: "Linear Transformations",
+    subtopic: "Composition of Linear Transformations",
     difficulty: "Easy",
     examType: "problem",
-    prompt: "Write down the $2 \\times 2$ counter-clockwise rotation matrix $R(\\theta)$, verify that $R(\\theta)$ is orthogonal with $\\det R(\\theta) = 1$, and compute the image of $\\mathbf{v} = (2, -2)^T$ under a counter-clockwise rotation by $\\theta = \\frac{\\pi}{3}$.",
+    prompt: "Let $S: \\mathbb{R}^2 \\to \\mathbb{R}^3$ be $S(x, y) = (x + y, 2x - y, 3y)$ and $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ be $T(u, v, w) = (u - v + w, 2u + w)$. Find the standard matrices $A_S$ and $A_T$, compute $A_{T \\circ S} = A_T A_S$, and evaluate $(T \\circ S)(2, -1)$.",
     hints: [
-      "$R(\\theta) = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$."
+      "Carefully check matrix dimensions: $A_S$ is $3 \\times 2$ and $A_T$ is $2 \\times 3$, so $A_T A_S$ is $2 \\times 2$."
     ],
-    referenceSolution: "$R(\\theta) = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$. Clearly $R(\\theta)^T R(\\theta) = \\begin{bmatrix} \\cos^2\\theta + \\sin^2\\theta & 0 \\\\ 0 & \\sin^2\\theta + \\cos^2\\theta \\end{bmatrix} = I_2$ and $\\det R(\\theta) = \\cos^2\\theta + \\sin^2\\theta = 1$. For $\\theta = \\frac{\\pi}{3}$: $$R(\\pi/3)\\begin{bmatrix} 2 \\\\ -2 \\end{bmatrix} = \\begin{bmatrix} 1/2 & -\\sqrt{3}/2 \\\\ \\sqrt{3}/2 & 1/2 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ -2 \\end{bmatrix} = \\begin{bmatrix} 1 + \\sqrt{3} \\\\ \\sqrt{3} - 1 \\end{bmatrix}$$",
-    rubric: "Rotation matrix, orthogonality check, and image vector (1 + sqrt(3), sqrt(3) - 1)^T."
+    referenceSolution: "$$A_S = \\begin{bmatrix} 1 & 1 \\\\ 2 & -1 \\\\ 0 & 3 \\end{bmatrix}, \\qquad A_T = \\begin{bmatrix} 1 & -1 & 1 \\\\ 2 & 0 & 1 \\end{bmatrix}$$ Product: $$A_T A_S = \\begin{bmatrix} 1 - 2 + 0 & 1 + 1 + 3 \\\\ 2 + 0 + 0 & 2 + 0 + 3 \\end{bmatrix} = \\begin{bmatrix} -1 & 5 \\\\ 2 & 5 \\end{bmatrix}$$ Evaluating at $(2, -1)^T$: $\\begin{bmatrix} -1 & 5 \\\\ 2 & 5 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} -7 \\\\ -1 \\end{bmatrix}$.",
+    rubric: "Matrices A_S, A_T, product [[-1, 5], [2, 5]], and image (-7, -1)^T."
   },
   {
-    id: "math-t08-16",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Matrix Powers & Nilpotent Matrices",
+    id: "math-t10-11",
+    topic: "Linear Transformations",
+    subtopic: "Geometric Linear Transformations in R^2 (Reflections & Projections)",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Let $N = \\begin{bmatrix} 0 & 2 & -1 \\\\ 0 & 0 & 3 \\\\ 0 & 0 & 0 \\end{bmatrix}$. Compute $N^2$ and $N^3$, and use the identity $(I_3 - N)(I_3 + N + N^2) = I_3 - N^3$ to find the exact inverse of $A = I_3 - N = \\begin{bmatrix} 1 & -2 & 1 \\\\ 0 & 1 & -3 \\\\ 0 & 0 & 1 \\end{bmatrix}$.",
+    prompt: "Find the $2 \\times 2$ standard matrix of: (a) the reflection across the line $y = x$; (b) the orthogonal projection onto the $x$-axis; and (c) the shear transformation $S_k(x, y) = (x + ky, y)$ and its inverse $S_k^{-1}$.",
     hints: [
-      "Compute $N^2$ and verify $N^3 = O$ (nilpotent of index 3), so $(I_3 - N)^{-1} = I_3 + N + N^2$."
+      "Apply each map to $\\mathbf{e}_1 = (1, 0)^T$ and $\\mathbf{e}_2 = (0, 1)^T$."
     ],
-    referenceSolution: "$N^2 = \\begin{bmatrix} 0 & 0 & 6 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$ and $N^3 = O$. Since $(I_3 - N)(I_3 + N + N^2) = I_3 - N^3 = I_3$, we have: $$(I_3 - N)^{-1} = I_3 + N + N^2 = \\begin{bmatrix} 1 & 2 & 5 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 1 \\end{bmatrix}$$",
-    rubric: "N^2, N^3 = O, and inverse [[1, 2, 5], [0, 1, 3], [0, 0, 1]] required."
+    referenceSolution: "(a) Reflection across $y = x$ swaps $x$ and $y$: $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$. (b) Projection onto $x$-axis maps $(1, 0)^T \\mapsto (1, 0)^T$ and $(0, 1)^T \\mapsto (0, 0)^T$: $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$. (c) $S_k = \\begin{bmatrix} 1 & k \\\\ 0 & 1 \\end{bmatrix}$, and its inverse is $S_k^{-1} = \\begin{bmatrix} 1 & -k \\\\ 0 & 1 \\end{bmatrix}$.",
+    rubric: "All three matrices and S_k^(-1) accurately stated."
   },
   {
-    id: "math-t08-17",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Cauchy-Schwarz & Triangle Inequalities in R^n",
+    id: "math-t10-12",
+    topic: "Linear Transformations",
+    subtopic: "Isomorphisms Between Finite-Dimensional Spaces",
     difficulty: "Medium",
     examType: "theory",
-    prompt: "State the **Cauchy-Schwarz Inequality** in $\\mathbb{R}^n$ and use it to prove the **Triangle Inequality** $\\|\\mathbf{u} + \\mathbf{v}\\| \\le \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$.",
+    prompt: "Prove that two finite-dimensional real vector spaces $V$ and $W$ are **isomorphic** ($V \\cong W$) if and only if $\\dim(V) = \\dim(W)$.",
     hints: [
-      "Cauchy-Schwarz: $|\\mathbf{u} \\cdot \\mathbf{v}| \\le \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|$.",
-      "Expand $\\|\\mathbf{u} + \\mathbf{v}\\|^2 = (\\mathbf{u} + \\mathbf{v}) \\cdot (\\mathbf{u} + \\mathbf{v}) = \\|\\mathbf{u}\\|^2 + 2(\\mathbf{u} \\cdot \\mathbf{v}) + \\|\\mathbf{v}\\|^2$."
+      "For ($\\Longleftarrow$), choose bases $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_n\\}$ of $V$ and $\\{\\mathbf{w}_1, \\dots, \\mathbf{w}_n\\}$ of $W$ and define $T(\\sum c_i \\mathbf{v}_i) = \\sum c_i \\mathbf{w}_i$.",
+      "For ($\\implies$), use the Rank-Nullity Theorem on a bijective linear isomorphism $T: V \\to W$."
     ],
-    referenceSolution: "**Cauchy-Schwarz:** $|\\mathbf{u} \\cdot \\mathbf{v}| \\le \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|$ for all $\\mathbf{u}, \\mathbf{v} \\in \\mathbb{R}^n$. **Proof of Triangle Inequality:** $$\\|\\mathbf{u} + \\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 + 2(\\mathbf{u} \\cdot \\mathbf{v}) + \\|\\mathbf{v}\\|^2 \\le \\|\\mathbf{u}\\|^2 + 2|\\mathbf{u} \\cdot \\mathbf{v}| + \\|\\mathbf{v}\\|^2 \\le \\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{u}\\|\\|\\mathbf{v}\\| + \\|\\mathbf{v}\\|^2 = (\\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|)^2$$ Taking non-negative square roots yields $\\|\\mathbf{u} + \\mathbf{v}\\| \\le \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$.",
-    rubric: "Statement of Cauchy-Schwarz plus expansion of ||u + v||^2 required."
+    referenceSolution: "**($\\Longleftarrow$)** Suppose $\\dim(V) = \\dim(W) = n$ with bases $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_n\\}$ of $V$ and $\\{\\mathbf{w}_1, \\dots, \\mathbf{w}_n\\}$ of $W$. Define $T\\left(\\sum_{i=1}^n c_i\\mathbf{v}_i\\right) = \\sum_{i=1}^n c_i\\mathbf{w}_i$. $T$ is linear by construction, maps the basis of $V$ bijectively onto the basis of $W$, and therefore is a bijection (isomorphism). **($\\implies$)** If $T: V \\to W$ is a linear isomorphism, then $T$ is surjective ($\\operatorname{Im}(T) = W \\implies \\operatorname{rank}(T) = \\dim(W)$) and injective ($\\ker(T) = \\{\\mathbf{0}\\} \\implies \\operatorname{nullity}(T) = 0$). By Rank-Nullity, $\\dim(V) = \\operatorname{rank}(T) + 0 = \\dim(W)$.",
+    rubric: "Both directions proven using bases/coordinates and Rank-Nullity."
   },
   {
-    id: "math-t08-18",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Skew-Symmetric Odd-Order Determinants",
-    difficulty: "Hard",
-    examType: "theory",
-    prompt: "Prove that if $A \\in \\mathbb{R}^{n \\times n}$ is **skew-symmetric** ($A^T = -A$) and $n$ is **odd**, then $\\det(A) = 0$.",
+    id: "math-t10-13",
+    topic: "Linear Transformations",
+    subtopic: "Preimage of a Vector Under a Linear Map",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Let $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ be given by $T(x, y, z) = (x + 2y - z,\\; 2x + 4y + z)$. Find the complete preimage $T^{-1}(3, 0) = \\{\\mathbf{v} \\in \\mathbb{R}^3 : T(\\mathbf{v}) = (3, 0)\\}$.",
     hints: [
-      "Use $\\det(A) = \\det(A^T) = \\det(-A) = (-1)^n \\det(A)$."
+      "Solve the two linear equations $x + 2y - z = 3$ and $2x + 4y + z = 0$ parametrically."
     ],
-    referenceSolution: "Since $A^T = -A$ and $\\det(A^T) = \\det(A)$, we have $\\det(A) = \\det(A^T) = \\det(-A) = (-1)^n \\det(A)$. Because $n$ is odd, $(-1)^n = -1$, so $\\det(A) = -\\det(A) \\implies 2\\det(A) = 0 \\implies \\det(A) = 0$.",
-    rubric: "Must use both det(A^T) = det(A) and det(-A) = (-1)^n det(A) with n odd."
+    referenceSolution: "Adding the two equations gives $3x + 6y = 3 \\implies x = 1 - 2y$, and substituting back gives $z = -2(1 - 2y) - 4y = -2$. Setting $y = t \\in \\mathbb{R}$, the complete preimage is: $$T^{-1}(3, 0) = \\big\\{ (1 - 2t,\\; t,\\; -2) : t \\in \\mathbb{R} \\big\\}$$",
+    rubric: "Complete affine line of preimages (1 - 2t, t, -2) for t in R."
   },
   {
-    id: "math-t08-19",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Trace of Matrices",
+    id: "math-t10-14",
+    topic: "Linear Transformations",
+    subtopic: "When Preimage is a Subspace",
     difficulty: "Easy",
     examType: "theory",
-    prompt: "Define the **trace** $\\operatorname{tr}(A)$ of a square matrix $A \\in \\mathbb{R}^{n \\times n}$, prove the cyclic property $\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$, and show why the matrix equation $AB - BA = I_n$ has no solutions in $\\mathbb{R}^{n \\times n}$.",
+    prompt: "Prove that for any linear transformation $T: V \\to W$ and any vector $\\mathbf{w} \\in W$, the preimage $T^{-1}(\\{\\mathbf{w}\\})$ is a subspace of $V$ if and only if $\\mathbf{w} = \\mathbf{0}_W$.",
     hints: [
-      "Expand $\\operatorname{tr}(AB) = \\sum_{i=1}^n (AB)_{ii} = \\sum_{i=1}^n \\sum_{k=1}^n a_{ik} b_{ki}$ and swap the order of summation."
+      "Any subspace must contain $\\mathbf{0}_V$, and $T(\\mathbf{0}_V) = \\mathbf{0}_W$."
     ],
-    referenceSolution: "**Definition:** $\\operatorname{tr}(A) = \\sum_{i=1}^n a_{ii}$. **Cyclic Property:** $\\operatorname{tr}(AB) = \\sum_{i=1}^n \\sum_{k=1}^n a_{ik} b_{ki} = \\sum_{k=1}^n \\sum_{i=1}^n b_{ki} a_{ik} = \\operatorname{tr}(BA)$. If $AB - BA = I_n$, taking traces gives $\\operatorname{tr}(AB) - \\operatorname{tr}(BA) = \\operatorname{tr}(I_n) \\implies 0 = n$, a contradiction for $n \\ge 1$.",
-    rubric: "Index proof of tr(AB) = tr(BA) and contradiction 0 = n required."
+    referenceSolution: "**($\\implies$)** If $T^{-1}(\\{\\mathbf{w}\\})$ is a subspace of $V$, it must contain $\\mathbf{0}_V$, so $\\mathbf{w} = T(\\mathbf{0}_V) = \\mathbf{0}_W$. **($\\Longleftarrow$)** If $\\mathbf{w} = \\mathbf{0}_W$, then $T^{-1}(\\{\\mathbf{0}_W\\}) = \\ker(T)$, which is always a subspace of $V$ because for $\\mathbf{u}, \\mathbf{v} \\in \\ker(T)$ and $c \\in \\mathbb{R}$, $T(\\mathbf{u} + \\mathbf{v}) = \\mathbf{0} + \\mathbf{0} = \\mathbf{0}$ and $T(c\\mathbf{u}) = c\\mathbf{0} = \\mathbf{0}$.",
+    rubric: "Both directions proven using T(0) = 0 and subspace closure of ker(T)."
   },
   {
-    id: "math-t08-20",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Determinant of Block Triangular Matrices",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Compute the determinant of the $4 \\times 4$ block-triangular matrix: $$M = \\begin{bmatrix} 3 & 1 & 7 & -4 \\\\ 2 & 5 & 9 & 11 \\\\ 0 & 0 & 4 & -2 \\\\ 0 & 0 & 1 & 6 \\end{bmatrix}$$",
-    hints: [
-      "For a block-triangular matrix $\\begin{bmatrix} A & B \\\\ O & D \\end{bmatrix}$, $\\det(M) = \\det(A)\\det(D)$."
-    ],
-    referenceSolution: "Since the bottom-left $2 \\times 2$ block is zero, $\\det(M) = \\det\\begin{bmatrix} 3 & 1 \\\\ 2 & 5 \\end{bmatrix} \\cdot \\det\\begin{bmatrix} 4 & -2 \\\\ 1 & 6 \\end{bmatrix} = (15 - 2)(24 - (-2)) = 13 \\cdot 26 = 338$.",
-    rubric: "Final value 338."
-  },
-  {
-    id: "math-t08-21",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Angle Between Two Planes & Line of Intersection",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the acute angle $\\theta$ between the two planes $\\Pi_1: x + y - z = 2$ and $\\Pi_2: 2x - y + z = 5$, and find a direction vector of their line of intersection.",
-    hints: [
-      "The angle between two planes equals the acute angle between their normal vectors $\\mathbf{n}_1 = (1, 1, -1)$ and $\\mathbf{n}_2 = (2, -1, 1)$.",
-      "The direction vector of the line of intersection is $\\mathbf{n}_1 \\times \\mathbf{n}_2$."
-    ],
-    referenceSolution: "$\\mathbf{n}_1 = (1, 1, -1)$ and $\\mathbf{n}_2 = (2, -1, 1)$. Angle: $\\cos\\theta = \\frac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{\\|\\mathbf{n}_1\\|\\|\\mathbf{n}_2\\|} = \\frac{|2 - 1 - 1|}{\\sqrt{3}\\sqrt{6}} = 0 \\implies \\theta = \\frac{\\pi}{2}$ (the planes are orthogonal). Direction vector of intersection line: $\\mathbf{n}_1 \\times \\mathbf{n}_2 = (0, -3, -3)$ (or $(0, 1, 1)$).",
-    rubric: "Acute angle pi/2 and direction vector parallel to (0, 1, 1) required."
-  },
-  {
-    id: "math-t08-22",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Plane Containing a Line and a Point",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Find the Cartesian equation of the plane containing the point $P(1, 2, -1)$ and the line $L: \\mathbf{r}(t) = (2, 0, 1) + t(1, -1, 2)$.",
-    hints: [
-      "Pick $Q(2, 0, 1) \\in L$, form $\\overrightarrow{PQ} = (1, -2, 2)$, and take the cross product $\\overrightarrow{PQ} \\times \\mathbf{d}$ where $\\mathbf{d} = (1, -1, 2)$."
-    ],
-    referenceSolution: "Since $P \\notin L$, the vectors $\\overrightarrow{PQ} = (1, -2, 2)$ and $\\mathbf{d} = (1, -1, 2)$ span the plane. Normal vector: $\\mathbf{n} = \\overrightarrow{PQ} \\times \\mathbf{d} = (-2, 0, 1)$. Plane equation through $P(1, 2, -1)$: $-2(x - 1) + 0(y - 2) + 1(z + 1) = 0 \\implies 2x - z = 3$.",
-    rubric: "Plane equation 2x - z = 3 (or -2x + z = -3)."
-  },
-  {
-    id: "math-t08-23",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Kronecker-Capelli / Rank via Minors (Bordering Theorem)",
-    difficulty: "Hard",
-    examType: "problem",
-    prompt: "Use the **Method of Minors (Bordering Theorem)** to find the rank of: $$A = \\begin{bmatrix} 1 & 2 & -1 & 3 \\\\ 2 & 4 & -2 & 6 \\\\ 1 & 3 & 0 & 4 \\end{bmatrix}$$",
-    hints: [
-      "Find a nonzero $2 \\times 2$ minor (e.g., rows $1, 3$ and columns $1, 2$) and border it to check all $3 \\times 3$ minors."
-    ],
-    referenceSolution: "Notice $R_2 = 2R_1$, so every $3 \\times 3$ submatrix has two proportional rows and therefore determinant $0$ (hence $\\operatorname{rank}(A) \\le 2$). Meanwhile, the $2 \\times 2$ minor from rows $1, 3$ and columns $1, 2$ is $\\det\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix} = 3 - 2 = 1 \\neq 0$. Thus $\\operatorname{rank}(A) = 2$.",
-    rubric: "Must exhibit a nonzero 2x2 minor and justify why all 3x3 minors vanish."
-  },
-  {
-    id: "math-t08-24",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Matrix Polynomials & Inverse from Cayley-Hamilton Relation",
-    difficulty: "Medium",
-    examType: "problem",
-    prompt: "Let $A = \\begin{bmatrix} 2 & 1 \\\\ 3 & 4 \\end{bmatrix}$. Compute $A^2 - 6A + 5I_2$, and use the resulting identity to express $A^{-1}$ as a linear combination of $A$ and $I_2$.",
-    hints: [
-      "Verify $A^2 - 6A + 5I_2 = O$, rearrange to $A(6I_2 - A) = 5I_2$, and divide by $5$."
-    ],
-    referenceSolution: "$A^2 = \\begin{bmatrix} 7 & 6 \\\\ 18 & 19 \\end{bmatrix}$, so $A^2 - 6A + 5I_2 = \\begin{bmatrix} 7 - 12 + 5 & 6 - 6 + 0 \\\\ 18 - 18 + 0 & 19 - 24 + 5 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$. Rearranging gives $A(6I_2 - A) = 5I_2$, hence: $$A^{-1} = \\frac{1}{5}(6I_2 - A) = \\frac{1}{5}\\begin{bmatrix} 4 & -1 \\\\ -3 & 1 \\end{bmatrix}$$",
-    rubric: "Verification of A^2 - 6A + 5I = O and exact inverse matrix required."
-  },
-  {
-    id: "math-t08-25",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Idempotent & Projection Matrices",
+    id: "math-t10-15",
+    topic: "Linear Transformations",
+    subtopic: "Surjectivity & Injectivity for Equal-Dimension Spaces",
     difficulty: "Medium",
     examType: "theory",
-    prompt: "A square matrix $P \\in \\mathbb{R}^{n \\times n}$ is called **idempotent** if $P^2 = P$. Prove that: (a) $I_n - P$ is also idempotent; and (b) if $P$ is idempotent and invertible, then $P = I_n$.",
+    prompt: "Let $T: V \\to W$ be a linear transformation between finite-dimensional vector spaces with $\\dim(V) = \\dim(W) = n$. Prove that $T$ is **injective** if and only if $T$ is **surjective**.",
     hints: [
-      "For (a), expand $(I_n - P)^2 = I_n - 2P + P^2$. For (b), multiply $P^2 = P$ on the left by $P^{-1}$."
+      "Apply the Rank-Nullity Theorem: $\\operatorname{rank}(T) + \\operatorname{nullity}(T) = n$."
     ],
-    referenceSolution: "(a) $(I_n - P)^2 = I_n^2 - 2P + P^2 = I_n - 2P + P = I_n - P$, so $I_n - P$ is idempotent. (b) If $P$ is invertible, multiplying $P^2 = P$ on the left by $P^{-1}$ gives $P^{-1}P^2 = P^{-1}P \\implies P = I_n$.",
-    rubric: "Both parts (a) and (b) cleanly proven."
+    referenceSolution: "By the Rank-Nullity Theorem, $\\operatorname{rank}(T) + \\operatorname{nullity}(T) = \\dim(V) = n$. Since $\\dim(W) = n$, $T$ is surjective if and only if $\\operatorname{rank}(T) = \\dim\\operatorname{Im}(T) = n$. Meanwhile, $T$ is injective if and only if $\\ker(T) = \\{\\mathbf{0}\\}$, i.e., $\\operatorname{nullity}(T) = 0$. Because $\\operatorname{rank}(T) + \\operatorname{nullity}(T) = n$, we have $\\operatorname{rank}(T) = n \\iff \\operatorname{nullity}(T) = 0$. Hence $T$ is surjective if and only if $T$ is injective.",
+    rubric: "Direct deduction from Rank-Nullity + dim(V) = dim(W) = n."
   },
   {
-    id: "math-t08-26",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Determinants with Parameters",
+    id: "math-t10-16",
+    topic: "Linear Transformations",
+    subtopic: "Rank-Nullity with a Parameter",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Find all real values of $x \\in \\mathbb{R}$ for which the matrix $A(x)$ is singular (non-invertible): $$A(x) = \\begin{bmatrix} x + 1 & 2 & 3 \\\\ 2 & x + 1 & 3 \\\\ 2 & 2 & x + 2 \\end{bmatrix}$$",
+    prompt: "Let $T_k: \\mathbb{R}^3 \\to \\mathbb{R}^3$ be given by $T_k(x, y, z) = (x + ky + z,\\; kx + y + z,\\; x + y + kz)$ for $k \\in \\mathbb{R}$. Find all values of $k$ for which $T_k$ is **invertible**, and find $\\dim\\ker(T_k)$ and $\\dim\\operatorname{Im}(T_k)$ when $T_k$ is not invertible.",
     hints: [
-      "Add Columns 2 and 3 into Column 1 ($C_1 \\leftarrow C_1 + C_2 + C_3$) to factor out $(x + 6)$ immediately."
+      "A linear operator on $\\mathbb{R}^3$ is invertible iff its standard matrix $A_k$ has $\\det(A_k) \\neq 0$."
     ],
-    referenceSolution: "Adding $C_2 + C_3$ to $C_1$: $$\\det A(x) = \\det\\begin{bmatrix} x + 6 & 2 & 3 \\\\ x + 6 & x + 1 & 3 \\\\ x + 6 & 2 & x + 2 \\end{bmatrix} = (x + 6)\\det\\begin{bmatrix} 1 & 2 & 3 \\\\ 1 & x + 1 & 3 \\\\ 1 & 2 & x + 2 \\end{bmatrix}$$ Subtracting $R_1$ from $R_2$ and $R_3$ gives $(x + 6)(x - 1)(x - 1) = (x + 6)(x - 1)^2$. Thus $A(x)$ is singular iff $x = -6$ or $x = 1$.",
-    rubric: "Both roots x = -6 and x = 1 required."
+    referenceSolution: "Compute $\\det(A_k) = \\det\\begin{bmatrix} 1 & k & 1 \\\\ k & 1 & 1 \\\\ 1 & 1 & k \\end{bmatrix} = -(k - 1)^2(k + 2)$. Thus $T_k$ is **invertible** iff $k \\notin \\{-2, 1\\}$. **For $k = 1$:** $\\operatorname{rank}(T_1) = 1$ and $\\dim\\ker(T_1) = 3 - 1 = 2$. **For $k = -2$:** $\\operatorname{rank}(T_{-2}) = 2$ and $\\dim\\ker(T_{-2}) = 3 - 2 = 1$.",
+    rubric: "Invertible for k != -2, 1; rank 1 / nullity 2 at k = 1; rank 2 / nullity 1 at k = -2."
   },
   {
-    id: "math-t08-27",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Line-Plane Intersection & Angle",
+    id: "math-t10-17",
+    topic: "Linear Transformations",
+    subtopic: "Projection Operators (T^2 = T)",
+    difficulty: "Medium",
+    examType: "theory",
+    prompt: "Suppose $P: V \\to V$ is a linear **projection** ($P^2 = P$). Prove that $V = \\operatorname{Im}(P) \\oplus \\ker(P)$.",
+    hints: [
+      "First show $\\operatorname{Im}(P) \\cap \\ker(P) = \\{\\mathbf{0}\\}$ using $P(\\mathbf{v}) = \\mathbf{v}$ for $\\mathbf{v} \\in \\operatorname{Im}(P)$.",
+      "Second, for any $\\mathbf{x} \\in V$, write $\\mathbf{x} = P(\\mathbf{x}) + (\\mathbf{x} - P(\\mathbf{x}))$ and check $P(\\mathbf{x} - P(\\mathbf{x})) = \\mathbf{0}$."
+    ],
+    referenceSolution: "1) **Intersection:** Let $\\mathbf{v} \\in \\operatorname{Im}(P) \\cap \\ker(P)$. Since $\\mathbf{v} \\in \\operatorname{Im}(P)$, $\\mathbf{v} = P(\\mathbf{u})$ for some $\\mathbf{u} \\in V$, so $P(\\mathbf{v}) = P^2(\\mathbf{u}) = P(\\mathbf{u}) = \\mathbf{v}$. Since $\\mathbf{v} \\in \\ker(P)$, $P(\\mathbf{v}) = \\mathbf{0}$. Hence $\\mathbf{v} = \\mathbf{0}$. 2) **Spanning sum:** For any $\\mathbf{x} \\in V$, $\\mathbf{x} = P(\\mathbf{x}) + (\\mathbf{x} - P(\\mathbf{x}))$ with $P(\\mathbf{x}) \\in \\operatorname{Im}(P)$ and $P(\\mathbf{x} - P(\\mathbf{x})) = P(\\mathbf{x}) - P^2(\\mathbf{x}) = \\mathbf{0} \\implies \\mathbf{x} - P(\\mathbf{x}) \\in \\ker(P)$. Thus $V = \\operatorname{Im}(P) \\oplus \\ker(P)$.",
+    rubric: "Both Im(P) cap ker(P) = {0} and decomposition x = P(x) + (x - P(x)) proven."
+  },
+  {
+    id: "math-t10-18",
+    topic: "Linear Transformations",
+    subtopic: "Inverse of a Linear Transformation",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Let $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ be $T(x, y, z) = (x + y,\\; y + z,\\; x + z)$. Determine whether $T$ is invertible, and if so find the explicit formula for $T^{-1}(u, v, w)$.",
+    hints: [
+      "Find $A_T = \\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 1 \\end{bmatrix}$, compute $\\det(A_T) = 2 \\neq 0$, and solve $x + y = u$, $y + z = v$, $x + z = w$."
+    ],
+    referenceSolution: "$\\det(A_T) = 1(1 - 0) - 1(0 - 1) = 2 \\neq 0$, so $T$ is invertible. Summing $x + y = u$, $y + z = v$, and $x + z = w$ gives $2(x + y + z) = u + v + w \\implies x + y + z = \\frac{u + v + w}{2}$. Subtracting each equation gives: $$x = \\frac{u - v + w}{2}, \\quad y = \\frac{u + v - w}{2}, \\quad z = \\frac{-u + v + w}{2}$$ Thus $T^{-1}(u, v, w) = \\left(\\frac{u - v + w}{2},\\; \\frac{u + v - w}{2},\\; \\frac{-u + v + w}{2}\\right)$.",
+    rubric: "Invertibility confirmed via det = 2 != 0 and exact inverse formula for T^(-1)(u, v, w)."
+  },
+  {
+    id: "math-t10-19",
+    topic: "Linear Transformations",
+    subtopic: "Linear Map Between Matrix Spaces",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Define $T: \\mathbb{R}^{2 \\times 2} \\to \\mathbb{R}^{2 \\times 2}$ by $T(A) = A + A^T$. Prove $T$ is linear, find $\\ker(T)$ and $\\operatorname{Im}(T)$, and state their dimensions.",
+    hints: [
+      "$A + A^T = O \\iff A^T = -A$ (skew-symmetric matrices)."
+    ],
+    referenceSolution: "Linearity follows from $(A + B) + (A + B)^T = (A + A^T) + (B + B^T)$ and $(cA) + (cA)^T = c(A + A^T)$. **Kernel:** $\\ker(T) = \\{A : A^T = -A\\}$ (skew-symmetric $2 \\times 2$ matrices), spanned by $\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$, so $\\dim\\ker(T) = 1$. **Image:** For any $A$, $(A + A^T)^T = A^T + A = A + A^T$, and any symmetric $S$ satisfies $T(\\frac{1}{2}S) = S$; thus $\\operatorname{Im}(T) = \\operatorname{Sym}_2(\\mathbb{R})$ with $\\dim\\operatorname{Im}(T) = 3$ ($1 + 3 = 4 = \\dim\\mathbb{R}^{2\\times 2}$).",
+    rubric: "Linearity, ker(T) = skew-symmetric matrices (dim 1), Im(T) = symmetric matrices (dim 3)."
+  },
+  {
+    id: "math-t10-20",
+    topic: "Linear Transformations",
+    subtopic: "Evaluation Functional on Polynomials",
     difficulty: "Easy",
     examType: "problem",
-    prompt: "Find the point of intersection between the line $L: \\begin{cases} x = 2 + t \\\\ y = 1 - 2t \\\\ z = 3t \\end{cases}$ and the plane $\\Pi: 3x + 2y - z = 12$, and compute $\\sin\\phi$ where $\\phi$ is the angle between $L$ and $\\Pi$.",
+    prompt: "Define the evaluation map $\\Phi: \\mathbb{P}_3(\\mathbb{R}) \\to \\mathbb{R}$ by $\\Phi(p) = p(2)$. Prove $\\Phi$ is linear, find a basis of $\\ker(\\Phi)$, and determine whether $\\Phi$ is surjective.",
     hints: [
-      "Substitute $x(t), y(t), z(t)$ into $\\Pi$ to find $t$.",
-      "For a line with direction $\\mathbf{d}$ and a plane with normal $\\mathbf{n}$, $\\sin\\phi = \\frac{|\\mathbf{d} \\cdot \\mathbf{n}|}{\\|\\mathbf{d}\\|\\|\\mathbf{n}\\|}$."
+      "A polynomial $p(x) \\in \\mathbb{P}_3(\\mathbb{R})$ vanishes at $x = 2$ iff $(x - 2)$ divides $p(x)$, i.e., $p(x) = (x - 2)q(x)$ for some $q \\in \\mathbb{P}_2(\\mathbb{R})$."
     ],
-    referenceSolution: "Substituting into $\\Pi$: $3(2 + t) + 2(1 - 2t) - 3t = 12 \\implies 8 - 4t = 12 \\implies t = -1$. Intersection point: $(1, 3, -3)$. With $\\mathbf{d} = (1, -2, 3)$ and $\\mathbf{n} = (3, 2, -1)$: $$\\sin\\phi = \\frac{|1(3) + (-2)(2) + 3(-1)|}{\\sqrt{14}\\sqrt{14}} = \\frac{|-4|}{14} = \\frac{2}{7}$$",
-    rubric: "Intersection point (1, 3, -3) and sin(phi) = 2/7 required."
+    referenceSolution: "For $p, g \\in \\mathbb{P}_3(\\mathbb{R})$ and $c \\in \\mathbb{R}$, $(p + g)(2) = p(2) + g(2)$ and $(cp)(2) = cp(2)$, so $\\Phi$ is linear. $\\ker(\\Phi) = \\{(x - 2)(a + bx + cx^2) : a, b, c \\in \\mathbb{R}\\}$, which has basis $\\{x - 2,\\; x(x - 2),\\; x^2(x - 2)\\}$ and dimension $3$. Since $\\dim\\mathbb{P}_3(\\mathbb{R}) = 4$ and $\\dim\\ker(\\Phi) = 3$, Rank-Nullity gives $\\operatorname{rank}(\\Phi) = 1 = \\dim(\\mathbb{R})$, so $\\Phi$ **is surjective**.",
+    rubric: "Linearity, 3D basis of ker(Phi), and surjectivity justified via Rank-Nullity."
   },
   {
-    id: "math-t08-28",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Sheaf of Planes (Fascio di Piani)",
-    difficulty: "Hard",
-    examType: "problem",
-    prompt: "Find the Cartesian equation of the plane that contains the line of intersection of $\\Pi_1: x + 2y - z - 3 = 0$ and $\\Pi_2: 2x - y + 3z - 1 = 0$ and passes through the point $A(1, 1, 2)$.",
-    hints: [
-      "Use the linear pencil (sheaf) of planes $\\lambda(x + 2y - z - 3) + \\mu(2x - y + 3z - 1) = 0$ and plug in $A(1, 1, 2)$."
-    ],
-    referenceSolution: "Any plane containing $\\Pi_1 \\cap \\Pi_2$ has the form $\\lambda(x + 2y - z - 3) + \\mu(2x - y + 3z - 1) = 0$. Substituting $A(1, 1, 2)$: $\\lambda(1 + 2 - 2 - 3) + \\mu(2 - 1 + 6 - 1) = 0 \\implies -2\\lambda + 6\\mu = 0 \\implies \\lambda = 3\\mu$. Choosing $\\mu = 1, \\lambda = 3$ yields: $$3(x + 2y - z - 3) + (2x - y + 3z - 1) = 0 \\implies 5x + 5y - 10 = 0 \\implies x + y = 2$$",
-    rubric: "Final plane equation x + y = 2."
-  },
-  {
-    id: "math-t08-29",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Invertibility of Matrix Sums (I + AB)",
-    difficulty: "Hard",
-    examType: "theory",
-    prompt: "Let $A \\in \\mathbb{R}^{m \\times n}$ and $B \\in \\mathbb{R}^{n \\times m}$. Prove that if $I_m + AB$ is invertible, then $I_n + BA$ is also invertible, and express $(I_n + BA)^{-1}$ explicitly in terms of $A$, $B$, and $(I_m + AB)^{-1}$.",
-    hints: [
-      "Try an ansatz of the form $(I_n + BA)^{-1} = I_n - B(I_m + AB)^{-1}A$ and multiply it on the left and right by $(I_n + BA)$."
-    ],
-    referenceSolution: "Let $M = I_n - B(I_m + AB)^{-1}A$. Multiplying on the left by $(I_n + BA)$: $$(I_n + BA)\\big(I_n - B(I_m + AB)^{-1}A\\big) = I_n + BA - (B + BAB)(I_m + AB)^{-1}A = I_n + BA - B(I_m + AB)(I_m + AB)^{-1}A = I_n + BA - BA = I_n$$ Similarly, multiplying on the right gives $I_n$, so $(I_n + BA)^{-1} = I_n - B(I_m + AB)^{-1}A$.",
-    rubric: "Explicit Woodburry/push-through inverse formula and algebraic verification required."
-  },
-  {
-    id: "math-t08-30",
-    topic: "Vectors, 2D/3D Geometry, Matrices & Determinants",
-    subtopic: "Matrix Powers via Diagonal-Like Decomposition",
+    id: "math-t10-21",
+    topic: "Linear Transformations",
+    subtopic: "Kernel & Image of a Rank-1 Matrix Map",
     difficulty: "Medium",
     examType: "problem",
-    prompt: "Let $A = \\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix}$. Compute $A^2$, $A^3$, conjecture a closed formula for $A^n$ ($n \\ge 1$), and prove it by mathematical induction.",
+    prompt: "Let $A = \\begin{bmatrix} 2 \\\\ -1 \\\\ 3 \\end{bmatrix} \\begin{bmatrix} 1 & 2 & -1 & 4 \\end{bmatrix} \\in \\mathbb{R}^{3 \\times 4}$, and let $T(\\mathbf{x}) = A\\mathbf{x}$ for $\\mathbf{x} \\in \\mathbb{R}^4$. Find $\\operatorname{rank}(T)$ and $\\operatorname{nullity}(T)$, give a basis of $\\operatorname{Im}(T)$, and describe $\\ker(T)$ as a hyperplane in $\\mathbb{R}^4$.",
     hints: [
-      "Compute $A^2 = \\begin{bmatrix} 1 & 9 \\\\ 0 & 4 \\end{bmatrix}$ and $A^3 = \\begin{bmatrix} 1 & 21 \\\\ 0 & 8 \\end{bmatrix}$, noticing $9 = 3(2^2 - 1)$ and $21 = 3(2^3 - 1)$."
+      "Notice $A$ is an outer product of two non-zero vectors, so every row of $A$ is a multiple of $(1, 2, -1, 4)$ and every column of $A$ is a multiple of $(2, -1, 3)^T$."
     ],
-    referenceSolution: "**Conjecture:** $A^n = \\begin{bmatrix} 1 & 3(2^n - 1) \\\\ 0 & 2^n \\end{bmatrix}$. **Base case ($n=1$):** $\\begin{bmatrix} 1 & 3(2^1 - 1) \\\\ 0 & 2^1 \\end{bmatrix} = \\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix} = A$. **Inductive step:** Assume true for $m$; then $$A^{m+1} = \\begin{bmatrix} 1 & 3(2^m - 1) \\\\ 0 & 2^m \\end{bmatrix}\\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix} = \\begin{bmatrix} 1 & 3 + 6(2^m - 1) \\\\ 0 & 2^{m+1} \\end{bmatrix} = \\begin{bmatrix} 1 & 3(2^{m+1} - 1) \\\\ 0 & 2^{m+1} \\end{bmatrix}$$",
-    rubric: "Closed formula for A^n and complete induction proof required."
+    referenceSolution: "Every non-zero column of $A$ is a scalar multiple of $(2, -1, 3)^T$, so $\\operatorname{Im}(T) = \\operatorname{span}\\{(2, -1, 3)^T\\}$ with $\\operatorname{rank}(T) = 1$ and basis $\\{(2, -1, 3)^T\\}$. By Rank-Nullity, $\\operatorname{nullity}(T) = 4 - 1 = 3$. Moreover, $A\\mathbf{x} = \\mathbf{0} \\iff (x_1 + 2x_2 - x_3 + 4x_4)(2, -1, 3)^T = \\mathbf{0} \\iff x_1 + 2x_2 - x_3 + 4x_4 = 0$ (a 3D hyperplane in $\\mathbb{R}^4$).",
+    rubric: "Rank 1, nullity 3, image basis {(2, -1, 3)^T}, and kernel equation x_1 + 2x_2 - x_3 + 4x_4 = 0."
   },
-  ];
+  {
+    id: "math-t10-22",
+    topic: "Linear Transformations",
+    subtopic: "Coordinate Isomorphism",
+    difficulty: "Medium",
+    examType: "theory",
+    prompt: "Let $\\mathcal{B} = \\{\\mathbf{b}_1, \\dots, \\mathbf{b}_n\\}$ be an ordered basis of an $n$-dimensional real vector space $V$. Prove that the coordinate map $\\Psi_{\\mathcal{B}}: V \\to \\mathbb{R}^n$ defined by $\\Psi_{\\mathcal{B}}(\\mathbf{v}) = [\\mathbf{v}]_{\\mathcal{B}}$ is a **linear isomorphism**.",
+    hints: [
+      "Linearity follows from uniqueness of linear combinations in the basis $\\mathcal{B}$, bijectivity from existence and uniqueness of coordinate representations."
+    ],
+    referenceSolution: "If $\\mathbf{u} = \\sum_{i=1}^n \\alpha_i \\mathbf{b}_i$ and $\\mathbf{v} = \\sum_{i=1}^n \\beta_i \\mathbf{b}_i$, then $\\mathbf{u} + \\mathbf{v} = \\sum_{i=1}^n (\\alpha_i + \\beta_i)\\mathbf{b}_i$ and $c\\mathbf{u} = \\sum_{i=1}^n (c\\alpha_i)\\mathbf{b}_i$. By uniqueness of basis coordinates, $\\Psi_{\\mathcal{B}}(\\mathbf{u} + \\mathbf{v}) = [\\mathbf{u}]_{\\mathcal{B}} + [\\mathbf{v}]_{\\mathcal{B}}$ and $\\Psi_{\\mathcal{B}}(c\\mathbf{u}) = c[\\mathbf{u}]_{\\mathcal{B}}$ (**linear**). Every $(c_1, \\dots, c_n)^T \\in \\mathbb{R}^n$ is the image of $\\mathbf{v} = \\sum_{i=1}^n c_i\\mathbf{b}_i$ (**surjective**), and $\\Psi_{\\mathcal{B}}(\\mathbf{v}) = \\mathbf{0} \\implies \\sum_{i=1}^n c_i\\mathbf{b}_i = \\mathbf{0} \\implies c_1 = \\dots = c_n = 0$ (**injective**). Thus $\\Psi_{\\mathcal{B}}$ is an isomorphism.",
+    rubric: "Must prove linearity, injectivity, and surjectivity."
+  },
+  {
+    id: "math-t10-23",
+    topic: "Linear Transformations",
+    subtopic: "Linear Map Matrix Between Different Bases",
+    difficulty: "Hard",
+    examType: "problem",
+    prompt: "Let $T: \\mathbb{R}^2 \\to \\mathbb{R}^3$ be $T(x, y) = (x + y,\\; x - y,\\; 2x + y)$. Let $\\mathcal{B} = \\{(1, 1)^T, (1, 0)^T\\}$ be a basis of $\\mathbb{R}^2$, and let $\\mathcal{C} = \\{(1, 0, 0)^T, (1, 1, 0)^T, (1, 1, 1)^T\\}$ be a basis of $\\mathbb{R}^3$. Find the $3 \\times 2$ matrix $[T]_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ such that $[T(\\mathbf{v})]_{\\mathcal{C}} = [T]_{\\mathcal{C} \\leftarrow \\mathcal{B}} [\\mathbf{v}]_{\\mathcal{B}}$.",
+    hints: [
+      "Compute $T(1, 1)^T = (2, 0, 3)^T$ and $T(1, 0)^T = (1, 1, 2)^T$, then express each in the basis $\\mathcal{C}$."
+    ],
+    referenceSolution: "1) $T(1, 1)^T = (2, 0, 3)^T = c_1(1,0,0)^T + c_2(1,1,0)^T + c_3(1,1,1)^T$: $c_3 = 3$, $c_2 + 3 = 0 \\implies c_2 = -3$, and $c_1 - 3 + 3 = 2 \\implies c_1 = 2$, giving $(2, -3, 3)^T$. 2) $T(1, 0)^T = (1, 1, 2)^T$: $d_3 = 2$, $d_2 + 2 = 1 \\implies d_2 = -1$, and $d_1 - 1 + 2 = 1 \\implies d_1 = 0$, giving $(0, -1, 2)^T$. Thus: $$[T]_{\\mathcal{C} \\leftarrow \\mathcal{B}} = \\begin{bmatrix} 2 & 0 \\\\ -3 & -1 \\\\ 3 & 2 \\end{bmatrix}$$",
+    rubric: "Exact 3x2 matrix [[2, 0], [-3, -1], [3, 2]]."
+  },
+  {
+    id: "math-t10-24",
+    topic: "Linear Transformations",
+    subtopic: "Rank of Transpose & Image Dimension",
+    difficulty: "Medium",
+    examType: "theory",
+    prompt: "Using the Rank-Nullity Theorem and the fact that $\\operatorname{rank}(A^T) = \\operatorname{rank}(A)$ for any $A \\in \\mathbb{R}^{m \\times n}$, prove that $\\dim\\ker(A^T) = m - \\operatorname{rank}(A)$.",
+    hints: [
+      "View $A^T$ as a matrix of size $n \\times m$ acting on $\\mathbb{R}^m$."
+    ],
+    referenceSolution: "The matrix $A^T$ has $m$ columns and $n$ rows, so it defines a linear map $\\mathbf{y} \\mapsto A^T\\mathbf{y}$ from $\\mathbb{R}^m$ to $\\mathbb{R}^n$. Applying the Rank-Nullity Theorem to $A^T$ gives: $$\\dim\\ker(A^T) + \\operatorname{rank}(A^T) = m$$ Since $\\operatorname{rank}(A^T) = \\operatorname{rank}(A)$, we obtain $\\dim\\ker(A^T) = m - \\operatorname{rank}(A)$.",
+    rubric: "Must track domain dimension m of A^T and use rank(A^T) = rank(A)."
+  },
+  {
+    id: "math-t10-25",
+    topic: "Linear Transformations",
+    subtopic: "Inequality Between Nullity and Rank",
+    difficulty: "Medium",
+    examType: "problem",
+    prompt: "Suppose $T: \\mathbb{R}^5 \\to \\mathbb{R}^4$ is a linear transformation with $\\dim\\ker(T) = 2$. Compute $\\dim\\operatorname{Im}(T)$ and determine whether $T$ can be surjective.",
+    hints: [
+      "Use $\\dim\\operatorname{Im}(T) = 5 - \\dim\\ker(T)$ and compare $\\dim\\operatorname{Im}(T)$ with $\\dim(\\mathbb{R}^4) = 4$."
+    ],
+    referenceSolution: "By the Rank-Nullity Theorem, $\\dim\\operatorname{Im}(T) = 5 - \\dim\\ker(T) = 5 - 2 = 3$. Since $\\dim\\operatorname{Im}(T) = 3 < 4 = \\dim(\\mathbb{R}^4)$, $\\operatorname{Im}(T)$ is a proper subspace of $\\mathbb{R}^4$, so $T$ is **not surjective**.",
+    rubric: "Image dimension 3 and conclusion that T is not surjective (3 < 4)."
+  },
+  {
+    id: "math-t10-26",
+    topic: "Linear Transformations",
+    subtopic: "Existence of Linear Map with Given Kernel and Image",
+    difficulty: "Hard",
+    examType: "problem",
+    prompt: "Construct an explicit linear transformation $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ such that $\\ker(T) = \\operatorname{span}\\{(1, 1, 1)^T\\}$ and $\\operatorname{Im}(T) = \\{(x, y, z) \\in \\mathbb{R}^3 : x + y + z = 0\\}$.",
+    hints: [
+      "Pick two linearly independent vectors spanning $\\operatorname{Im}(T)$, such as $\\mathbf{w}_1 = (1, -1, 0)^T$ and $\\mathbf{w}_2 = (1, 0, -1)^T$.",
+      "Extend $\\{(1, 1, 1)^T\\}$ to a basis of $\\mathbb{R}^3$ using $\\mathbf{e}_1 = (1, 0, 0)^T$ and $\\mathbf{e}_2 = (0, 1, 0)^T$, set $T(1, 1, 1)^T = \\mathbf{0}$, $T(1, 0, 0)^T = (1, -1, 0)^T$, and $T(0, 1, 0)^T = (1, 0, -1)^T$."
+    ],
+    referenceSolution: "Notice $(1, 1, 1)^T, (1, 0, 0)^T, (0, 1, 0)^T$ form a basis of $\\mathbb{R}^3$. Define $T$ on this basis by $T(1, 1, 1)^T = (0, 0, 0)^T$, $T(1, 0, 0)^T = (1, -1, 0)^T$, and $T(0, 1, 0)^T = (1, 0, -1)^T$. Since $(x, y, z)^T = z(1, 1, 1)^T + (x - z)(1, 0, 0)^T + (y - z)(0, 1, 0)^T$, linearity yields: $$T(x, y, z) = (x + y - 2z,\\; -x + z,\\; -y + z)$$ Check: $T(1, 1, 1) = (0, 0, 0)$; $\\operatorname{rank}(T) = 2$ with every output satisfying $(x+y-2z) + (-x+z) + (-y+z) = 0$.",
+    rubric: "Explicit linear map T(x, y, z) matching both the prescribed 1D kernel and 2D image."
+  },
+  {
+    id: "math-t10-27",
+    topic: "Linear Transformations",
+    subtopic: "Commuting Linear Operators",
+    difficulty: "Medium",
+    examType: "theory",
+    prompt: "Let $S, T: V \\to V$ be two linear operators that **commute** ($S \\circ T = T \\circ S$). Prove that $\\ker(T)$ is **$S$-invariant**, i.e., $S(\\ker(T)) \\subseteq \\ker(T)$.",
+    hints: [
+      "Take any $\\mathbf{v} \\in \\ker(T)$, so $T(\\mathbf{v}) = \\mathbf{0}$, and apply $T$ to $S(\\mathbf{v})$ using $T(S(\\mathbf{v})) = S(T(\\mathbf{v}))$."
+    ],
+    referenceSolution: "Let $\\mathbf{v} \\in \\ker(T)$, so $T(\\mathbf{v}) = \\mathbf{0}$. Because $S$ and $T$ commute ($T \\circ S = S \\circ T$), we have: $$T\\big(S(\\mathbf{v})\\big) = S\\big(T(\\mathbf{v})\\big) = S(\\mathbf{0}) = \\mathbf{0}$$ Thus $S(\\mathbf{v}) \\in \\ker(T)$, proving that $\\ker(T)$ is $S$-invariant.",
+    rubric: "Clean 3-line proof using T(S(v)) = S(T(v)) and S(0) = 0."
+  },
+  {
+    id: "math-t10-28",
+    topic: "Linear Transformations",
+    subtopic: "Rank-Nullity for Compositions",
+    difficulty: "Hard",
+    examType: "theory",
+    prompt: "Let $T: U \\to V$ and $S: V \\to W$ be linear transformations between finite-dimensional vector spaces. Prove **Sylvester's Rank Inequality**: $$\\operatorname{rank}(S) + \\operatorname{rank}(T) - \\dim(V) \\le \\operatorname{rank}(S \\circ T) \\le \\min\\big(\\operatorname{rank}(S),\\; \\operatorname{rank}(T)\\big)$$",
+    hints: [
+      "Use $\\operatorname{Im}(S \\circ T) \\subseteq \\operatorname{Im}(S)$ and $\\operatorname{rank}(S \\circ T) \\le \\operatorname{rank}(T)$ for the upper bound.",
+      "Restrict $S$ to $\\operatorname{Im}(T) \\subseteq V$ and apply Rank-Nullity to $S|_{\\operatorname{Im}(T)}: \\operatorname{Im}(T) \\to \\operatorname{Im}(S \\circ T)$."
+    ],
+    referenceSolution: "**Upper bound:** $\\operatorname{Im}(S \\circ T) = S(\\operatorname{Im}(T)) \\subseteq \\operatorname{Im}(S)$, so $\\operatorname{rank}(S \\circ T) \\le \\operatorname{rank}(S)$; also $\\operatorname{rank}(S \\circ T) \\le \\operatorname{rank}(T)$. **Lower bound:** Consider the restriction $\\widetilde{S}: \\operatorname{Im}(T) \\to \\operatorname{Im}(S \\circ T)$ given by $\\widetilde{S}(\\mathbf{v}) = S(\\mathbf{v})$. By Rank-Nullity on $\\operatorname{Im}(T)$: $$\\operatorname{rank}(T) = \\dim\\operatorname{Im}(T) = \\dim\\operatorname{Im}(\\widetilde{S}) + \\dim\\ker(\\widetilde{S}) = \\operatorname{rank}(S \\circ T) + \\dim\\big(\\ker(S) \\cap \\operatorname{Im}(T)\\big)$$ Since $\\dim(\\ker(S) \\cap \\operatorname{Im}(T)) \\le \\dim\\ker(S) = \\dim(V) - \\operatorname{rank}(S)$, we obtain $\\operatorname{rank}(T) \\le \\operatorname{rank}(S \\circ T) + \\dim(V) - \\operatorname{rank}(S)$, rearranging to $\\operatorname{rank}(S) + \\operatorname{rank}(T) - \\dim(V) \\le \\operatorname{rank}(S \\circ T)$.",
+    rubric: "Both upper bound and lower bound derived via restriction to Im(T) and Rank-Nullity."
+  },
+  {
+    id: "math-t10-29",
+    topic: "Linear Transformations",
+    subtopic: "Scaling & Reflection Linear Map in R^2",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "A linear operator $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ first reflects across the $y$-axis and then scales the $x$-coordinate by $3$ and the $y$-coordinate by $-2$. Find the standard matrix of $T$ and compute $T(2, -1)$.",
+    hints: [
+      "Reflection across the $y$-axis sends $(x, y) \\mapsto (-x, y)$, then scaling gives $(-3x, -2y)$."
+    ],
+    referenceSolution: "Composition on $(x, y)^T$: $(x, y)^T \\mapsto (-x, y)^T \\mapsto (-3x, -2y)^T$, so the standard matrix is: $$A_T = \\begin{bmatrix} -3 & 0 \\\\ 0 & -2 \\end{bmatrix}$$ Evaluating at $(2, -1)^T$: $T(2, -1)^T = (-6, 2)^T$.",
+    rubric: "Matrix [[-3, 0], [0, -2]] and image (-6, 2)^T."
+  },
+  {
+    id: "math-t10-30",
+    topic: "Linear Transformations",
+    subtopic: "Standard Matrix & Invertibility of a Linear Map",
+    difficulty: "Easy",
+    examType: "problem",
+    prompt: "Let $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ be $T(x, y) = (4x + 3y,\\; 5x + 4y)$. Write its standard matrix $A$, compute $\\det(A)$, and find $T^{-1}(u, v)$.",
+    hints: [
+      "Invert the $2 \\times 2$ matrix $A = \\begin{bmatrix} 4 & 3 \\\\ 5 & 4 \\end{bmatrix}$ with $\\det(A) = 16 - 15 = 1$."
+    ],
+    referenceSolution: "$$A = \\begin{bmatrix} 4 & 3 \\\\ 5 & 4 \\end{bmatrix}, \\qquad \\det(A) = 16 - 15 = 1 \\neq 0$$ Thus $T$ is invertible with $A^{-1} = \\begin{bmatrix} 4 & -3 \\\\ -5 & 4 \\end{bmatrix}$, so: $$T^{-1}(u, v) = (4u - 3v,\\; -5u + 4v)$$ (verified since $T(4u - 3v, -5u + 4v) = (u, v)$).",
+    rubric: "Matrix A, det(A) = 1, and inverse T^(-1)(u, v) = (4u - 3v, -5u + 4v)."
+  }
+];
