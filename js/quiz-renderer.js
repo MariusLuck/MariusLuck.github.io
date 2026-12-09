@@ -254,29 +254,33 @@ function renderAll() {
     document.getElementById("statMissed").textContent = `${missedBank}`;
     document.getElementById("topMissedCount").textContent = `${missedBank}`;
 
-    // Shuffle Button States
+  // Shuffle Button States (null-safe)
     const btnSQ = document.getElementById("btnShuffleQ");
     const lblSQ = document.getElementById("shuffleQLabel");
-    if (state.shuffleQuestions) {
-        btnSQ.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer";
-        lblSQ.textContent = "On";
-        lblSQ.className = "font-bold text-indigo-700 dark:text-indigo-300";
-    } else {
-        btnSQ.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer";
-        lblSQ.textContent = "Off";
-        lblSQ.className = "font-bold text-slate-500 dark:text-slate-400";
+    if (btnSQ && lblSQ) {
+        if (state.shuffleQuestions) {
+            btnSQ.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer";
+            lblSQ.textContent = "On";
+            lblSQ.className = "font-bold text-indigo-700 dark:text-indigo-300";
+        } else {
+            btnSQ.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer";
+            lblSQ.textContent = "Off";
+            lblSQ.className = "font-bold text-slate-500 dark:text-slate-400";
+        }
     }
 
     const btnSO = document.getElementById("btnShuffleOpt");
     const lblSO = document.getElementById("shuffleOptLabel");
-    if (state.shuffleOptions) {
-        btnSO.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer";
-        lblSO.textContent = "On";
-        lblSO.className = "font-bold text-indigo-700 dark:text-indigo-300";
-    } else {
-        btnSO.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer";
-        lblSO.textContent = "Off";
-        lblSO.className = "font-bold text-slate-500 dark:text-slate-400";
+    if (btnSO && lblSO) {
+        if (state.shuffleOptions) {
+            btnSO.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 transition-all cursor-pointer";
+            lblSO.textContent = "On";
+            lblSO.className = "font-bold text-indigo-700 dark:text-indigo-300";
+        } else {
+            btnSO.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer";
+            lblSO.textContent = "Off";
+            lblSO.className = "font-bold text-slate-500 dark:text-slate-400";
+        }
     }
 
     // Math Partial vs Full Exam Toggle Styling
