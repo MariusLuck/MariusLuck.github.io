@@ -376,27 +376,35 @@ allQuestions.forEach(q => {
         document.getElementById("examSimAnsweredPill").textContent = `${navAnswered} / 24`;
     }
 
-    const navGrid = document.getElementById("navigatorGrid");
-    navGrid.innerHTML = state.activeList.map((q, idx) => {
-        const chosen = isExam ? state.examSimAnswers[q.id] : state.answers[q.id];
-        const hasAns = chosen !== undefined;
-        const reveal = isExam ? state.examSimSubmitted : hasAns;
-        const isCurrent = state.mode !== "fulldeck" && idx === state.currentIndex;
+   navGrid.innerHTML = state.activeList.map((q, idx) => {
+     const chosen = isExam ? state.examSimAnswers[q.id] : state.answers[q.id];
+     const isMathObj = chosen !== null && typeof chosen === "object";
+     const hasAns = isMathObj
+         ? Boolean((chosen.studentWork && chosen.studentWork.trim()) || chosen.status)
+         : chosen !== undefined;
+     const reveal = isExam
+         ? state.examSimSubmitted
+         : (isMathObj ? Boolean(chosen.status) : hasAns);
+     const isCorrect = isMathObj ? chosen.status === "correct" : chosen === q.answer;
+     const isPartial = isMathObj && chosen.status === "partial";
+     const isCurrent = state.mode !== "fulldeck" && idx === state.currentIndex;
 
-        let cls = "h-8 rounded-lg text-[11px] font-bold transition-all flex items-center justify-center cursor-pointer ";
-        if (reveal) {
-            if (!hasAns) {
-                cls += "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 ";
-            } else if (chosen === q.answer) {
-                cls += "bg-emerald-500 text-white ";
-            } else {
-                cls += "bg-rose-500 text-white ";
-            }
-        } else if (hasAns) {
-            cls += "bg-indigo-600 text-white ";
-        } else {
-            cls += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 ";
-        }
+     let cls = "h-8 rounded-lg text-[11px] font-bold transition-all flex items-center justify-center cursor-pointer ";
+     if (reveal) {
+         if (!hasAns) {
+             cls += "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 ";
+         } else if (isCorrect) {
+             cls += "bg-emerald-500 text-white ";
+         } else if (isPartial) {
+             cls += "bg-amber-500 text-white ";
+         } else {
+             cls += "bg-rose-500 text-white ";
+         }
+     } else if (hasAns) {
+         cls += "bg-indigo-600 text-white ";
+     } else {
+         cls += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 ";
+     }
 
         if (isCurrent) {
             cls += "ring-2 ring-offset-1 dark:ring-offset-slate-900 ring-indigo-600 dark:ring-indigo-400 ";
