@@ -43,19 +43,20 @@ const SUBJECTS = [
         metaLabel: "175 MCQs · 5 Modules",
         questions: window.DBM_PART2_QUESTIONS || []
     },
-{
+    {
         id: "math_uni",
         code: "MATH",
         shortTitle: "University Mathematics",
         fullTitle: "University Mathematics",
-        subtitle: "Calculus, Linear Algebra & Step-by-Step Symbolic Practice",
-        description: "Interactive Math exam bank featuring multi-line Long Answer problems with a Tailwind math keypad, progressive hints, and AI error explanations.",
+        subtitle: "10-Topic Calculus & Linear Algebra Bank · Partial & Full Exam Sim",
+        description: "Interactive LUISS Mathematics bank with 10 curriculum topics, Desmos-style WYSIWYG math editor, photo upload, AI grading, and Partial/Full Exam Simulations.",
         storageKey: "luiss_study_hub_math_v1",
         status: "available",
-        badgeLabel: `${(window.MATH_BANK || []).length} Questions`,
-        metaLabel: "Long Answer · AI Tutor",
+        badgeLabel: `${(window.MATH_BANK || []).length} Problems`,
+        metaLabel: `${(window.MATH_BANK || []).length} Problems · 10 Topics · Exam Sim`,
         questions: window.MATH_BANK || []
-    }
+    },
+
 ];
 
 window.SUBJECTS = SUBJECTS;
