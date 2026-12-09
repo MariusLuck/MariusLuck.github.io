@@ -159,11 +159,41 @@
                         class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                         24-Question Exam Sim
                     </button>
-                    <button type="button" id="modeBtn-fulldeck" onclick="switchMode('fulldeck')"
+                   <button type="button" id="modeBtn-fulldeck" onclick="switchMode('fulldeck')"
                         class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                         Full Deck Mode
                     </button>
-              <!-- Mode Context Strip -->
+                </div>
+
+                <!-- Right Action Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnShuffleQ" onclick="toggleShuffleQuestions()"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        <span>Shuffle Q:</span>
+                        <span id="shuffleQLabel" class="font-bold text-slate-500 dark:text-slate-400">Off</span>
+                    </button>
+
+                    <button type="button" id="btnShuffleOpt" onclick="toggleShuffleOptions()"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        <span>Shuffle Opts:</span>
+                        <span id="shuffleOptLabel" class="font-bold text-slate-500 dark:text-slate-400">Off</span>
+                    </button>
+
+                    <button type="button" id="btnTopRetryMissed" onclick="startRetryMissed()"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-all cursor-pointer">
+                        <span>Retry Missed (<span id="topMissedCount">0</span>)</span>
+                    </button>
+
+                    <button type="button" onclick="openResetModal()"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-200 dark:hover:border-rose-800 transition-all cursor-pointer">
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mode Context Strip -->
     <div id="modeStrip" class="bg-indigo-50/90 dark:bg-indigo-950/40 border-b border-indigo-100 dark:border-indigo-900/60 px-4 py-2 text-xs text-indigo-950 dark:text-indigo-200 transition-colors">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-3">
@@ -187,24 +217,6 @@
             </span>
         </div>
     </div>
-                    <button type="button" id="btnShuffleOpt" onclick="toggleShuffleOptions()"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer">
-                        <span>Shuffle Opts:</span>
-                        <span id="shuffleOptLabel" class="font-bold text-slate-500 dark:text-slate-400">Off</span>
-                    </button>
-
-                    <button type="button" id="btnTopRetryMissed" onclick="startRetryMissed()"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-all cursor-pointer">
-                        <span>Retry Missed (<span id="topMissedCount">0</span>)</span>
-                    </button>
-
-                    <button type="button" onclick="openResetModal()"
-                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-200 dark:hover:border-rose-800 transition-all cursor-pointer">
-                        <span>Reset</span>
-                    </button>
-                </div>
-            </div>
-        </div>
     </header>
 
     <!-- Filter Bar (Active in Practice Mode & Full Deck Mode) -->
