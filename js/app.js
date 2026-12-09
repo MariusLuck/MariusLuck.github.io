@@ -366,11 +366,11 @@ function resetFilters() {
 // MODE SWITCHING & EXAM SIMULATION
 // =========================================================================
 function switchMode(newMode) {
-    state.mode = newMode;
-    if (state.activeSubjectId === "math_uni" && newMode !== "practice") {
+        if (state.activeSubjectId === "math_uni" && newMode !== "practice") {
     showToast("Exam Sim & Full Deck are for MCQ subjects only");
     return;
 }
+    state.mode = newMode;
 
     ["practice", "exam24", "fulldeck"].forEach(m => {
         const btn = document.getElementById(`modeBtn-${m}`);
