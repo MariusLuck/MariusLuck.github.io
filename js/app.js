@@ -6,16 +6,16 @@ const THEME_STORAGE_KEY = "luiss_study_hub_theme";
 const ACTIVE_SUBJECT_KEY = "luiss_study_hub_active_subject";
 
 const MATH_TOPICS_ORDER = [
-    "Sets, Logic & Functions",
-    "Limits & Continuity",
-    "Differential Calculus (Single Variable)",
-    "Integration & Differential Equations",
-    "Multivariable Calculus & Optimization",
-    "Systems of Linear Equations & Matrices",
-    "Vector Spaces, Basis & Subspaces",
-    "Linear Transformations & Rank",
-    "Determinants, Eigenvalues & Diagonalization",
-    "Inner Products, Orthogonality & Quadratic Forms"
+    "Sets, Logic & Mathematical Induction",
+    "Functions & Sequences",
+    "Limits & Continuity (Single Variable)",
+    "Differential Calculus & Differentiability",
+    "Higher-Order Derivatives & Function Graphs",
+    "Integration & Improper Integrals",
+    "Linear Systems & Gaussian Elimination",
+    "Vectors, 2D/3D Geometry, Matrices & Determinants",
+    "Vector Spaces, Linear Independence, Bases & Coordinates",
+    "Linear Transformations"
 ];
 
 let state = {
