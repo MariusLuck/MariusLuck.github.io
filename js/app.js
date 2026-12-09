@@ -893,13 +893,12 @@ function startRetryMissed() {
         return;
     }
 
-    missed.forEach(q => {
-        if (isMathSubject() && typeof state.answers[q.id] === "object") {
-            delete state.answers[q.id].status;
-        } else {
-            delete state.answers[q.id];
-        }
-    });
+    if (isMathSubject() && typeof state.answers[q.id] === "object") {
+    delete state.answers[q.id].status;
+    delete state.answers[q.id].summary;
+    delete state.answers[q.id].stepDiagnosis;
+    delete state.answers[q.id].nextStepNudge;
+}
     saveState();
 
     state.subsetIds = missed.map(q => q.id);
