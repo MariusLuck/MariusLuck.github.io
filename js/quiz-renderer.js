@@ -869,13 +869,16 @@ if (isExam && examSubmitted) {
             : null,
           hintsUsed: revealedHints
         });
-        MathGrader.renderFeedback(`math-feedback-slot-${uid}`, result);
-        onSaveProgress(question.id, {
-          studentWork: inputEl.value,
-          hintsUsed: revealedHints,
-          status: result.status
-        });
-      } catch (err) {
+MathGrader.renderFeedback(`math-feedback-slot-${uid}`, result);
+onSaveProgress(question.id, {
+  studentWork: inputEl.value,
+  studentImage: uploadedImage,
+  hintsUsed: revealedHints,
+  status: result.status,
+  summary: result.summary || "",
+  stepDiagnosis: result.stepDiagnosis || "",
+  nextStepNudge: result.nextStepNudge || ""
+});
         document.getElementById(`math-feedback-slot-${uid}`).innerHTML = `
           <p class="mt-3 text-xs text-rose-600 dark:text-rose-400">${err.message}</p>
         `;
