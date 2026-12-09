@@ -4213,3 +4213,4 @@ window.MATH_BANK = [
     referenceSolution: "**Conjecture:** $A^n = \\begin{bmatrix} 1 & 3(2^n - 1) \\\\ 0 & 2^n \\end{bmatrix}$. **Base case ($n=1$):** $\\begin{bmatrix} 1 & 3(2^1 - 1) \\\\ 0 & 2^1 \\end{bmatrix} = \\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix} = A$. **Inductive step:** Assume true for $m$; then $$A^{m+1} = \\begin{bmatrix} 1 & 3(2^m - 1) \\\\ 0 & 2^m \\end{bmatrix}\\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix} = \\begin{bmatrix} 1 & 3 + 6(2^m - 1) \\\\ 0 & 2^{m+1} \\end{bmatrix} = \\begin{bmatrix} 1 & 3(2^{m+1} - 1) \\\\ 0 & 2^{m+1} \\end{bmatrix}$$",
     rubric: "Closed formula for A^n and complete induction proof required."
   },
+  ];
