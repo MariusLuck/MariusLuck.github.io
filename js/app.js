@@ -698,7 +698,7 @@ document.addEventListener("keydown", (e) => {
         closeResetModal();
         return;
     }
-    if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+   if (["INPUT", "SELECT", "TEXTAREA", "MATH-FIELD"].includes(document.activeElement.tagName)) return;
     if (!document.getElementById("resetModal").classList.contains("hidden")) return;
     if (!document.getElementById("subjectModal").classList.contains("hidden")) return;
     if (!document.getElementById("examResultsScreen").classList.contains("hidden")) return;
